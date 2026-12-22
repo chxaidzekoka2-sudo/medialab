@@ -13,6 +13,13 @@ const firago = localFont({
   ],
 });
 
+const banner = localFont({
+  variable: "--font-banner",
+  display: "swap",
+  src: "./fonts/BPGBannerCaps.woff2",
+  weight: "400",
+});
+
 export const metadata: Metadata = {
   title: "SEU მედიაპლატფორმა",
   description: "სტუდენტური ნამუშევრები",
@@ -21,7 +28,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     // lang="ka" ენის სტანდარტული კოდია ბრაუზერისთვის; მისამართში ენა იქნება /ge.
-    <html lang="ka" className={`${firago.variable} antialiased`}>
+    <html lang="ka" className={`${firago.variable} ${banner.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

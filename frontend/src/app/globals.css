@@ -22,6 +22,7 @@
 
   /* შრიფტი */
   --font-sans: var(--font-firago), sans-serif;
+  --font-heading: var(--font-banner), var(--font-firago), sans-serif; /* სათაურები */
 
   /* ზომები (PUB-001-დან გაზომილი, ±1px) */
   --text-eyebrow: 0.75rem;
