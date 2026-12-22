@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+
+node_modules/
+.next/
+target/
+
+# 158 MB, GitHub-ის 100 MB ზღვარზე დიდი
+docs/design/სეუ ბრენდბუქი.pdf
