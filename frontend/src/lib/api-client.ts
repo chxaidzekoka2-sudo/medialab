@@ -1,0 +1,31 @@
+import type { z } from "zod";
+
+// ერთადერთი ადგილი, საიდანაც ბექს მივმართავთ. შეცდომის ტექსტებიც აქაა.
+export const apiErrors = {
+  network: "სერვერთან დაკავშირება ვერ მოხერხდა",
+  response: "სერვერმა შეცდომა დააბრუნა",
+  format: "სერვერის პასუხი მოულოდნელია",
+} as const;
+
+async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
+  // სერვერზე (SSR) საჭიროა სრული მისამართი და მომხმარებლის cookie.
+  const { cookies } = await import("next/headers");
+  return {
+    base: `${process.env.BACKEND_URL}/api`,
+    headers: { cookie: (await cookies()).toString() },
+  };
+}
+
+export async function apiGet<T>(path: string, schema: z.ZodType<T>): Promise<T> {
+  const { base, headers } =
+    typeof window === "undefined" ? await serverRequest() : { base: "/api", headers: {} };
+
+  const response = await fetch(`${base}${path}`, { headers, cache: "no-store" }).catch(() => {
+    throw new Error(apiErrors.network);
+  });
+  if (!response.ok) throw new Error(apiErrors.response);
+
+  const parsed = schema.safeParse(await response.json());
+  if (!parsed.success) throw new Error(apiErrors.format);
+  return parsed.data;
+}
