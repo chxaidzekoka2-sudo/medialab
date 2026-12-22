@@ -5,6 +5,7 @@ import ge.seu.media.material.dto.MaterialPageResponse;
 import ge.seu.media.material.dto.MaterialResponse;
 import ge.seu.media.material.dto.SectionResponse;
 import java.util.List;
+import java.util.Locale;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -25,9 +26,10 @@ public class MaterialService {
 	}
 
 	@Transactional(readOnly = true)
-	public MaterialPageResponse published(SectionCode section, Integer year, Semester semester, Pageable pageable) {
+	public MaterialPageResponse published(SectionCode section, Integer year, Semester semester, String author,
+			Pageable pageable) {
 		var request = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), NEWEST_FIRST);
-		Page<Material> page = repository.findPublished(section, year, semester, request);
+		Page<Material> page = repository.findPublished(section, year, semester, normalize(author), request);
 		return new MaterialPageResponse(page.map(this::toResponse).getContent(), page.getNumber(), page.getSize(),
 				page.getTotalElements(), page.getTotalPages());
 	}
@@ -35,6 +37,11 @@ public class MaterialService {
 	@Transactional(readOnly = true)
 	public List<Integer> publishedYears(SectionCode section) {
 		return repository.findPublishedYears(section);
+	}
+
+	// ზედმეტი ჰარები და ასოების ზომა ძებნაზე არ მოქმედებს. ცარიელი ნიშნავს „ძებნის გარეშე“.
+	private static String normalize(String author) {
+		return author == null ? "" : author.strip().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
 	}
 
 	private MaterialResponse toResponse(Material m) {

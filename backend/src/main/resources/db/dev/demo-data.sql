@@ -178,3 +178,17 @@ ON CONFLICT (public_id) DO NOTHING;
 INSERT INTO material_author (material_id, author_id, role, position)
 SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00009' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
 ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, photo_count)
+VALUES ('windows001', 'FRAME', 'ძველი უბნის ფანჯრები', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-10-02T12:00:00+04:00', 20)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.public_id = 'windows001' AND a.first_name = 'ნინო' AND a.last_name = 'ბერიძე'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, photo_count)
+VALUES ('kvali00002', 'PRINT_MEDIA', 'ჟურნალი „კვალი“, №2', 'სატესტო აღწერა.', 2025, 'SPRING', 'PUBLISHED', '2026-05-15T12:00:00+04:00', NULL)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.public_id = 'kvali00002' AND a.first_name = 'ნინო' AND a.last_name = 'ბერიძე'
+ON CONFLICT DO NOTHING;

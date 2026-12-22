@@ -73,5 +73,12 @@
     "author": "Author",
     "date": "Date",
     "duration": "Duration"
+  },
+  "search": {
+    "title": "Search results: “{query}”",
+    "heading": "Search",
+    "count": "{count} works · search is by author name only",
+    "none": "No author found. Check the first and last name.",
+    "prompt": "Type an author's first and last name in the field above."
   }
 }

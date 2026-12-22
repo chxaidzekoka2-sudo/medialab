@@ -19,6 +19,7 @@ export const materialPageSchema = z.object({
   items: z.array(materialSchema),
   page: z.number(),
   totalPages: z.number(),
+  totalItems: z.number(),
 });
 
 export type Material = z.infer<typeof materialSchema>;
@@ -32,6 +33,7 @@ export type MaterialsParams = {
   section?: SectionCode;
   year?: number;
   semester?: Semester;
+  author?: string;
 };
 
 export const yearsSchema = z.array(z.number());

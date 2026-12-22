@@ -22,8 +22,9 @@ public class MaterialController {
 			@RequestParam(required = false) SectionCode section,
 			@RequestParam(required = false) Integer year,
 			@RequestParam(required = false) Semester semester,
+			@RequestParam(required = false) String author,
 			@PageableDefault(size = 12) Pageable pageable) {
-		return service.published(section, year, semester, pageable);
+		return service.published(section, year, semester, author, pageable);
 	}
 
 	// ფილტრისთვის: სასწავლო წლები, რომლებშიც გამოქვეყნებული მასალაა.

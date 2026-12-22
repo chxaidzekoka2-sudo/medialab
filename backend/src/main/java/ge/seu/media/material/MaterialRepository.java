@@ -17,8 +17,13 @@ public interface MaterialRepository extends Repository<Material, Long> {
 			  and (:section is null or m.section.code = :section)
 			  and (:year is null or m.academicYear = :year)
 			  and (:semester is null or m.semester = :semester)
+			  and (:author = '' or exists (
+			        select 1 from Material x join x.authors a
+			        where x = m
+			          and (locate(:author, lower(concat(a.author.firstName, ' ', a.author.lastName))) > 0
+			            or locate(:author, lower(concat(a.author.lastName, ' ', a.author.firstName))) > 0)))
 			""")
-	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, Pageable pageable);
+	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, String author, Pageable pageable);
 
 	@Query("""
 			select distinct m.academicYear from Material m

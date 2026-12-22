@@ -85,6 +85,19 @@ class MaterialListTests {
 	}
 
 	@Test
+	void searchesPublishedMaterialsByAuthorName() throws Exception {
+		for (String query : new String[] { "ნინო ბერიძე", "ბერიძე ნინო", "  ნინო   ბერიძე ", "ბერიძ" }) {
+			mvc.perform(get("/materials").param("author", query))
+					.andExpect(jsonPath("$.items[*].publicId").value(contains("newer00001")));
+		}
+		// ერთი ავტორის სახელი და მეორის გვარი არ ემთხვევა.
+		mvc.perform(get("/materials").param("author", "ნინო მამალაძე"))
+				.andExpect(jsonPath("$.totalItems").value(0));
+		mvc.perform(get("/materials").param("author", "%"))
+				.andExpect(jsonPath("$.totalItems").value(0));
+	}
+
+	@Test
 	void rejectsUnknownSection() throws Exception {
 		mvc.perform(get("/materials?section=NOPE"))
 				.andExpect(status().isBadRequest())

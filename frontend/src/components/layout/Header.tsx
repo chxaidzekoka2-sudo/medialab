@@ -21,7 +21,9 @@ export function Header() {
             </span>
           </Link>
           <div className="flex w-full items-center gap-4 lg:w-auto">
-            <SearchForm />
+            <Suspense>
+              <SearchForm />
+            </Suspense>
             <Suspense>
               <LanguageSwitch />
             </Suspense>

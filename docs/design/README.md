@@ -48,6 +48,7 @@
 | ეკრანი | ფაილები |
 |---|---|
 | მთავარი (PUB-001) | `frontend/src/app/[locale]/page.tsx`, `components/home/`, `components/layout/` |
+| ძებნის შედეგები (PUB-013) | `frontend/src/app/[locale]/search/page.tsx`, `components/search/` |
 | SEU On Air (PUB-005) | `frontend/src/app/[locale]/on-air/page.tsx`, `components/section/` |
 
 ტელეფონის ვერსია დიზაინში არ არის: ბლოკები ერთ სვეტად ლაგდება, მენიუ ღილაკით იხსნება. `frontend/public/demo/` სატესტო ყდებია, დიზაინიდან ამოჭრილი.
