@@ -36,3 +36,9 @@
 
 - ლოგო SVG ფორმატით (ახლა დროებითი PNG-ა).
 - ტელეფონის ვერსია, ცარიელი სიისა და შეცდომის ეკრანები.
+
+## საერთო კომპონენტები (`frontend/src/components/ui/`)
+
+`Button`, `TextField`, `SelectField`, `Card`, `Table`, `Modal`, `StateMessage`. სანახავად: `/components` (დროებითი გვერდი).
+
+`Modal` და `StateMessage` დიზაინში არ არის, აწყობილია თემით.
