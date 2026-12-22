@@ -42,3 +42,11 @@
 `Button`, `TextField`, `SelectField`, `Card`, `Table`, `Modal`, `StateMessage`. სანახავად: `/components` (დროებითი გვერდი).
 
 `Modal` და `StateMessage` დიზაინში არ არის, აწყობილია თემით.
+
+## ეკრანები
+
+| ეკრანი | ფაილები |
+|---|---|
+| მთავარი (PUB-001) | `frontend/src/app/[locale]/page.tsx`, `components/home/`, `components/layout/` |
+
+ტელეფონის ვერსია დიზაინში არ არის: ბლოკები ერთ სვეტად ლაგდება, მენიუ ღილაკით იხსნება. `frontend/public/demo/` სატესტო ყდებია, დიზაინიდან ამოჭრილი.

@@ -100,3 +100,60 @@ ON CONFLICT (public_id) DO NOTHING;
 INSERT INTO material_author (material_id, author_id, role, position)
 SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'draft00001' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
 ON CONFLICT DO NOTHING;
+
+-- ყდები (დიზაინიდან ამოჭრილი)
+UPDATE material SET cover_url = '/demo/night00001.jpg' WHERE public_id = 'night00001';
+UPDATE material SET cover_url = '/demo/news000007.jpg' WHERE public_id = 'news000007';
+UPDATE material SET cover_url = '/demo/batumi0001.jpg' WHERE public_id = 'batumi0001';
+UPDATE material SET cover_url = '/demo/kvali00003.jpg' WHERE public_id = 'kvali00003';
+UPDATE material SET cover_url = '/demo/podcast001.jpg' WHERE public_id = 'podcast001';
+UPDATE material SET cover_url = '/demo/craft00001.jpg' WHERE public_id = 'craft00001';
+UPDATE material SET cover_url = '/demo/metro00001.jpg' WHERE public_id = 'metro00001';
+UPDATE material SET cover_url = '/demo/campus0001.jpg' WHERE public_id = 'campus0001';
+UPDATE material SET cover_url = '/demo/library001.jpg' WHERE public_id = 'library001';
+UPDATE material SET cover_url = '/demo/debate0001.jpg' WHERE public_id = 'debate0001';
+UPDATE material SET cover_url = '/demo/market0001.jpg' WHERE public_id = 'market0001';
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, duration_seconds)
+VALUES ('older00001', 'ON_AIR', 'გაცვლითი სემესტრი ლისაბონში', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-11-09T12:00:00+04:00', 665)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00001' AND a.first_name = 'ეკა' AND a.last_name = 'ნადირაძე'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, duration_seconds)
+VALUES ('older00002', 'ON_AIR', 'ქუჩის მუსიკოსები რუსთაველზე', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-11-03T12:00:00+04:00', 495)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00002' AND a.first_name = 'ბექა' AND a.last_name = 'ტყეშელაშვილი'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, duration_seconds)
+VALUES ('older00003', 'ON_AIR', 'პოდკასტი „პირველი კურსი“: სესიის კვირა', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-10-28T12:00:00+04:00', 1622)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00003' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, duration_seconds)
+VALUES ('older00004', 'ON_AIR', 'ხმები ბაზრიდან', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-10-21T12:00:00+04:00', 590)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00004' AND a.first_name = 'მარიამ' AND a.last_name = 'ლომიძე'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, duration_seconds)
+VALUES ('older00005', 'ON_AIR', 'როგორ მზადდება სტუდენტური გაზეთი', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-10-14T12:00:00+04:00', 753)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00005' AND a.first_name = 'თამარ' AND a.last_name = 'ქავთარაძე'
+ON CONFLICT DO NOTHING;
+
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, duration_seconds)
+VALUES ('older00006', 'ON_AIR', 'ინტერვიუ: პირველი რეპორტაჟი', 'სატესტო აღწერა.', 2026, 'FALL', 'PUBLISHED', '2026-10-07T12:00:00+04:00', 1090)
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'older00006' AND a.first_name = 'ლუკა' AND a.last_name = 'მამალაძე'
+ON CONFLICT DO NOTHING;
+
+UPDATE material SET description = 'რადიოსიუჟეტი გამყიდველებზე, რომლებიც ბაზრობას შუაღამისას ხსნიან, და ქალაქზე, რომელიც მხოლოდ ღამით ჩანს ასე.' WHERE public_id = 'night00001';

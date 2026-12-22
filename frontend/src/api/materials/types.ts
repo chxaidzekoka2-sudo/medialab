@@ -1,0 +1,25 @@
+import { z } from "zod";
+
+export const sectionCodes = ["PRINT_MEDIA", "ON_AIR", "TV", "FRAME"] as const;
+export type SectionCode = (typeof sectionCodes)[number];
+
+export const materialSchema = z.object({
+  publicId: z.string(),
+  section: z.object({ code: z.enum(sectionCodes), brand: z.string() }),
+  title: z.string(),
+  description: z.string(),
+  publishedAt: z.string(),
+  coverUrl: z.string().nullable(),
+  durationSeconds: z.number().nullable(),
+  photoCount: z.number().nullable(),
+  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string() })),
+});
+
+export const materialPageSchema = z.object({
+  items: z.array(materialSchema),
+  page: z.number(),
+  totalPages: z.number(),
+});
+
+export type Material = z.infer<typeof materialSchema>;
+export type MaterialPage = z.infer<typeof materialPageSchema>;
