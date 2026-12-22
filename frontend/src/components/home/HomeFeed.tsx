@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useMaterials } from "@/api/materials/list";
+import { HOME_PAGE_SIZE } from "@/api/materials/list/getMaterials";
 import type { MaterialPage } from "@/api/materials/types";
 import { materialHref, materialMeta } from "@/components/material/format";
 import { SectionIcon } from "@/components/material/SectionIcon";
@@ -16,7 +17,7 @@ import { SideList } from "./SideList";
 export function HomeFeed({ firstPage }: { firstPage: MaterialPage }) {
   const t = useTranslations();
   const text = useMaterialText();
-  const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isError } = useMaterials(firstPage);
+  const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isError } = useMaterials({ size: HOME_PAGE_SIZE }, firstPage);
 
   // გვერდებს შორის ახალი მასალა თუ გამოქვეყნდა, ერთი და იგივე ორჯერ არ გამოჩნდეს.
   const all = [...new Map(data.pages.flatMap((p) => p.items).map((m) => [m.publicId, m])).values()];

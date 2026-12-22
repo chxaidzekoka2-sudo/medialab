@@ -1,9 +1,13 @@
 import { apiGet } from "@/lib/api-client";
-import { materialPageSchema, type MaterialPage } from "../types";
+import { materialPageSchema, type MaterialPage, type MaterialsParams } from "../types";
 
 // 5 ზედა ბლოკში და 6 ბადეში (PUB-001).
 export const HOME_PAGE_SIZE = 11;
 
-export function getMaterials(page = 0, size = HOME_PAGE_SIZE): Promise<MaterialPage> {
-  return apiGet(`/materials?page=${page}&size=${size}`, materialPageSchema);
+export function getMaterials(params: MaterialsParams, page = 0): Promise<MaterialPage> {
+  const query = new URLSearchParams({ page: String(page), size: String(params.size) });
+  if (params.section) query.set("section", params.section);
+  if (params.year) query.set("year", String(params.year));
+  if (params.semester) query.set("semester", params.semester);
+  return apiGet(`/materials?${query}`, materialPageSchema);
 }

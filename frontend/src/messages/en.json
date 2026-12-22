@@ -1,5 +1,8 @@
 {
-  "meta": { "title": "SEU Media Platform", "description": "Student work" },
+  "meta": {
+    "title": "SEU Media Platform",
+    "description": "Student work"
+  },
   "header": {
     "name": "Media Platform",
     "tagline": "Student work",
@@ -11,12 +14,29 @@
     "closeMenu": "Close menu",
     "menu": "Main menu"
   },
-  "nav": { "home": "Home", "news": "News", "about": "About", "contact": "Contact" },
+  "nav": {
+    "home": "Home",
+    "news": "News",
+    "about": "About",
+    "contact": "Contact"
+  },
   "sections": {
-    "PRINT_MEDIA": { "name": "Read", "text": "Student magazines and newspapers, page by page on screen" },
-    "ON_AIR": { "name": "Listen", "text": "Radio stories and podcasts, with transcripts" },
-    "TV": { "name": "Watch", "text": "TV shows and video stories" },
-    "FRAME": { "name": "Frame", "text": "Photo reports and photo stories" }
+    "PRINT_MEDIA": {
+      "name": "Read",
+      "text": "Student magazines and newspapers, page by page on screen"
+    },
+    "ON_AIR": {
+      "name": "Listen",
+      "text": "Radio stories and podcasts, with transcripts"
+    },
+    "TV": {
+      "name": "Watch",
+      "text": "TV shows and video stories"
+    },
+    "FRAME": {
+      "name": "Frame",
+      "text": "Photo reports and photo stories"
+    }
   },
   "home": {
     "newTitle": "Latest work",
@@ -27,6 +47,31 @@
     "earlierTitle": "Published earlier",
     "showMore": "Show more"
   },
-  "material": { "photos": "{count} photos" },
-  "states": { "loading": "Loading…", "empty": "Nothing published yet", "error": "Could not load the materials" }
+  "material": {
+    "photos": "{count} photos"
+  },
+  "states": {
+    "loading": "Loading…",
+    "empty": "Nothing published yet",
+    "error": "Could not load the materials",
+    "noMatch": "No materials match this filter"
+  },
+  "onAir": {
+    "subtitle": "Radio stories and podcasts"
+  },
+  "filters": {
+    "year": "Year",
+    "semester": "Semester",
+    "all": "All",
+    "clear": "Clear filter",
+    "FALL": "Autumn",
+    "SPRING": "Spring",
+    "label": "Filter"
+  },
+  "table": {
+    "title": "Title",
+    "author": "Author",
+    "date": "Date",
+    "duration": "Duration"
+  }
 }

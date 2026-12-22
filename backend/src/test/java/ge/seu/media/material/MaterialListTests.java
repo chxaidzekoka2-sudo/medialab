@@ -77,6 +77,14 @@ class MaterialListTests {
 	}
 
 	@Test
+	void listsYearsOfPublishedMaterialsOnly() throws Exception {
+		mvc.perform(get("/materials/years"))
+				.andExpect(jsonPath("$").value(contains(2026, 2025)));
+		mvc.perform(get("/materials/years?section=TV"))
+				.andExpect(jsonPath("$").value(contains(2025)));
+	}
+
+	@Test
 	void rejectsUnknownSection() throws Exception {
 		mvc.perform(get("/materials?section=NOPE"))
 				.andExpect(status().isBadRequest())

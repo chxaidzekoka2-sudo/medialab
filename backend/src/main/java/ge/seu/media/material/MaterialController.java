@@ -1,6 +1,7 @@
 package ge.seu.media.material;
 
 import ge.seu.media.material.dto.MaterialPageResponse;
+import java.util.List;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -23,5 +24,11 @@ public class MaterialController {
 			@RequestParam(required = false) Semester semester,
 			@PageableDefault(size = 12) Pageable pageable) {
 		return service.published(section, year, semester, pageable);
+	}
+
+	// ფილტრისთვის: სასწავლო წლები, რომლებშიც გამოქვეყნებული მასალაა.
+	@GetMapping("/materials/years")
+	public List<Integer> years(@RequestParam(required = false) SectionCode section) {
+		return service.publishedYears(section);
 	}
 }

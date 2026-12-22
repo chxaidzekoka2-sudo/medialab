@@ -3,12 +3,13 @@ import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getMaterials } from "@/api/materials/list";
+import { HOME_PAGE_SIZE } from "@/api/materials/list/getMaterials";
 import { HomeFeed } from "@/components/home/HomeFeed";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 async function Feed() {
   await connection(); // მასალები ყოველ მოთხოვნაზე ახლიდან იკითხება
-  const firstPage = await getMaterials().catch(() => null);
+  const firstPage = await getMaterials({ size: HOME_PAGE_SIZE }).catch(() => null);
 
   if (!firstPage) {
     const t = await getTranslations("states");

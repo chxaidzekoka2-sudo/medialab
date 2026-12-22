@@ -23,3 +23,15 @@ export const materialPageSchema = z.object({
 
 export type Material = z.infer<typeof materialSchema>;
 export type MaterialPage = z.infer<typeof materialPageSchema>;
+
+export const semesters = ["FALL", "SPRING"] as const;
+export type Semester = (typeof semesters)[number];
+
+export type MaterialsParams = {
+  size: number;
+  section?: SectionCode;
+  year?: number;
+  semester?: Semester;
+};
+
+export const yearsSchema = z.array(z.number());

@@ -4,6 +4,7 @@ import ge.seu.media.material.dto.AuthorResponse;
 import ge.seu.media.material.dto.MaterialPageResponse;
 import ge.seu.media.material.dto.MaterialResponse;
 import ge.seu.media.material.dto.SectionResponse;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -29,6 +30,11 @@ public class MaterialService {
 		Page<Material> page = repository.findPublished(section, year, semester, request);
 		return new MaterialPageResponse(page.map(this::toResponse).getContent(), page.getNumber(), page.getSize(),
 				page.getTotalElements(), page.getTotalPages());
+	}
+
+	@Transactional(readOnly = true)
+	public List<Integer> publishedYears(SectionCode section) {
+		return repository.findPublishedYears(section);
 	}
 
 	private MaterialResponse toResponse(Material m) {
