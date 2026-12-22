@@ -1,0 +1,44 @@
+package ge.seu.media.material;
+
+import ge.seu.media.material.dto.AuthorResponse;
+import ge.seu.media.material.dto.MaterialPageResponse;
+import ge.seu.media.material.dto.MaterialResponse;
+import ge.seu.media.material.dto.SectionResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class MaterialService {
+
+	// უახლესიდან. დალაგებას კლიენტი ვერ ცვლის.
+	private static final Sort NEWEST_FIRST = Sort.by(Sort.Order.desc("publishedAt"), Sort.Order.desc("id"));
+
+	private final MaterialRepository repository;
+
+	public MaterialService(MaterialRepository repository) {
+		this.repository = repository;
+	}
+
+	@Transactional(readOnly = true)
+	public MaterialPageResponse published(SectionCode section, Integer year, Semester semester, Pageable pageable) {
+		var request = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), NEWEST_FIRST);
+		Page<Material> page = repository.findPublished(section, year, semester, request);
+		return new MaterialPageResponse(page.map(this::toResponse).getContent(), page.getNumber(), page.getSize(),
+				page.getTotalElements(), page.getTotalPages());
+	}
+
+	private MaterialResponse toResponse(Material m) {
+		var section = m.getSection();
+		var authors = m.getAuthors().stream()
+				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole()))
+				.toList();
+		return new MaterialResponse(m.getPublicId(),
+				new SectionResponse(section.getCode(), section.getBrand(), section.getNameGe()), m.getTitle(),
+				m.getDescription(), m.getAcademicYear(), m.getSemester(), m.getPublishedAt(), m.getCoverUrl(),
+				m.getDurationSeconds(), m.getPhotoCount(), authors);
+	}
+}

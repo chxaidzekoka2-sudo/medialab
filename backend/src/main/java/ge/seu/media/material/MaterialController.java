@@ -1,0 +1,27 @@
+package ge.seu.media.material;
+
+import ge.seu.media.material.dto.MaterialPageResponse;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class MaterialController {
+
+	private final MaterialService service;
+
+	public MaterialController(MaterialService service) {
+		this.service = service;
+	}
+
+	@GetMapping("/materials")
+	public MaterialPageResponse list(
+			@RequestParam(required = false) SectionCode section,
+			@RequestParam(required = false) Integer year,
+			@RequestParam(required = false) Semester semester,
+			@PageableDefault(size = 12) Pageable pageable) {
+		return service.published(section, year, semester, pageable);
+	}
+}

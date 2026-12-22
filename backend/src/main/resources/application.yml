@@ -7,6 +7,10 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+  data:
+    web:
+      pageable:
+        max-page-size: 50
   jpa:
     hibernate:
       ddl-auto: validate
@@ -20,3 +24,7 @@ server:
 springdoc:
   swagger-ui:
     path: /docs
+
+app:
+  # სატესტო მასალების ჩაყრა. ჩართვა: .env-ში DEMO_DATA=true
+  demo-data: ${DEMO_DATA:false}

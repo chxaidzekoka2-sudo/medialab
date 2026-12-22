@@ -1,0 +1,85 @@
+package ge.seu.media.material;
+
+import static org.hamcrest.Matchers.contains;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.transaction.annotation.Transactional;
+
+@SpringBootTest
+@ActiveProfiles("test")
+@AutoConfigureMockMvc
+@Transactional // ყოველი ტესტის მონაცემი ბოლოს უქმდება
+class MaterialListTests {
+
+	@Autowired
+	MockMvc mvc;
+
+	@Autowired
+	JdbcClient jdbc;
+
+	@BeforeEach
+	void data() {
+		insert("older00001", "TV", 2025, "PUBLISHED", "2026-05-01T10:00:00Z");
+		insert("newer00001", "ON_AIR", 2026, "PUBLISHED", "2026-11-01T10:00:00Z");
+		for (String status : new String[] { "DRAFT", "PENDING", "RETURNED", "DEACTIVATED" }) {
+			insert(status.substring(0, 5) + "00001", "ON_AIR", 2026, status, "2026-12-01T10:00:00Z");
+		}
+		jdbc.sql("insert into author (first_name, last_name) values ('ნინო', 'ბერიძე'), ('ლუკა', 'მამალაძე')").update();
+		jdbc.sql("""
+				insert into material_author (material_id, author_id, role, position)
+				select m.id, a.id, 'ჟურნალისტი', case a.first_name when 'ნინო' then 1 else 2 end
+				from material m, author a where m.public_id = 'newer00001'
+				""").update();
+	}
+
+	private void insert(String publicId, String section, int year, String status, String publishedAt) {
+		jdbc.sql("""
+				insert into material (public_id, section_code, title, description, academic_year, semester, status, published_at)
+				values (?, ?, 'სათაური', 'აღწერა', ?, 'FALL', ?, ?::timestamptz)
+				""").params(publicId, section, year, status, publishedAt).update();
+	}
+
+	@Test
+	void showsOnlyPublishedNewestFirst() throws Exception {
+		mvc.perform(get("/materials"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.totalItems").value(2))
+				.andExpect(jsonPath("$.items[*].publicId").value(contains("newer00001", "older00001")))
+				.andExpect(jsonPath("$.items[0].authors[*].firstName").value(contains("ნინო", "ლუკა")))
+				.andExpect(jsonPath("$.items[0].section.nameGe").value("მოუსმინე"));
+	}
+
+	@Test
+	void filtersBySectionYearAndSemester() throws Exception {
+		mvc.perform(get("/materials?section=TV&year=2025&semester=FALL"))
+				.andExpect(jsonPath("$.items[*].publicId").value(contains("older00001")));
+		mvc.perform(get("/materials?semester=SPRING"))
+				.andExpect(jsonPath("$.totalItems").value(0));
+	}
+
+	@Test
+	void pagesAreLimitedAndSortCannotBeChanged() throws Exception {
+		mvc.perform(get("/materials?size=1&page=1&sort=title"))
+				.andExpect(jsonPath("$.items[*].publicId").value(contains("older00001")))
+				.andExpect(jsonPath("$.totalPages").value(2));
+		mvc.perform(get("/materials?size=1000"))
+				.andExpect(jsonPath("$.size").value(50));
+	}
+
+	@Test
+	void rejectsUnknownSection() throws Exception {
+		mvc.perform(get("/materials?section=NOPE"))
+				.andExpect(status().isBadRequest())
+				.andExpect(jsonPath("$.code").value("BAD_REQUEST"));
+	}
+}
