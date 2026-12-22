@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+/* თემა. წყარო: ბრენდბუქი (გვ. 12, 14) და PUB-001 (1440px).
+   კომპონენტში მხოლოდ ეს სახელები გამოიყენება, ფერის კოდი არ იწერება. */
+@theme {
+  /* ბრენდის ფერები (ბრენდბუქი) */
+  --color-*: initial;
+  --color-navy: #042352;
+  --color-gold: #f2ac1d;
+  --color-orange: #f4831f;
+  --color-sky: #6fcce0;
+  --color-indigo: #2e368f;
+
+  /* ნეიტრალური ფერები (PUB-001-დან გაზომილი) */
+  --color-white: #ffffff;
+  --color-ink: #222a37;
+  --color-muted: #555d69;
+  --color-placeholder: #757575;
+  --color-line: #e2e3e7;
+  --color-field: #c9ced2;
+  --color-surface: #e7ecf2;
+
+  /* შრიფტი */
+  --font-sans: var(--font-firago), sans-serif;
+
+  /* ზომები (PUB-001-დან გაზომილი, ±1px) */
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1rem;
+  --text-eyebrow--letter-spacing: 0.05em;
+  --text-meta: 0.875rem;
+  --text-meta--line-height: 1.25rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.875rem;
+  --text-card: 1.125rem;
+  --text-card--line-height: 1.625rem;
+  --text-section: 2rem;
+  --text-section--line-height: 2.5rem;
+  --text-display: 2.5rem;
+  --text-display--line-height: 3rem;
+
+  /* დაშორება, მომრგვალება, სიგანე */
+  --spacing: 0.25rem;
+  --radius-*: initial;
+  --radius-base: 0.25rem;
+  --container-page: 80rem;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
