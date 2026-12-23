@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getAdminNews } from "@/api/news/admin-list";
 import { AdminGuard } from "@/components/admin/AdminGuard";
-import { AdminHeading } from "@/components/admin/news/AdminHeading";
+import { AdminHeading } from "@/components/admin/AdminHeading";
 import { NewsTable } from "@/components/admin/news/NewsTable";
 import { StateMessage } from "@/components/ui/StateMessage";
 import { Link } from "@/i18n/navigation";

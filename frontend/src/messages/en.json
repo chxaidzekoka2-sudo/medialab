@@ -178,6 +178,16 @@
         "semester": "semester",
         "authors": "authors"
       }
+    },
+    "pages": {
+      "ge": "Georgian",
+      "en": "English",
+      "title": "Title",
+      "body": "Text",
+      "hint": "Start a new paragraph with an empty line. Changes appear on the site immediately.",
+      "invalid": "Fill in the title and text in both languages",
+      "saved": "Saved",
+      "save": "Save"
     }
   }
 }

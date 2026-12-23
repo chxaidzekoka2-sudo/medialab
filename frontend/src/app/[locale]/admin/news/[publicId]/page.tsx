@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { getAdminNewsItem } from "@/api/news/admin-detail";
 import { AdminGuard } from "@/components/admin/AdminGuard";
-import { AdminHeading } from "@/components/admin/news/AdminHeading";
+import { AdminHeading } from "@/components/admin/AdminHeading";
 import { NewsForm } from "@/components/admin/news/NewsForm";
 import { StateMessage } from "@/components/ui/StateMessage";
 

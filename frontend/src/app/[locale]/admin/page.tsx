@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 
 async function Home() {
   const t = await getTranslations("admin");
+  const nav = await getTranslations("nav");
   const me = await getMe();
 
   return (
@@ -17,9 +18,19 @@ async function Home() {
         </div>
         <LogoutButton />
       </div>
-      <Link href="/admin/news" className="rounded-base bg-surface px-6 py-8 font-heading text-card text-navy hover:underline">
-        {t("news.title")}
-      </Link>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {[
+          { href: "/admin/news", label: t("news.title") },
+          { href: "/admin/pages/about", label: nav("about") },
+          { href: "/admin/pages/contact", label: nav("contact") },
+        ].map((section) => (
+          <li key={section.href}>
+            <Link href={section.href} className="block rounded-base bg-surface px-6 py-8 font-heading text-card text-navy hover:underline">
+              {section.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

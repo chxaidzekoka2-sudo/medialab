@@ -20,6 +20,19 @@ public class InfoPage {
 
 	private String body;
 
+	protected InfoPage() {
+	}
+
+	public InfoPage(String code, String locale) {
+		this.code = code;
+		this.locale = locale;
+	}
+
+	public void edit(String title, String body) {
+		this.title = title;
+		this.body = body;
+	}
+
 	public String getTitle() {
 		return title;
 	}
