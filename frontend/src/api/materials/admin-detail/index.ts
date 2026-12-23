@@ -1,0 +1,1 @@
+export { getAdminMaterial } from "./getAdminMaterial";

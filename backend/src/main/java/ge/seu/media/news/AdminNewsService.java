@@ -2,16 +2,13 @@ package ge.seu.media.news;
 
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.NotFoundException;
-import ge.seu.media.material.Author;
-import ge.seu.media.material.AuthorRepository;
-import ge.seu.media.material.MaterialAuthor;
+import ge.seu.media.material.AuthorService;
+import ge.seu.media.material.PublicIds;
 import ge.seu.media.material.dto.AuthorResponse;
 import ge.seu.media.news.dto.AdminNewsPageResponse;
 import ge.seu.media.news.dto.AdminNewsResponse;
 import ge.seu.media.news.dto.AdminNewsRow;
-import ge.seu.media.news.dto.NewsAuthorRequest;
 import ge.seu.media.news.dto.NewsRequest;
-import java.security.SecureRandom;
 import java.time.Instant;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,13 +19,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class AdminNewsService {
 
-	private static final String ID_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";
-
 	private final NewsRepository news;
-	private final AuthorRepository authors;
-	private final SecureRandom random = new SecureRandom();
+	private final AuthorService authors;
 
-	public AdminNewsService(NewsRepository news, AuthorRepository authors) {
+	public AdminNewsService(NewsRepository news, AuthorService authors) {
 		this.news = news;
 		this.authors = authors;
 	}
@@ -48,7 +42,7 @@ public class AdminNewsService {
 
 	@Transactional
 	public AdminNewsResponse create(NewsRequest request) {
-		var item = new News(newPublicId());
+		var item = new News(PublicIds.next());
 		apply(item, request);
 		return toResponse(news.save(item));
 	}
@@ -83,26 +77,9 @@ public class AdminNewsService {
 	}
 
 	private void apply(News item, NewsRequest request) {
-		var list = request.authors().stream().map(this::toAuthor).toList();
+		var list = authors.resolve(request.authors());
 		var image = request.imageUrl() == null || request.imageUrl().isEmpty() ? null : request.imageUrl();
 		item.edit(request.title().strip(), request.body().strip(), image, request.academicYear(), request.semester(), list);
-	}
-
-	// იმავე სახელისა და გვარის ავტორი ხელახლა არ იქმნება.
-	private MaterialAuthor toAuthor(NewsAuthorRequest request) {
-		var firstName = request.firstName().strip();
-		var lastName = request.lastName().strip();
-		var author = authors.findFirstByFirstNameAndLastNameOrderById(firstName, lastName)
-				.orElseGet(() -> authors.save(new Author(firstName, lastName)));
-		return new MaterialAuthor(author, request.role().strip());
-	}
-
-	private String newPublicId() {
-		var id = new StringBuilder();
-		for (int i = 0; i < 10; i++) {
-			id.append(ID_CHARS.charAt(random.nextInt(ID_CHARS.length())));
-		}
-		return id.toString();
 	}
 
 	private AdminNewsResponse toResponse(News n) {

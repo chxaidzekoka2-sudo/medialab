@@ -30,6 +30,15 @@ public interface MaterialRepository extends Repository<Material, Long> {
 	@EntityGraph(attributePaths = "section")
 	Optional<Material> findByPublicIdAndStatus(String publicId, MaterialStatus status);
 
+	// ქვემოთ სამი: მხოლოდ ადმინისტრატორისთვის, ყველა სტატუსი.
+	@EntityGraph(attributePaths = "section")
+	Page<Material> findAll(Pageable pageable);
+
+	@EntityGraph(attributePaths = "section")
+	Optional<Material> findByPublicId(String publicId);
+
+	Material save(Material material);
+
 	@Query("""
 			select distinct m.academicYear from Material m
 			where m.status = ge.seu.media.material.MaterialStatus.PUBLISHED

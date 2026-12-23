@@ -43,7 +43,7 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
               aria-label={t("open", { number: index + 1 })}
               className="relative block aspect-video w-full cursor-pointer overflow-hidden rounded-base bg-surface focus-visible:outline-2 focus-visible:outline-navy"
             >
-              <Image src={photo} alt="" fill sizes="(min-width: 1024px) 270px, 50vw" className="object-cover" />
+              <Image src={photo} unoptimized={photo.startsWith("https://")} alt="" fill sizes="(min-width: 1024px) 270px, 50vw" className="object-cover" />
             </button>
           </li>
         ))}
@@ -58,7 +58,7 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
       >
         {current !== null && (
           <div className="relative size-full">
-            <Image src={photos[current]} alt={t("alt", { number: current + 1 })} fill sizes="100vw" className="object-contain" />
+            <Image src={photos[current]} unoptimized={photos[current].startsWith("https://")} alt={t("alt", { number: current + 1 })} fill sizes="100vw" className="object-contain" />
             <button type="button" onClick={() => setCurrent(null)} aria-label={t("close")} className={`${control} top-3 right-3`}>
               <CloseIcon />
             </button>

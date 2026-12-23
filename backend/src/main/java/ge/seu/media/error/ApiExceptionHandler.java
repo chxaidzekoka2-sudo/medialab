@@ -31,6 +31,12 @@ public class ApiExceptionHandler {
 		return new ApiError("WRONG_CREDENTIALS");
 	}
 
+	@ExceptionHandler(IncompleteException.class)
+	@ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
+	ApiError incomplete(IncompleteException e) {
+		return new ApiError("INCOMPLETE");
+	}
+
 	@ExceptionHandler(ConflictException.class)
 	@ResponseStatus(HttpStatus.CONFLICT)
 	ApiError conflict(ConflictException e) {

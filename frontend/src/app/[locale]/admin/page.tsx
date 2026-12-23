@@ -18,8 +18,9 @@ async function Home() {
         </div>
         <LogoutButton />
       </div>
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
+          { href: "/admin/materials", label: t("materials.title") },
           { href: "/admin/news", label: t("news.title") },
           { href: "/admin/pages/about", label: nav("about") },
           { href: "/admin/pages/contact", label: nav("contact") },

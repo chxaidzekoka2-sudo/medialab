@@ -1,6 +1,7 @@
 package ge.seu.media.news.dto;
 
 import ge.seu.media.material.Semester;
+import ge.seu.media.material.dto.AuthorRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -18,5 +19,5 @@ public record NewsRequest(
 		@Size(max = 500) @Pattern(regexp = "|https://\\S+|/(?!/)\\S*") String imageUrl,
 		@NotNull @Min(2000) @Max(2100) Integer academicYear,
 		@NotNull Semester semester,
-		@NotEmpty @Size(max = 10) List<@NotNull @Valid NewsAuthorRequest> authors) {
+		@NotEmpty @Size(max = 10) List<@NotNull @Valid AuthorRequest> authors) {
 }

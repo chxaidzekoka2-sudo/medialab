@@ -9,6 +9,7 @@ export const apiErrors = {
   unauthorized: "შესვლა საჭიროა",
   invalid: "შეყვანილი მონაცემი არასწორია",
   conflict: "ჩანაწერი ამასობაში შეიცვალა",
+  incomplete: "სავალდებულო ველი ცარიელია",
 } as const;
 
 async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
@@ -53,6 +54,7 @@ export async function apiSend(method: "POST" | "PUT", path: string, body?: unkno
   if (response.status === 401) throw new Error(apiErrors.unauthorized);
   if (response.status === 400) throw new Error(apiErrors.invalid);
   if (response.status === 409) throw new Error(apiErrors.conflict);
+  if (response.status === 422) throw new Error(apiErrors.incomplete);
   if (!response.ok) throw new Error(apiErrors.response);
   return response;
 }

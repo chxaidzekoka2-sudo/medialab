@@ -148,19 +148,37 @@
       "title": "News",
       "add": "New item",
       "edit": "Edit news",
-      "status": "Status",
+      "body": "Text",
+      "imageUrl": "Image link (optional)"
+    },
+    "pages": {
+      "ge": "Georgian",
+      "en": "English",
+      "title": "Title",
+      "body": "Text",
+      "hint": "Start a new paragraph with an empty line. Changes appear on the site immediately.",
+      "invalid": "Fill in the title and text in both languages",
+      "saved": "Saved",
+      "save": "Save"
+    },
+    "status": {
       "DRAFT": "Draft",
+      "PENDING": "Waiting for approval",
+      "RETURNED": "Returned",
       "PUBLISHED": "Published",
-      "DEACTIVATED": "Turned off",
+      "DEACTIVATED": "Turned off"
+    },
+    "actions": {
+      "status": "Status",
       "publish": "Publish",
       "deactivate": "Turn off",
       "cancel": "Cancel",
       "confirmDeactivate": "“{title}” will be removed from the site. The record is not deleted.",
-      "actionFailed": "Failed",
       "previous": "Previous",
       "next": "Next",
-      "body": "Text",
-      "imageUrl": "Image link (optional)",
+      "incomplete": "Cannot publish: fill in the description, cover, an author and the work itself"
+    },
+    "form": {
       "year": "Academic year start",
       "authors": "Authors",
       "firstName": "First name",
@@ -176,18 +194,32 @@
         "imageUrl": "image link",
         "academicYear": "year",
         "semester": "semester",
-        "authors": "authors"
+        "authors": "authors",
+        "description": "description",
+        "coverUrl": "cover link",
+        "pdfUrl": "PDF link",
+        "audioUrl": "audio link",
+        "videoUrl": "video link (YouTube)",
+        "durationSeconds": "duration (mm:ss)",
+        "photos": "photos",
+        "transcript": "transcript",
+        "section": "section"
       }
     },
-    "pages": {
-      "ge": "Georgian",
-      "en": "English",
-      "title": "Title",
-      "body": "Text",
-      "hint": "Start a new paragraph with an empty line. Changes appear on the site immediately.",
-      "invalid": "Fill in the title and text in both languages",
-      "saved": "Saved",
-      "save": "Save"
+    "materials": {
+      "title": "Materials",
+      "add": "New material",
+      "edit": "Edit material",
+      "section": "Section",
+      "hint": "A draft needs only a title. Publishing needs a description, cover, one author and the work itself.",
+      "description": "Description",
+      "coverUrl": "Cover image link",
+      "pdfUrl": "PDF link",
+      "audioUrl": "Audio link (https)",
+      "videoUrl": "YouTube video link",
+      "duration": "Duration, mm:ss (optional)",
+      "transcript": "Transcript (optional)",
+      "photos": "Photo links, one per line (up to 60)"
     }
   }
 }

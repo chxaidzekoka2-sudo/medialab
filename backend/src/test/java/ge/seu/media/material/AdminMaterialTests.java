@@ -1,0 +1,95 @@
+package ge.seu.media.material;
+
+import static org.hamcrest.Matchers.contains;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.jayway.jsonpath.JsonPath;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+import org.springframework.transaction.annotation.Transactional;
+
+@SpringBootTest
+@ActiveProfiles("test")
+@AutoConfigureMockMvc
+@Transactional
+class AdminMaterialTests {
+
+	@Autowired
+	MockMvc mvc;
+
+	private static final String AUTHOR = "[{\"firstName\":\"ნინო\",\"lastName\":\"ბერიძე\",\"role\":\"ფოტოგრაფი\"}]";
+
+	private static MockHttpServletRequestBuilder asAdmin(MockHttpServletRequestBuilder request) {
+		return request.with(user("boss").roles("ADMIN")).with(csrf()).contentType(MediaType.APPLICATION_JSON);
+	}
+
+	private static String body(String section, String cover, String authors, String video, String photos) {
+		return """
+				{"section":"%s","title":"სათაური","description":"აღწერა","academicYear":2026,"semester":"FALL",
+				"coverUrl":"%s","authors":%s,"pdfUrl":"","audioUrl":"","transcript":"","videoUrl":"%s",
+				"durationSeconds":null,"photos":%s}
+				""".formatted(section, cover, authors, video, photos);
+	}
+
+	private String create(String body) throws Exception {
+		var json = mvc.perform(asAdmin(post("/admin/materials")).content(body))
+				.andExpect(status().isCreated())
+				.andReturn().getResponse().getContentAsString();
+		return JsonPath.read(json, "$.publicId");
+	}
+
+	@Test
+	void incompleteDraftCannotBePublished() throws Exception {
+		var id = create(body("FRAME", "", "[]", "", "[]"));
+
+		mvc.perform(asAdmin(post("/admin/materials/" + id + "/publish"))).andExpect(status().is(422));
+		mvc.perform(get("/materials/" + id)).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void publishesKeepsPhotoCountAndDeactivates() throws Exception {
+		var id = create(body("FRAME", "/c.jpg", AUTHOR, "", "[\"/a.jpg\",\"/b.jpg\",\"/c.jpg\"]"));
+		mvc.perform(asAdmin(post("/admin/materials/" + id + "/publish"))).andExpect(status().isNoContent());
+
+		mvc.perform(asAdmin(put("/admin/materials/" + id))
+				.content(body("FRAME", "/c.jpg", AUTHOR, "", "[\"/b.jpg\",\"/a.jpg\"]")))
+				.andExpect(status().isOk());
+		mvc.perform(get("/materials/" + id))
+				.andExpect(jsonPath("$.material.photoCount").value(2))
+				.andExpect(jsonPath("$.photos").value(contains("/b.jpg", "/a.jpg")));
+
+		mvc.perform(asAdmin(post("/admin/materials/" + id + "/deactivate"))).andExpect(status().isNoContent());
+		mvc.perform(get("/materials/" + id)).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void keepsOnlyTheWorkOfItsSectionAndSectionCannotChange() throws Exception {
+		var id = create(body("TV", "/c.jpg", AUTHOR, "https://youtu.be/abcdefghijk", "[\"/a.jpg\"]"));
+
+		mvc.perform(asAdmin(get("/admin/materials/" + id))).andExpect(jsonPath("$.photos").isEmpty());
+		mvc.perform(asAdmin(put("/admin/materials/" + id)).content(body("FRAME", "", "[]", "", "[]")))
+				.andExpect(status().isConflict());
+	}
+
+	@Test
+	void rejectsBadLinksAndOtherRoles() throws Exception {
+		for (String content : new String[] { body("TV", "", "[]", "https://example.com/video", "[]"),
+				body("TV", "javascript:alert(1)", "[]", "", "[]"), body("FRAME", "", "[]", "", "[\"//evil/a.jpg\"]") }) {
+			mvc.perform(asAdmin(post("/admin/materials")).content(content)).andExpect(status().isBadRequest());
+		}
+		mvc.perform(get("/admin/materials")).andExpect(status().isUnauthorized());
+		mvc.perform(get("/admin/materials").with(user("u").roles("UPLOADER"))).andExpect(status().isForbidden());
+	}
+}

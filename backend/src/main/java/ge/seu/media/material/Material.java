@@ -76,6 +76,69 @@ public class Material {
 	@BatchSize(size = 50)
 	private List<MaterialAuthor> authors = new ArrayList<>();
 
+	protected Material() {
+	}
+
+	// ახალი მასალა ყოველთვის მონახაზია. განყოფილება შემდეგ აღარ იცვლება.
+	public Material(String publicId, Section section) {
+		this.publicId = publicId;
+		this.section = section;
+		this.status = MaterialStatus.DRAFT;
+	}
+
+	public void describe(String title, String description, int academicYear, Semester semester, String coverUrl,
+			List<MaterialAuthor> newAuthors) {
+		this.title = title;
+		this.description = description;
+		this.academicYear = academicYear;
+		this.semester = semester;
+		this.coverUrl = coverUrl;
+		authors.clear();
+		authors.addAll(newAuthors);
+	}
+
+	// ინახება მხოლოდ განყოფილების შესაბამისი ნამუშევარი.
+	public void attachWork(String pdfUrl, String audioUrl, String transcript, String videoUrl, Integer durationSeconds,
+			List<String> newPhotos) {
+		var code = section.getCode();
+		this.pdfUrl = code == SectionCode.PRINT_MEDIA ? pdfUrl : null;
+		this.audioUrl = code == SectionCode.ON_AIR ? audioUrl : null;
+		this.transcript = code == SectionCode.ON_AIR ? transcript : null;
+		this.videoUrl = code == SectionCode.TV ? videoUrl : null;
+		this.durationSeconds = code == SectionCode.ON_AIR || code == SectionCode.TV ? durationSeconds : null;
+		photos.clear();
+		if (code == SectionCode.FRAME) {
+			photos.addAll(newPhotos);
+		}
+		photoCount = photos.isEmpty() ? null : photos.size();
+	}
+
+	public boolean isComplete() {
+		var work = switch (section.getCode()) {
+			case PRINT_MEDIA -> pdfUrl != null;
+			case ON_AIR -> audioUrl != null;
+			case TV -> videoUrl != null;
+			case FRAME -> !photos.isEmpty();
+		};
+		return work && !title.isBlank() && !description.isBlank() && coverUrl != null && !authors.isEmpty();
+	}
+
+	// ხელახლა გამოქვეყნებისას პირველი თარიღი რჩება.
+	public void publish(Instant now) {
+		status = MaterialStatus.PUBLISHED;
+		if (publishedAt == null) {
+			publishedAt = now;
+		}
+	}
+
+	public void deactivate() {
+		status = MaterialStatus.DEACTIVATED;
+	}
+
+	public MaterialStatus getStatus() {
+		return status;
+	}
+
 	public String getPublicId() {
 		return publicId;
 	}

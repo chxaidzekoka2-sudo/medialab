@@ -11,7 +11,7 @@ import { SelectField } from "@/components/ui/SelectField";
 import { TextArea } from "@/components/ui/TextArea";
 import { TextField } from "@/components/ui/TextField";
 import { useRouter } from "@/i18n/navigation";
-import { AuthorFields, type AuthorRow } from "./AuthorFields";
+import { AuthorFields, type AuthorRow } from "@/components/admin/AuthorFields";
 
 const emptyRows: AuthorRow[] = [{ key: 0, firstName: "", lastName: "", role: "" }];
 
@@ -35,6 +35,7 @@ export function NewsForm({ item, defaultYear }: { item?: AdminNews; defaultYear:
     }
     save.reset();
     router.push("/admin/news");
+    router.refresh();
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -51,7 +52,7 @@ export function NewsForm({ item, defaultYear }: { item?: AdminNews; defaultYear:
       <TextArea name="body" label={t("admin.news.body")} defaultValue={item?.body} maxLength={20000} />
       <TextField name="imageUrl" label={t("admin.news.imageUrl")} defaultValue={item?.imageUrl ?? ""} maxLength={500} />
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField name="academicYear" type="number" label={t("admin.news.year")} defaultValue={item?.academicYear ?? defaultYear} />
+        <TextField name="academicYear" type="number" label={t("admin.form.year")} defaultValue={item?.academicYear ?? defaultYear} />
         <SelectField
           name="semester"
           label={t("filters.semester")}
@@ -63,13 +64,13 @@ export function NewsForm({ item, defaultYear }: { item?: AdminNews; defaultYear:
       {(invalid.length > 0 || save.isError) && (
         <p role="alert" className="text-meta font-bold text-ink">
           {invalid.length > 0
-            ? t("admin.news.invalid", { fields: invalid.map((field) => t(`admin.news.fields.${field}`)).join(", ") })
+            ? t("admin.form.invalid", { fields: invalid.map((field) => t(`admin.form.fields.${field}`)).join(", ") })
             : t("admin.failed")}
         </p>
       )}
       <div>
         <Button type="submit" disabled={save.isPending}>
-          {t("admin.news.save")}
+          {t("admin.form.save")}
         </Button>
       </div>
     </form>

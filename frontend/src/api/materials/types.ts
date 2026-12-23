@@ -48,3 +48,77 @@ export type MaterialsParams = {
 };
 
 export const yearsSchema = z.array(z.number());
+
+export const materialStatuses = ["DRAFT", "PENDING", "RETURNED", "PUBLISHED", "DEACTIVATED"] as const;
+export type MaterialStatus = (typeof materialStatuses)[number];
+
+export const adminMaterialPageSchema = z.object({
+  items: z.array(
+    z.object({
+      publicId: z.string(),
+      title: z.string(),
+      sectionBrand: z.string(),
+      status: z.enum(materialStatuses),
+      publishedAt: z.string().nullable(),
+    }),
+  ),
+  page: z.number(),
+  totalPages: z.number(),
+});
+
+const file = z.string().trim().max(500).regex(/^(|https:\/\/\S+|\/(?!\/)\S*)$/);
+const youtube = /^(|https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?(\S*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)[\w-]{11}([?&#]\S*)?)$/;
+
+// ფორმის შემოწმება; იგივე წესები ბექშიც მოწმდება.
+export const materialInputSchema = z.object({
+  section: z.enum(sectionCodes),
+  title: z.string().trim().min(1).max(200),
+  description: z.string().trim().max(20000),
+  academicYear: z.coerce.number().int().min(2000).max(2100),
+  semester: z.enum(["FALL", "SPRING"]),
+  coverUrl: file,
+  authors: z
+    .array(z.object({ firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().min(1).max(100), role: z.string().trim().min(1).max(100) }))
+    .max(10),
+  pdfUrl: file,
+  audioUrl: z.string().trim().max(500).regex(/^(|https:\/\/\S+)$/),
+  transcript: z.string().max(100000),
+  videoUrl: z.string().trim().max(500).regex(youtube),
+  // „წთ:წმ“ წამებად; ცარიელი ნიშნავს, რომ ხანგრძლივობა უცნობია.
+  durationSeconds: z
+    .string()
+    .trim()
+    .regex(/^(|\d{1,3}:[0-5]\d)$/)
+    .transform((value) => {
+      const [minutes, seconds] = value.split(":").map(Number);
+      return value ? minutes * 60 + seconds : null;
+    })
+    .refine((value) => value !== 0),
+  // ყოველ ხაზზე ერთი ფოტოს ბმული; თანმიმდევრობა ინახება.
+  photos: z
+    .string()
+    .transform((value) => value.split("\n").map((line) => line.trim()).filter(Boolean))
+    .pipe(z.array(file).max(60)),
+});
+
+export const adminMaterialSchema = z.object({
+  publicId: z.string(),
+  section: z.enum(sectionCodes),
+  title: z.string(),
+  description: z.string(),
+  academicYear: z.number(),
+  semester: z.enum(["FALL", "SPRING"]),
+  status: z.enum(materialStatuses),
+  coverUrl: z.string().nullable(),
+  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string() })),
+  pdfUrl: z.string().nullable(),
+  audioUrl: z.string().nullable(),
+  transcript: z.string().nullable(),
+  videoUrl: z.string().nullable(),
+  durationSeconds: z.number().nullable(),
+  photos: z.array(z.string()),
+});
+
+export type AdminMaterialPage = z.infer<typeof adminMaterialPageSchema>;
+export type AdminMaterial = z.infer<typeof adminMaterialSchema>;
+export type MaterialInput = z.infer<typeof materialInputSchema>;

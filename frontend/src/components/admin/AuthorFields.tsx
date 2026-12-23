@@ -5,10 +5,10 @@ import { TextField } from "@/components/ui/TextField";
 
 export type AuthorRow = { key: number; firstName: string; lastName: string; role: string };
 
-type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void };
+type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void; minRows?: number };
 
-export function AuthorFields({ rows, onChange }: Props) {
-  const t = useTranslations("admin.news");
+export function AuthorFields({ rows, onChange, minRows = 1 }: Props) {
+  const t = useTranslations("admin.form");
   const set = (key: number, patch: Partial<AuthorRow>) =>
     onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
 
@@ -23,7 +23,7 @@ export function AuthorFields({ rows, onChange }: Props) {
           <button
             type="button"
             onClick={() => onChange(rows.filter((r) => r.key !== row.key))}
-            disabled={rows.length === 1}
+            disabled={rows.length <= minRows}
             aria-label={t("removeAuthor")}
             className="flex size-12 cursor-pointer items-center justify-center text-navy disabled:cursor-default disabled:opacity-50"
           >
@@ -33,7 +33,7 @@ export function AuthorFields({ rows, onChange }: Props) {
       ))}
       <div>
         <Button
-          onClick={() => onChange([...rows, { key: Math.max(...rows.map((r) => r.key)) + 1, firstName: "", lastName: "", role: "" }])}
+          onClick={() => onChange([...rows, { key: Math.max(-1, ...rows.map((r) => r.key)) + 1, firstName: "", lastName: "", role: "" }])}
           disabled={rows.length >= 10}
         >
           {t("addAuthor")}
