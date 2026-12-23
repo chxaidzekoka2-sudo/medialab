@@ -5,6 +5,7 @@ export const apiErrors = {
   network: "სერვერთან დაკავშირება ვერ მოხერხდა",
   response: "სერვერმა შეცდომა დააბრუნა",
   format: "სერვერის პასუხი მოულოდნელია",
+  notFound: "ვერ მოიძებნა",
 } as const;
 
 async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
@@ -23,6 +24,7 @@ export async function apiGet<T>(path: string, schema: z.ZodType<T>): Promise<T> 
   const response = await fetch(`${base}${path}`, { headers, cache: "no-store" }).catch(() => {
     throw new Error(apiErrors.network);
   });
+  if (response.status === 404) throw new Error(apiErrors.notFound);
   if (!response.ok) throw new Error(apiErrors.response);
 
   const parsed = schema.safeParse(await response.json());

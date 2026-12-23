@@ -1,6 +1,8 @@
 package ge.seu.media.material;
 
+import ge.seu.media.error.NotFoundException;
 import ge.seu.media.material.dto.AuthorResponse;
+import ge.seu.media.material.dto.MaterialDetailResponse;
 import ge.seu.media.material.dto.MaterialPageResponse;
 import ge.seu.media.material.dto.MaterialResponse;
 import ge.seu.media.material.dto.SectionResponse;
@@ -37,6 +39,13 @@ public class MaterialService {
 	@Transactional(readOnly = true)
 	public List<Integer> publishedYears(SectionCode section) {
 		return repository.findPublishedYears(section);
+	}
+
+	@Transactional(readOnly = true)
+	public MaterialDetailResponse publishedOne(String publicId) {
+		var material = repository.findByPublicIdAndStatus(publicId, MaterialStatus.PUBLISHED)
+				.orElseThrow(NotFoundException::new);
+		return new MaterialDetailResponse(toResponse(material), material.getAudioUrl(), material.getTranscript());
 	}
 
 	// ზედმეტი ჰარები და ასოების ზომა ძებნაზე არ მოქმედებს. ცარიელი ნიშნავს „ძებნის გარეშე“.

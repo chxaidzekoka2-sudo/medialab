@@ -15,6 +15,14 @@ export const materialSchema = z.object({
   authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string() })),
 });
 
+export const materialDetailSchema = z.object({
+  material: materialSchema.extend({ academicYear: z.number(), semester: z.enum(["FALL", "SPRING"]) }),
+  audioUrl: z.string().startsWith("https://").nullable(),
+  transcript: z.string().nullable(),
+});
+
+export type MaterialDetail = z.infer<typeof materialDetailSchema>;
+
 export const materialPageSchema = z.object({
   items: z.array(materialSchema),
   page: z.number(),

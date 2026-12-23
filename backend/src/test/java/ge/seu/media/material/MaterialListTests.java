@@ -98,6 +98,18 @@ class MaterialListTests {
 	}
 
 	@Test
+	void opensOnlyPublishedMaterial() throws Exception {
+		mvc.perform(get("/materials/newer00001"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.material.authors[*].lastName").value(contains("ბერიძე", "მამალაძე")));
+		for (String hidden : new String[] { "DRAFT00001", "PENDI00001", "RETUR00001", "DEACT00001", "missing001" }) {
+			mvc.perform(get("/materials/" + hidden))
+					.andExpect(status().isNotFound())
+					.andExpect(jsonPath("$.code").value("NOT_FOUND"));
+		}
+	}
+
+	@Test
 	void rejectsUnknownSection() throws Exception {
 		mvc.perform(get("/materials?section=NOPE"))
 				.andExpect(status().isBadRequest())

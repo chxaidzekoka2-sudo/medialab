@@ -16,6 +16,12 @@ public class ApiExceptionHandler {
 		return new ApiError("BAD_REQUEST");
 	}
 
+	@ExceptionHandler(NotFoundException.class)
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	ApiError notFound(NotFoundException e) {
+		return new ApiError("NOT_FOUND");
+	}
+
 	@ExceptionHandler(DataAccessException.class)
 	@ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
 	ApiError database(DataAccessException e) {

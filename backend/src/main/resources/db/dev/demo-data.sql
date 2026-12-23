@@ -192,3 +192,15 @@ ON CONFLICT (public_id) DO NOTHING;
 INSERT INTO material_author (material_id, author_id, role, position)
 SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.public_id = 'kvali00002' AND a.first_name = 'ნინო' AND a.last_name = 'ბერიძე'
 ON CONFLICT DO NOTHING;
+
+-- სატესტო ბმული: აუდიოსერვისი ჯერ არ არის შერჩეული.
+UPDATE material SET audio_url = 'https://example.com/audio/' || public_id WHERE section_code = 'ON_AIR' AND audio_url IS NULL;
+UPDATE material SET transcript = 'ჟურნალისტი: საათი თორმეტს უჩვენებს. ქუჩა, რომელიც დღისით ცარიელია, ახლა ფარნებით არის განათებული.
+გამყიდველი: დღისით სხვა სამსახური მაქვს. აქ ათი წელია ვდგავარ, ხალხი უკვე მიცნობს.
+ჟურნალისტი: რას ყიდულობენ ყველაზე ხშირად ამ დროს?
+გამყიდველი: ცხელ პურს და ჩაის. ზამთარში ყველა თბილს ეძებს.
+ჟურნალისტი: ბაზრობა დილის ხუთ საათზე იხურება, როცა ქალაქი ნელ-ნელა იღვიძებს.' WHERE public_id = 'night00001';
+INSERT INTO author (first_name, last_name) SELECT 'ქეთევან', 'სულაბერიძე' WHERE NOT EXISTS (SELECT 1 FROM author WHERE last_name = 'სულაბერიძე');
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ხელმძღვანელი ლექტორი', 3 FROM material m, author a WHERE m.public_id = 'night00001' AND a.last_name = 'სულაბერიძე'
+ON CONFLICT DO NOTHING;

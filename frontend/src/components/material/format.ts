@@ -11,6 +11,16 @@ export function formatDate(iso: string) {
   return dateFormat.format(new Date(iso)).replaceAll("/", ".");
 }
 
+// „12 დეკემბერი 2026“. მხოლოდ სერვერზე გამოიყენება.
+export function formatLongDate(iso: string, locale: string) {
+  return new Intl.DateTimeFormat(locale === "ge" ? "ka-GE" : "en-GB", {
+    timeZone: "Asia/Tbilisi",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(iso));
+}
+
 export function formatDuration(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }

@@ -1,6 +1,7 @@
 package ge.seu.media.material;
 
 import java.util.List;
+import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -24,6 +25,10 @@ public interface MaterialRepository extends Repository<Material, Long> {
 			            or locate(:author, lower(concat(a.author.lastName, ' ', a.author.firstName))) > 0)))
 			""")
 	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, String author, Pageable pageable);
+
+	// მხოლოდ გამოქვეყნებული: სხვა სტატუსის მასალა საჯაროდ არ არსებობს.
+	@EntityGraph(attributePaths = "section")
+	Optional<Material> findByPublicIdAndStatus(String publicId, MaterialStatus status);
 
 	@Query("""
 			select distinct m.academicYear from Material m

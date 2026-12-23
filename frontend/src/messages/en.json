@@ -54,7 +54,8 @@
     "loading": "Loading…",
     "empty": "Nothing published yet",
     "error": "Could not load the materials",
-    "noMatch": "No materials match this filter"
+    "noMatch": "No materials match this filter",
+    "notFound": "Page not found"
   },
   "onAir": {
     "subtitle": "Radio stories and podcasts"
@@ -80,5 +81,19 @@
     "count": "{count} works · search is by author name only",
     "none": "No author found. Check the first and last name.",
     "prompt": "Type an author's first and last name in the field above."
+  },
+  "audio": {
+    "listen": "Listen on the audio service",
+    "newTab": "Opens in a new tab",
+    "unavailable": "Audio is unavailable right now",
+    "transcript": "Transcript",
+    "noTranscript": "No transcript"
+  },
+  "detail": {
+    "authors": "Authors",
+    "share": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copyFailed": "Could not copy"
   }
 }

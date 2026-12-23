@@ -53,6 +53,10 @@ public class Material {
 
 	private Integer photoCount;
 
+	private String audioUrl;
+
+	private String transcript;
+
 	@ElementCollection
 	@CollectionTable(name = "material_author", joinColumns = @JoinColumn(name = "material_id"))
 	@OrderColumn(name = "position")
@@ -98,6 +102,14 @@ public class Material {
 
 	public Integer getPhotoCount() {
 		return photoCount;
+	}
+
+	public String getAudioUrl() {
+		return audioUrl;
+	}
+
+	public String getTranscript() {
+		return transcript;
 	}
 
 	public List<MaterialAuthor> getAuthors() {
