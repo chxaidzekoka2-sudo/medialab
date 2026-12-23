@@ -23,19 +23,23 @@
   "sections": {
     "PRINT_MEDIA": {
       "name": "Read",
-      "text": "Student magazines and newspapers, page by page on screen"
+      "text": "Student magazines and newspapers, page by page on screen",
+      "subtitle": "Magazines and newspapers"
     },
     "ON_AIR": {
       "name": "Listen",
-      "text": "Radio stories and podcasts, with transcripts"
+      "text": "Radio stories and podcasts, with transcripts",
+      "subtitle": "Radio stories and podcasts"
     },
     "TV": {
       "name": "Watch",
-      "text": "TV shows and video stories"
+      "text": "TV shows and video stories",
+      "subtitle": "TV shows and video stories"
     },
     "FRAME": {
       "name": "Frame",
-      "text": "Photo reports and photo stories"
+      "text": "Photo reports and photo stories",
+      "subtitle": "Photo reports and photo stories"
     }
   },
   "home": {
@@ -56,9 +60,6 @@
     "error": "Could not load the materials",
     "noMatch": "No materials match this filter",
     "notFound": "Page not found"
-  },
-  "onAir": {
-    "subtitle": "Radio stories and podcasts"
   },
   "filters": {
     "year": "Year",
