@@ -131,5 +131,19 @@
   "info": {
     "empty": "No text yet",
     "error": "Could not load the page"
+  },
+  "admin": {
+    "loginTitle": "Panel sign-in",
+    "testNote": "Temporary test sign-in. It will be replaced with the SEU account.",
+    "username": "Username",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "fill": "Fill in both fields",
+    "wrongCredentials": "Wrong username or password",
+    "failed": "Something went wrong, try again",
+    "title": "Admin panel",
+    "signedInAs": "Signed in as {name}",
+    "noSections": "No management sections yet"
   }
 }

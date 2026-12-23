@@ -20,6 +20,15 @@ server:
   port: 3001
   servlet:
     context-path: /api
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        # path "/": cookie გვერდის მოთხოვნასაც უნდა გაჰყვეს, რომ სერვერმა (SSR) შესვლა დაინახოს.
+        path: /
+        # რეალურ სერვერზე (https) COOKIE_SECURE=true
+        secure: ${COOKIE_SECURE:false}
 
 springdoc:
   swagger-ui:
@@ -28,3 +37,8 @@ springdoc:
 app:
   # სატესტო მასალების ჩაყრა. ჩართვა: .env-ში DEMO_DATA=true
   demo-data: ${DEMO_DATA:false}
+  # დროებითი სატესტო შესვლა SEU-ს ანგარიშის მიერთებამდე. რეალურ სერვერზე გამორთული უნდა იყოს.
+  test-login:
+    enabled: ${TEST_LOGIN:false}
+    username: ${ADMIN_USER:}
+    password: ${ADMIN_PASSWORD:}

@@ -3,3 +3,5 @@ spring:
     url: ${DB_TEST_URL:jdbc:postgresql://localhost:5432/seu_media_test}
 app:
   demo-data: false
+  test-login:
+    enabled: false

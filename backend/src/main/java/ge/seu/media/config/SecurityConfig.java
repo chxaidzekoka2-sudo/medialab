@@ -7,17 +7,35 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.context.SecurityContextRepository;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfTokenRepository;
 
 @Configuration
 public class SecurityConfig {
 
 	// ყველაფერი დახურულია, ჩამოთვლილი საჯარო მისამართების გარდა. CSRF ჩართულია.
 	@Bean
-	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+	CsrfTokenRepository csrfTokenRepository() {
+		var repository = CookieCsrfTokenRepository.withHttpOnlyFalse();
+		repository.setCookiePath("/");
+		return repository;
+	}
+
+	@Bean
+	SecurityFilterChain filterChain(HttpSecurity http, CsrfTokenRepository csrfTokens,
+			SecurityContextRepository contexts) throws Exception {
 		return http
+				.csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens))
+				.securityContext(context -> context.securityContextRepository(contexts))
+				.logout(logout -> logout.logoutUrl("/auth/logout")
+						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*").permitAll()
 						.requestMatchers("/health", "/docs", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
+						.requestMatchers("/auth/csrf", "/auth/login").permitAll()
+						.requestMatchers("/admin/**").hasRole("ADMIN")
 						.anyRequest().authenticated())
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 				.build();

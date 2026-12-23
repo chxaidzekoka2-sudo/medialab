@@ -6,6 +6,7 @@ export const apiErrors = {
   response: "სერვერმა შეცდომა დააბრუნა",
   format: "სერვერის პასუხი მოულოდნელია",
   notFound: "ვერ მოიძებნა",
+  unauthorized: "შესვლა საჭიროა",
 } as const;
 
 async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
@@ -24,10 +25,30 @@ export async function apiGet<T>(path: string, schema: z.ZodType<T>): Promise<T> 
   const response = await fetch(`${base}${path}`, { headers, cache: "no-store" }).catch(() => {
     throw new Error(apiErrors.network);
   });
+  if (response.status === 401) throw new Error(apiErrors.unauthorized);
   if (response.status === 404) throw new Error(apiErrors.notFound);
   if (!response.ok) throw new Error(apiErrors.response);
 
   const parsed = schema.safeParse(await response.json());
   if (!parsed.success) throw new Error(apiErrors.format);
   return parsed.data;
+}
+
+const csrfCookie = () => document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
+
+// ცვლილების მოთხოვნა: მხოლოდ ბრაუზერიდან, CSRF ნიშნით.
+export async function apiPost(path: string, body?: unknown): Promise<Response> {
+  const offline = () => {
+    throw new Error(apiErrors.network);
+  };
+  if (!csrfCookie()) await fetch("/api/auth/csrf", { cache: "no-store" }).catch(offline);
+
+  const response = await fetch(`/api${path}`, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-xsrf-token": decodeURIComponent(csrfCookie() ?? "") },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch(offline);
+  if (response.status === 401) throw new Error(apiErrors.unauthorized);
+  if (!response.ok) throw new Error(apiErrors.response);
+  return response;
 }
