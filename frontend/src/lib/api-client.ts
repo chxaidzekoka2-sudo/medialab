@@ -10,6 +10,10 @@ export const apiErrors = {
   invalid: "შეყვანილი მონაცემი არასწორია",
   conflict: "ჩანაწერი ამასობაში შეიცვალა",
   incomplete: "სავალდებულო ველი ცარიელია",
+  tooLarge: "ფაილი ზღვარზე დიდია",
+  unsupported: "ფაილის ფორმატი დაუშვებელია",
+  tooSmall: "სურათი ზომით პატარაა",
+  damaged: "ფაილი დაზიანებულია ან პაროლით არის დაცული",
 } as const;
 
 async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
@@ -40,21 +44,45 @@ export async function apiGet<T>(path: string, schema: z.ZodType<T>): Promise<T> 
 const csrfCookie = () => document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
 
 // ცვლილების მოთხოვნა: მხოლოდ ბრაუზერიდან, CSRF ნიშნით.
-export async function apiSend(method: "POST" | "PUT", path: string, body?: unknown): Promise<Response> {
+async function send(method: "POST" | "PUT", path: string, body: BodyInit | undefined, contentType?: string): Promise<Response> {
   const offline = () => {
     throw new Error(apiErrors.network);
   };
   if (!csrfCookie()) await fetch("/api/auth/csrf", { cache: "no-store" }).catch(offline);
 
-  const response = await fetch(`/api${path}`, {
-    method,
-    headers: { "content-type": "application/json", "x-xsrf-token": decodeURIComponent(csrfCookie() ?? "") },
-    body: body === undefined ? undefined : JSON.stringify(body),
-  }).catch(offline);
-  if (response.status === 401) throw new Error(apiErrors.unauthorized);
-  if (response.status === 400) throw new Error(apiErrors.invalid);
-  if (response.status === 409) throw new Error(apiErrors.conflict);
-  if (response.status === 422) throw new Error(apiErrors.incomplete);
-  if (!response.ok) throw new Error(apiErrors.response);
+  const headers: Record<string, string> = { "x-xsrf-token": decodeURIComponent(csrfCookie() ?? "") };
+  if (contentType) headers["content-type"] = contentType;
+  return fetch(`/api${path}`, { method, headers, body }).catch(offline);
+}
+
+const statusErrors: Record<number, string> = {
+  400: apiErrors.invalid,
+  401: apiErrors.unauthorized,
+  409: apiErrors.conflict,
+  422: apiErrors.incomplete,
+};
+
+export async function apiSend(method: "POST" | "PUT", path: string, body?: unknown): Promise<Response> {
+  const response = await send(method, path, body === undefined ? undefined : JSON.stringify(body), "application/json");
+  if (!response.ok) throw new Error(statusErrors[response.status] ?? apiErrors.response);
   return response;
+}
+
+const uploadErrors: Record<number, string> = {
+  401: apiErrors.unauthorized,
+  413: apiErrors.tooLarge,
+  415: apiErrors.unsupported,
+};
+
+export async function apiUpload<T>(path: string, form: FormData, schema: z.ZodType<T>): Promise<T> {
+  const response = await send("POST", path, form);
+  if (response.status === 422) {
+    const { code } = (await response.json()) as { code?: string };
+    throw new Error(code === "IMAGE_TOO_SMALL" ? apiErrors.tooSmall : apiErrors.damaged);
+  }
+  if (!response.ok) throw new Error(uploadErrors[response.status] ?? apiErrors.response);
+
+  const parsed = schema.safeParse(await response.json());
+  if (!parsed.success) throw new Error(apiErrors.format);
+  return parsed.data;
 }

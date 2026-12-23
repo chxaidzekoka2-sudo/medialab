@@ -220,6 +220,24 @@
       "duration": "Duration, mm:ss (optional)",
       "transcript": "Transcript (optional)",
       "photos": "Photo links, one per line (up to 60)"
+    },
+    "upload": {
+      "choose": "Upload a file",
+      "chooseMany": "Upload photos",
+      "uploading": "Uploading…",
+      "hint": {
+        "COVER": "JPG, PNG, WebP · up to 5 MB · at least 1200 px wide",
+        "NEWS": "JPG, PNG, WebP · up to 5 MB · at least 1200 px wide",
+        "PHOTO": "JPG, PNG, WebP · up to 10 MB each · long side at least 1600 px",
+        "PDF": "PDF · up to 50 MB"
+      },
+      "errors": {
+        "tooLarge": "The file is too large",
+        "unsupported": "This file format is not allowed",
+        "tooSmall": "The image is too small",
+        "damaged": "The file is damaged or password protected",
+        "failed": "Upload failed"
+      }
     }
   }
 }

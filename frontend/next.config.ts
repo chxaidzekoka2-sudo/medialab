@@ -4,6 +4,12 @@ import createNextIntlPlugin from "next-intl/plugin";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // /api-ზე გადამისამართებისას 50 MB-იანი PDF არ უნდა მოიჭრას (ნაგულისხმევი ზღვარი 10 MB-ია).
+    proxyClientMaxBodySize: "51mb",
+    // ნელი ინტერნეტით დიდი ფაილის ატვირთვა 30 წამზე მეტხანს გრძელდება.
+    proxyTimeout: 300_000,
+  },
   // Tailwind-ის დამუშავება. ამის გარეშე სტილები არ იტვირთება.
   turbopack: {
     rules: {

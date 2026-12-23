@@ -2,6 +2,7 @@ spring:
   datasource:
     url: ${DB_TEST_URL:jdbc:postgresql://localhost:5432/seu_media_test}
 app:
+  storage-dir: target/test-uploads
   demo-data: false
   test-login:
     enabled: false

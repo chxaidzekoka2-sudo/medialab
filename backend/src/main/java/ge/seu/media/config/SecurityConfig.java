@@ -32,7 +32,7 @@ public class SecurityConfig {
 				.logout(logout -> logout.logoutUrl("/auth/logout")
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*").permitAll()
+						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*", "/files/*").permitAll()
 						.requestMatchers("/health", "/docs", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 						.requestMatchers("/auth/csrf", "/auth/login").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")

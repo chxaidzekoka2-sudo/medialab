@@ -6,6 +6,7 @@ import { semesters } from "@/api/materials/types";
 import { useCreateNews } from "@/api/news/create";
 import { newsInputSchema, type AdminNews } from "@/api/news/types";
 import { useUpdateNews } from "@/api/news/update";
+import { UploadField } from "@/components/admin/UploadField";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
 import { TextArea } from "@/components/ui/TextArea";
@@ -50,7 +51,7 @@ export function NewsForm({ item, defaultYear }: { item?: AdminNews; defaultYear:
     <form ref={form} onSubmit={onSubmit} noValidate className="flex max-w-3xl flex-col gap-5">
       <TextField name="title" label={t("table.title")} defaultValue={item?.title} maxLength={200} />
       <TextArea name="body" label={t("admin.news.body")} defaultValue={item?.body} maxLength={20000} />
-      <TextField name="imageUrl" label={t("admin.news.imageUrl")} defaultValue={item?.imageUrl ?? ""} maxLength={500} />
+      <UploadField name="imageUrl" kind="NEWS" label={t("admin.news.imageUrl")} defaultValue={item?.imageUrl ?? ""} />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField name="academicYear" type="number" label={t("admin.form.year")} defaultValue={item?.academicYear ?? defaultYear} />
         <SelectField

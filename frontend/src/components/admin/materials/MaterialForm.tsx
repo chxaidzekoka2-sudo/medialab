@@ -6,6 +6,7 @@ import { useCreateMaterial } from "@/api/materials/create";
 import { materialInputSchema, sectionCodes, semesters, type AdminMaterial, type SectionCode } from "@/api/materials/types";
 import { useUpdateMaterial } from "@/api/materials/update";
 import { AuthorFields, type AuthorRow } from "@/components/admin/AuthorFields";
+import { UploadField } from "@/components/admin/UploadField";
 import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/SelectField";
 import { TextArea } from "@/components/ui/TextArea";
@@ -65,7 +66,7 @@ export function MaterialForm({ item, defaultYear }: { item?: AdminMaterial; defa
       <p className="text-meta text-muted">{t("admin.materials.hint")}</p>
       <TextField name="title" label={t("table.title")} defaultValue={item?.title} maxLength={200} />
       <TextArea name="description" label={t("admin.materials.description")} defaultValue={item?.description} maxLength={20000} />
-      <TextField name="coverUrl" label={t("admin.materials.coverUrl")} defaultValue={item?.coverUrl ?? ""} maxLength={500} />
+      <UploadField name="coverUrl" kind="COVER" label={t("admin.materials.coverUrl")} defaultValue={item?.coverUrl ?? ""} />
       <div className="grid gap-4 sm:grid-cols-2">
         <TextField name="academicYear" type="number" label={t("admin.form.year")} defaultValue={item?.academicYear ?? defaultYear} />
         <SelectField

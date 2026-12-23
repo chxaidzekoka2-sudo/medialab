@@ -2,6 +2,7 @@ package ge.seu.media.error;
 
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
@@ -29,6 +31,17 @@ public class ApiExceptionHandler {
 	@ResponseStatus(HttpStatus.UNAUTHORIZED)
 	ApiError wrongCredentials(AuthenticationException e) {
 		return new ApiError("WRONG_CREDENTIALS");
+	}
+
+	@ExceptionHandler(UploadException.class)
+	ResponseEntity<ApiError> upload(UploadException e) {
+		return ResponseEntity.status(e.status()).body(new ApiError(e.code()));
+	}
+
+	@ExceptionHandler(MaxUploadSizeExceededException.class)
+	@ResponseStatus(HttpStatus.CONTENT_TOO_LARGE)
+	ApiError tooLarge(MaxUploadSizeExceededException e) {
+		return new ApiError("TOO_LARGE");
 	}
 
 	@ExceptionHandler(IncompleteException.class)

@@ -1,8 +1,10 @@
 import { useTranslations } from "next-intl";
 import type { AdminMaterial, SectionCode } from "@/api/materials/types";
+import { UploadField } from "@/components/admin/UploadField";
 import { formatDuration } from "@/components/material/format";
 import { TextArea } from "@/components/ui/TextArea";
 import { TextField } from "@/components/ui/TextField";
+import { PhotosField } from "./PhotosField";
 
 // თავად ნამუშევარი: ველები განყოფილების მიხედვით.
 export function WorkFields({ section, item }: { section: SectionCode; item?: AdminMaterial }) {
@@ -18,7 +20,7 @@ export function WorkFields({ section, item }: { section: SectionCode; item?: Adm
 
   switch (section) {
     case "PRINT_MEDIA":
-      return <TextField name="pdfUrl" label={t("pdfUrl")} defaultValue={item?.pdfUrl ?? ""} maxLength={500} />;
+      return <UploadField name="pdfUrl" kind="PDF" label={t("pdfUrl")} defaultValue={item?.pdfUrl ?? ""} />;
     case "ON_AIR":
       return (
         <>
@@ -35,6 +37,6 @@ export function WorkFields({ section, item }: { section: SectionCode; item?: Adm
         </>
       );
     case "FRAME":
-      return <TextArea name="photos" label={t("photos")} defaultValue={item?.photos.join("\n") ?? ""} />;
+      return <PhotosField label={t("photos")} defaultValue={item?.photos.join("\n") ?? ""} />;
   }
 }

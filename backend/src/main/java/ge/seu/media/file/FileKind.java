@@ -1,0 +1,25 @@
+package ge.seu.media.file;
+
+// ზღვრები BRD-ის „ფაილების ზღვრები“-დან.
+public enum FileKind {
+	COVER(5, 1200, false), NEWS(5, 1200, false), PHOTO(10, 1600, true), PDF(50, 0, false);
+
+	private final long maxBytes;
+	private final int minPixels;
+	private final boolean longSide;
+
+	FileKind(int maxMegabytes, int minPixels, boolean longSide) {
+		this.maxBytes = maxMegabytes * 1024L * 1024L;
+		this.minPixels = minPixels;
+		this.longSide = longSide;
+	}
+
+	long maxBytes() {
+		return maxBytes;
+	}
+
+	// ყდას სიგანე ეთვლება, ფოტოს გრძელი მხარე.
+	boolean isLargeEnough(int width, int height) {
+		return (longSide ? Math.max(width, height) : width) >= minPixels;
+	}
+}

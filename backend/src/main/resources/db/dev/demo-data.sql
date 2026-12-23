@@ -194,7 +194,7 @@ SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.pub
 ON CONFLICT DO NOTHING;
 
 -- სატესტო ბმული: აუდიოსერვისი ჯერ არ არის შერჩეული.
-UPDATE material SET audio_url = 'https://example.com/audio/' || public_id WHERE section_code = 'ON_AIR' AND audio_url IS NULL;
+UPDATE material SET audio_url = 'https://example.com/audio/' || public_id WHERE section_code = 'ON_AIR' AND audio_url IS NULL AND status = 'PUBLISHED';
 UPDATE material SET transcript = 'ჟურნალისტი: საათი თორმეტს უჩვენებს. ქუჩა, რომელიც დღისით ცარიელია, ახლა ფარნებით არის განათებული.
 გამყიდველი: დღისით სხვა სამსახური მაქვს. აქ ათი წელია ვდგავარ, ხალხი უკვე მიცნობს.
 ჟურნალისტი: რას ყიდულობენ ყველაზე ხშირად ამ დროს?
@@ -206,15 +206,15 @@ SELECT m.id, a.id, 'ხელმძღვანელი ლექტორი',
 ON CONFLICT DO NOTHING;
 
 -- სატესტო ვიდეო: Big Buck Bunny (Blender Foundation, ღია ლიცენზია).
-UPDATE material SET video_url = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' WHERE section_code = 'TV' AND video_url IS NULL;
+UPDATE material SET video_url = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' WHERE section_code = 'TV' AND video_url IS NULL AND status = 'PUBLISHED';
 -- სატესტო ფოტოები: ექვსი ილუსტრაცია მეორდება photo_count-ის რაოდენობით.
 INSERT INTO material_photo (material_id, position, url)
 SELECT m.id, n, '/demo/photo-' || (1 + (n - 1) % 6) || '.jpg'
 FROM material m CROSS JOIN LATERAL generate_series(1, m.photo_count) AS n
-WHERE m.section_code = 'FRAME'
+WHERE m.section_code = 'FRAME' AND m.status = 'PUBLISHED'
 ON CONFLICT DO NOTHING;
 -- სატესტო ჟურნალი: ყველა ნომერს ერთი და იგივე გამოგონილი PDF აქვს.
-UPDATE material SET pdf_url = '/demo/magazine.pdf' WHERE section_code = 'PRINT_MEDIA' AND pdf_url IS NULL;
+UPDATE material SET pdf_url = '/demo/magazine.pdf' WHERE section_code = 'PRINT_MEDIA' AND pdf_url IS NULL AND status = 'PUBLISHED';
 
 -- გამოგონილი სატესტო სიახლეები (14, რომ „მეტის ჩვენება“ გამოჩნდეს).
 INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
