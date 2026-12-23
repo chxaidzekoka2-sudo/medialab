@@ -46,7 +46,7 @@ public class MaterialService {
 		var material = repository.findByPublicIdAndStatus(publicId, MaterialStatus.PUBLISHED)
 				.orElseThrow(NotFoundException::new);
 		return new MaterialDetailResponse(toResponse(material), material.getAudioUrl(), material.getTranscript(),
-				material.getVideoUrl(), List.copyOf(material.getPhotos()));
+				material.getVideoUrl(), List.copyOf(material.getPhotos()), material.getPdfUrl());
 	}
 
 	// ზედმეტი ჰარები და ასოების ზომა ძებნაზე არ მოქმედებს. ცარიელი ნიშნავს „ძებნის გარეშე“.

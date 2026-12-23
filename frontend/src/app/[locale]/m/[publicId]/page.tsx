@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { getMaterial } from "@/api/materials/detail";
 import { AudioDetail } from "@/components/detail/AudioDetail";
 import { DetailLayout } from "@/components/detail/DetailLayout";
+import { MagazineDetail } from "@/components/detail/MagazineDetail";
 import { PhotoGallery } from "@/components/detail/PhotoGallery";
 import { VideoDetail } from "@/components/detail/VideoDetail";
 import { StateMessage } from "@/components/ui/StateMessage";
@@ -47,8 +48,8 @@ async function Content({ params }: { params: Props["params"] }) {
       return <VideoDetail detail={detail} />;
     case "FRAME":
       return <DetailLayout material={detail.material} media={<PhotoGallery photos={detail.photos} />} />;
-    default:
-      notFound(); // გადასაფურცლი ჟურნალი ჯერ არ არის აწყობილი.
+    case "PRINT_MEDIA":
+      return <MagazineDetail detail={detail} />;
   }
 }
 

@@ -213,3 +213,5 @@ SELECT m.id, n, '/demo/photo-' || (1 + (n - 1) % 6) || '.jpg'
 FROM material m CROSS JOIN LATERAL generate_series(1, m.photo_count) AS n
 WHERE m.section_code = 'FRAME'
 ON CONFLICT DO NOTHING;
+-- სატესტო ჟურნალი: ყველა ნომერს ერთი და იგივე გამოგონილი PDF აქვს.
+UPDATE material SET pdf_url = '/demo/magazine.pdf' WHERE section_code = 'PRINT_MEDIA' AND pdf_url IS NULL;

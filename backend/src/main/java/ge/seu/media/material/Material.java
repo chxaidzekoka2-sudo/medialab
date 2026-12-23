@@ -60,6 +60,8 @@ public class Material {
 
 	private String videoUrl;
 
+	private String pdfUrl;
+
 	@ElementCollection
 	@CollectionTable(name = "material_photo", joinColumns = @JoinColumn(name = "material_id"))
 	@OrderColumn(name = "position")
@@ -124,6 +126,10 @@ public class Material {
 
 	public String getVideoUrl() {
 		return videoUrl;
+	}
+
+	public String getPdfUrl() {
+		return pdfUrl;
 	}
 
 	public List<String> getPhotos() {

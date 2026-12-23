@@ -21,6 +21,7 @@ export const materialDetailSchema = z.object({
   transcript: z.string().nullable(),
   videoUrl: z.string().nullable(),
   photos: z.array(z.string()),
+  pdfUrl: z.string().nullable(),
 });
 
 export type MaterialDetail = z.infer<typeof materialDetailSchema>;

@@ -108,5 +108,19 @@
     "close": "Close",
     "empty": "No photos",
     "viewer": "Photo viewer"
+  },
+  "magazine": {
+    "loading": "Loading the magazine…",
+    "error": "Could not open the magazine",
+    "unavailable": "The magazine file is unavailable right now",
+    "viewer": "Flipbook magazine",
+    "page": "Page {number}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "close": "Close",
+    "download": "Download PDF"
   }
 }

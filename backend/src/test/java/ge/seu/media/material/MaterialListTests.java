@@ -124,6 +124,14 @@ class MaterialListTests {
 	}
 
 	@Test
+	void returnsMagazinePdfLink() throws Exception {
+		jdbc.sql("update material set pdf_url = '/files/issue.pdf' where public_id = 'older00001'").update();
+
+		mvc.perform(get("/materials/older00001"))
+				.andExpect(jsonPath("$.pdfUrl").value("/files/issue.pdf"));
+	}
+
+	@Test
 	void rejectsUnknownSection() throws Exception {
 		mvc.perform(get("/materials?section=NOPE"))
 				.andExpect(status().isBadRequest())
