@@ -96,5 +96,17 @@
     "copy": "Copy link",
     "copied": "Link copied",
     "copyFailed": "Could not copy"
+  },
+  "video": {
+    "unavailable": "Video is unavailable right now"
+  },
+  "photo": {
+    "open": "Photo {number}, open full screen",
+    "alt": "Photo {number}",
+    "previous": "Previous photo",
+    "next": "Next photo",
+    "close": "Close",
+    "empty": "No photos",
+    "viewer": "Photo viewer"
   }
 }

@@ -45,7 +45,8 @@ public class MaterialService {
 	public MaterialDetailResponse publishedOne(String publicId) {
 		var material = repository.findByPublicIdAndStatus(publicId, MaterialStatus.PUBLISHED)
 				.orElseThrow(NotFoundException::new);
-		return new MaterialDetailResponse(toResponse(material), material.getAudioUrl(), material.getTranscript());
+		return new MaterialDetailResponse(toResponse(material), material.getAudioUrl(), material.getTranscript(),
+				material.getVideoUrl(), List.copyOf(material.getPhotos()));
 	}
 
 	// ზედმეტი ჰარები და ასოების ზომა ძებნაზე არ მოქმედებს. ცარიელი ნიშნავს „ძებნის გარეშე“.

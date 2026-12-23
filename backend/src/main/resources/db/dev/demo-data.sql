@@ -204,3 +204,12 @@ INSERT INTO author (first_name, last_name) SELECT 'ქეთევან', 'ს�
 INSERT INTO material_author (material_id, author_id, role, position)
 SELECT m.id, a.id, 'ხელმძღვანელი ლექტორი', 3 FROM material m, author a WHERE m.public_id = 'night00001' AND a.last_name = 'სულაბერიძე'
 ON CONFLICT DO NOTHING;
+
+-- სატესტო ვიდეო: Big Buck Bunny (Blender Foundation, ღია ლიცენზია).
+UPDATE material SET video_url = 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' WHERE section_code = 'TV' AND video_url IS NULL;
+-- სატესტო ფოტოები: ექვსი ილუსტრაცია მეორდება photo_count-ის რაოდენობით.
+INSERT INTO material_photo (material_id, position, url)
+SELECT m.id, n, '/demo/photo-' || (1 + (n - 1) % 6) || '.jpg'
+FROM material m CROSS JOIN LATERAL generate_series(1, m.photo_count) AS n
+WHERE m.section_code = 'FRAME'
+ON CONFLICT DO NOTHING;

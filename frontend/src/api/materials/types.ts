@@ -19,6 +19,8 @@ export const materialDetailSchema = z.object({
   material: materialSchema.extend({ academicYear: z.number(), semester: z.enum(["FALL", "SPRING"]) }),
   audioUrl: z.string().startsWith("https://").nullable(),
   transcript: z.string().nullable(),
+  videoUrl: z.string().nullable(),
+  photos: z.array(z.string()),
 });
 
 export type MaterialDetail = z.infer<typeof materialDetailSchema>;

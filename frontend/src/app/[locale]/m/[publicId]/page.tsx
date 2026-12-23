@@ -6,6 +6,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { getMaterial } from "@/api/materials/detail";
 import { AudioDetail } from "@/components/detail/AudioDetail";
+import { DetailLayout } from "@/components/detail/DetailLayout";
+import { PhotoGallery } from "@/components/detail/PhotoGallery";
+import { VideoDetail } from "@/components/detail/VideoDetail";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 type Props = PageProps<"/[locale]/m/[publicId]">;
@@ -35,9 +38,18 @@ async function Content({ params }: { params: Props["params"] }) {
     const t = await getTranslations("states");
     return <StateMessage state="error" text={t("error")} />;
   }
-  // ჯერ მხოლოდ აუდიოს გვერდია აწყობილი.
-  if (!detail || detail.material.section.code !== "ON_AIR") notFound();
-  return <AudioDetail detail={detail} />;
+  if (!detail) notFound();
+
+  switch (detail.material.section.code) {
+    case "ON_AIR":
+      return <AudioDetail detail={detail} />;
+    case "TV":
+      return <VideoDetail detail={detail} />;
+    case "FRAME":
+      return <DetailLayout material={detail.material} media={<PhotoGallery photos={detail.photos} />} />;
+    default:
+      notFound(); // გადასაფურცლი ჟურნალი ჯერ არ არის აწყობილი.
+  }
 }
 
 export default function MaterialPage({ params }: Props) {

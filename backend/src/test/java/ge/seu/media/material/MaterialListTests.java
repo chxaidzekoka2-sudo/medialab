@@ -110,6 +110,20 @@ class MaterialListTests {
 	}
 
 	@Test
+	void returnsVideoLinkAndPhotosInUploadOrder() throws Exception {
+		jdbc.sql("update material set video_url = 'https://youtu.be/abcdefghijk' where public_id = 'older00001'").update();
+		jdbc.sql("""
+				insert into material_photo (material_id, position, url)
+				select id, p.position, p.url from material,
+				(values (2, '/b.jpg'), (1, '/a.jpg')) as p (position, url) where public_id = 'older00001'
+				""").update();
+
+		mvc.perform(get("/materials/older00001"))
+				.andExpect(jsonPath("$.videoUrl").value("https://youtu.be/abcdefghijk"))
+				.andExpect(jsonPath("$.photos").value(contains("/a.jpg", "/b.jpg")));
+	}
+
+	@Test
 	void rejectsUnknownSection() throws Exception {
 		mvc.perform(get("/materials?section=NOPE"))
 				.andExpect(status().isBadRequest())

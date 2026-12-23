@@ -1,6 +1,7 @@
 package ge.seu.media.material;
 
 import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -57,6 +58,15 @@ public class Material {
 
 	private String transcript;
 
+	private String videoUrl;
+
+	@ElementCollection
+	@CollectionTable(name = "material_photo", joinColumns = @JoinColumn(name = "material_id"))
+	@OrderColumn(name = "position")
+	@ListIndexBase(1)
+	@Column(name = "url")
+	private List<String> photos = new ArrayList<>();
+
 	@ElementCollection
 	@CollectionTable(name = "material_author", joinColumns = @JoinColumn(name = "material_id"))
 	@OrderColumn(name = "position")
@@ -110,6 +120,14 @@ public class Material {
 
 	public String getTranscript() {
 		return transcript;
+	}
+
+	public String getVideoUrl() {
+		return videoUrl;
+	}
+
+	public List<String> getPhotos() {
+		return photos;
 	}
 
 	public List<MaterialAuthor> getAuthors() {
