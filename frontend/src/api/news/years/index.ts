@@ -1,0 +1,1 @@
+export { getNewsYears } from "./getNewsYears";

@@ -51,6 +51,7 @@
 | აუდიოს გვერდი (PUB-006) | `frontend/src/app/[locale]/m/[publicId]/page.tsx`, `components/detail/` |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
+| სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |
 | ძებნის შედეგები (PUB-013) | `frontend/src/app/[locale]/search/page.tsx`, `components/search/` |
 | Print Media, TV, Frame (სქემა არ არის) | `frontend/src/components/section/SectionPage.tsx`, `CardList.tsx` |
 | SEU On Air (PUB-005) | `frontend/src/app/[locale]/on-air/page.tsx`, `components/section/` |

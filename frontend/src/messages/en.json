@@ -122,5 +122,14 @@
     "zoomOut": "Zoom out",
     "close": "Close",
     "download": "Download PDF"
+  },
+  "news": {
+    "empty": "No news yet",
+    "noMatch": "No news match this filter",
+    "error": "Could not load the news"
+  },
+  "info": {
+    "empty": "No text yet",
+    "error": "Could not load the page"
   }
 }

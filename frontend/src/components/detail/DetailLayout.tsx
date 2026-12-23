@@ -5,7 +5,7 @@ import type { MaterialDetail } from "@/api/materials/types";
 import { formatDuration, formatLongDate } from "@/components/material/format";
 import { useMaterialText } from "@/components/material/useMaterialText";
 import { Link } from "@/i18n/navigation";
-import { ShareLink } from "./ShareLink";
+import { AuthorsAndShare } from "./AuthorsAndShare";
 
 const sectionPaths = { PRINT_MEDIA: "/print-media", ON_AIR: "/on-air", TV: "/tv", FRAME: "/frame" } as const;
 
@@ -48,21 +48,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
 
         <aside className="flex flex-col gap-8">
           {aside}
-          <section>
-            <h2 className="font-heading text-card text-navy">{t("detail.authors")}</h2>
-            <ul className="divide-y divide-line">
-              {material.authors.map((author, index) => (
-                <li key={index} className="py-3">
-                  <p className="text-body font-bold text-ink">{author.firstName} {author.lastName}</p>
-                  <p className="text-meta text-muted">{author.role}</p>
-                </li>
-              ))}
-            </ul>
-          </section>
-          <section>
-            <h2 className="mb-3 font-heading text-card text-navy">{t("detail.share")}</h2>
-            <ShareLink />
-          </section>
+          <AuthorsAndShare authors={material.authors} />
         </aside>
       </div>
     </article>

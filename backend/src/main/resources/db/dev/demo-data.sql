@@ -215,3 +215,104 @@ WHERE m.section_code = 'FRAME'
 ON CONFLICT DO NOTHING;
 -- სატესტო ჟურნალი: ყველა ნომერს ერთი და იგივე გამოგონილი PDF აქვს.
 UPDATE material SET pdf_url = '/demo/magazine.pdf' WHERE section_code = 'PRINT_MEDIA' AND pdf_url IS NULL;
+
+-- გამოგონილი სატესტო სიახლეები (14, რომ „მეტის ჩვენება“ გამოჩნდეს).
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000001', 'გაცვლითი პროგრამის საინფორმაციო შეხვედრა', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-1.jpg', 2026, 'FALL', 'PUBLISHED', '2026-12-20T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000001' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000002', 'მედიალაბში ახალი სტუდია გაიხსნა', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-2.jpg', 2026, 'FALL', 'PUBLISHED', '2026-12-16T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000002' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000003', 'სტუდენტური ფოტოგამოფენა', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-3.jpg', 2026, 'FALL', 'PUBLISHED', '2026-12-12T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000003' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000004', 'ღია ლექცია რადიოჟურნალისტიკაზე', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-4.jpg', 2026, 'FALL', 'PUBLISHED', '2026-12-08T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000004' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000005', 'ჟურნალის ახალი ნომრის პრეზენტაცია', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-5.jpg', 2026, 'FALL', 'PUBLISHED', '2026-12-04T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000005' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000006', 'ვიდეოგადაღების ვორქშოპი', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-6.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-30T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000006' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000007', 'სტუდენტური კონფერენცია', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-1.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-26T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000007' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000008', 'სპორტული ტურნირი კამპუსში', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-2.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-22T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000008' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000009', 'ბიბლიოთეკის განახლებული საათები', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-3.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-18T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000009' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000010', 'საგაზაფხულო რეგისტრაცია', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-4.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-14T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000010' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000011', 'მოხალისეთა შეხვედრა', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-5.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-10T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000011' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000012', 'კინოჩვენების საღამო', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-6.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-06T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000012' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000013', 'პოდკასტის კონკურსი', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-1.jpg', 2026, 'FALL', 'PUBLISHED', '2026-11-02T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000013' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+INSERT INTO news (public_id, title, body, image_url, academic_year, semester, status, published_at)
+VALUES ('info000014', 'ზამთრის სკოლა', E'ეს გამოგონილი სატესტო სიახლეა.\n\nმეორე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', '/demo/photo-2.jpg', 2026, 'FALL', 'PUBLISHED', '2026-10-29T08:00:00.000Z')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id = 'info000014' AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
+-- საინფორმაციო გვერდების სატესტო ტექსტი; ნამდვილს მედიალაბი მოგვაწვდის.
+INSERT INTO info_page (code, locale, title, body) VALUES
+('about', 'ge', 'ჩვენ შესახებ', E'სატესტო ტექსტი.\n\nმედიალაბი სტუდენტების სასწავლო სივრცეა, სადაც იქმნება ჟურნალები, რადიოსიუჟეტები, ტელესიუჟეტები და ფოტორეპორტაჟები.'),
+('about', 'en', 'About us', E'Placeholder text.\n\nThe media lab is a learning space where students make magazines, radio stories, TV stories and photo reports.'),
+('contact', 'ge', 'კონტაქტი', E'სატესტო ტექსტი.\n\nელფოსტა: medialab@example.com\nმისამართი: დაზუსტდება'),
+('contact', 'en', 'Contact', E'Placeholder text.\n\nEmail: medialab@example.com\nAddress: to be confirmed')
+ON CONFLICT (code, locale) DO NOTHING;
+-- ორი ძველი სიახლე ფილტრის შესამოწმებლად.
+INSERT INTO news (public_id, title, body, academic_year, semester, status, published_at) VALUES
+('info000015', 'საგაზაფხულო გამოფენის შედეგები', 'სატესტო სიახლე.', 2025, 'SPRING', 'PUBLISHED', '2026-04-15T12:00:00+04:00'),
+('info000016', 'მედიალაბის ღია კარის დღე', 'სატესტო სიახლე.', 2025, 'SPRING', 'PUBLISHED', '2026-03-10T12:00:00+04:00')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO news_author (news_id, author_id, role, position)
+SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id IN ('info000015', 'info000016') AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
+ON CONFLICT DO NOTHING;
