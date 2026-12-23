@@ -52,6 +52,42 @@ public class News {
 	@BatchSize(size = 50)
 	private List<MaterialAuthor> authors = new ArrayList<>();
 
+	protected News() {
+	}
+
+	// ახალი სიახლე ყოველთვის მონახაზია.
+	public News(String publicId) {
+		this.publicId = publicId;
+		this.status = NewsStatus.DRAFT;
+	}
+
+	public void edit(String title, String body, String imageUrl, int academicYear, Semester semester,
+			List<MaterialAuthor> newAuthors) {
+		this.title = title;
+		this.body = body;
+		this.imageUrl = imageUrl;
+		this.academicYear = academicYear;
+		this.semester = semester;
+		authors.clear();
+		authors.addAll(newAuthors);
+	}
+
+	// ხელახლა გამოქვეყნებისას პირველი თარიღი რჩება.
+	public void publish(Instant now) {
+		status = NewsStatus.PUBLISHED;
+		if (publishedAt == null) {
+			publishedAt = now;
+		}
+	}
+
+	public void deactivate() {
+		status = NewsStatus.DEACTIVATED;
+	}
+
+	public NewsStatus getStatus() {
+		return status;
+	}
+
 	public String getPublicId() {
 		return publicId;
 	}

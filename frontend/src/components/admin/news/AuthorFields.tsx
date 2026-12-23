@@ -1,0 +1,44 @@
+import DeleteIcon from '@mui/icons-material/Delete';
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/Button";
+import { TextField } from "@/components/ui/TextField";
+
+export type AuthorRow = { key: number; firstName: string; lastName: string; role: string };
+
+type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void };
+
+export function AuthorFields({ rows, onChange }: Props) {
+  const t = useTranslations("admin.news");
+  const set = (key: number, patch: Partial<AuthorRow>) =>
+    onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
+
+  return (
+    <fieldset className="flex flex-col gap-3">
+      <legend className="mb-2 font-heading text-card text-navy">{t("authors")}</legend>
+      {rows.map((row) => (
+        <div key={row.key} className="grid items-end gap-3 sm:grid-cols-[1fr_1fr_1fr_auto]">
+          <TextField label={t("firstName")} value={row.firstName} onChange={(e) => set(row.key, { firstName: e.target.value })} />
+          <TextField label={t("lastName")} value={row.lastName} onChange={(e) => set(row.key, { lastName: e.target.value })} />
+          <TextField label={t("role")} value={row.role} onChange={(e) => set(row.key, { role: e.target.value })} />
+          <button
+            type="button"
+            onClick={() => onChange(rows.filter((r) => r.key !== row.key))}
+            disabled={rows.length === 1}
+            aria-label={t("removeAuthor")}
+            className="flex size-12 cursor-pointer items-center justify-center text-navy disabled:cursor-default disabled:opacity-50"
+          >
+            <DeleteIcon />
+          </button>
+        </div>
+      ))}
+      <div>
+        <Button
+          onClick={() => onChange([...rows, { key: Math.max(...rows.map((r) => r.key)) + 1, firstName: "", lastName: "", role: "" }])}
+          disabled={rows.length >= 10}
+        >
+          {t("addAuthor")}
+        </Button>
+      </div>
+    </fieldset>
+  );
+}

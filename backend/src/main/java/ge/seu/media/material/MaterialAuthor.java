@@ -14,6 +14,14 @@ public class MaterialAuthor {
 
 	private String role;
 
+	protected MaterialAuthor() {
+	}
+
+	public MaterialAuthor(Author author, String role) {
+		this.author = author;
+		this.role = role;
+	}
+
 	public Author getAuthor() {
 		return author;
 	}

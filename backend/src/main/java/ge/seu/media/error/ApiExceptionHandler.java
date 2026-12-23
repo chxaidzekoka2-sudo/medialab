@@ -31,6 +31,12 @@ public class ApiExceptionHandler {
 		return new ApiError("WRONG_CREDENTIALS");
 	}
 
+	@ExceptionHandler(ConflictException.class)
+	@ResponseStatus(HttpStatus.CONFLICT)
+	ApiError conflict(ConflictException e) {
+		return new ApiError("CONFLICT");
+	}
+
 	@ExceptionHandler(NotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	ApiError notFound(NotFoundException e) {

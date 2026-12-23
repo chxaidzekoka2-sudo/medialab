@@ -1,5 +1,5 @@
-import { apiPost } from "@/lib/api-client";
+import { apiSend } from "@/lib/api-client";
 
 export async function logout(): Promise<void> {
-  await apiPost("/auth/logout");
+  await apiSend("POST", "/auth/logout");
 }

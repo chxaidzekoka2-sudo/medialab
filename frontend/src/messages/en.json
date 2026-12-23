@@ -144,6 +144,40 @@
     "failed": "Something went wrong, try again",
     "title": "Admin panel",
     "signedInAs": "Signed in as {name}",
-    "noSections": "No management sections yet"
+    "news": {
+      "title": "News",
+      "add": "New item",
+      "edit": "Edit news",
+      "status": "Status",
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published",
+      "DEACTIVATED": "Turned off",
+      "publish": "Publish",
+      "deactivate": "Turn off",
+      "cancel": "Cancel",
+      "confirmDeactivate": "“{title}” will be removed from the site. The record is not deleted.",
+      "actionFailed": "Failed",
+      "previous": "Previous",
+      "next": "Next",
+      "body": "Text",
+      "imageUrl": "Image link (optional)",
+      "year": "Academic year start",
+      "authors": "Authors",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "role": "Role",
+      "addAuthor": "Add author",
+      "removeAuthor": "Remove author",
+      "save": "Save",
+      "invalid": "Check these fields: {fields}",
+      "fields": {
+        "title": "title",
+        "body": "text",
+        "imageUrl": "image link",
+        "academicYear": "year",
+        "semester": "semester",
+        "authors": "authors"
+      }
+    }
   }
 }

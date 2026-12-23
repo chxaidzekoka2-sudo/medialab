@@ -1,40 +1,33 @@
-import { useTranslations } from "next-intl";
-import { getLocale, getTranslations } from "next-intl/server";
-import { connection } from "next/server";
-import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import { getMe } from "@/api/auth/me";
+import { AdminGuard } from "@/components/admin/AdminGuard";
 import { LogoutButton } from "@/components/admin/LogoutButton";
-import { StateMessage } from "@/components/ui/StateMessage";
-import { redirect } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 
-async function Content() {
-  await connection();
+async function Home() {
   const t = await getTranslations("admin");
-  const me = await getMe().catch(() => "error" as const);
-
-  if (me === "error") return <StateMessage state="error" text={t("failed")} />;
-  if (!me) return redirect({ href: "/admin/login", locale: await getLocale() });
+  const me = await getMe();
 
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-heading text-section text-navy">{t("title")}</h1>
-          <p className="text-lead text-muted">{t("signedInAs", { name: me.username })}</p>
+          <p className="text-lead text-muted">{t("signedInAs", { name: me?.username ?? "" })}</p>
         </div>
         <LogoutButton />
       </div>
-      <StateMessage state="empty" text={t("noSections")} />
+      <Link href="/admin/news" className="rounded-base bg-surface px-6 py-8 font-heading text-card text-navy hover:underline">
+        {t("news.title")}
+      </Link>
     </div>
   );
 }
 
 export default function AdminPage() {
-  const t = useTranslations("states");
-
   return (
-    <Suspense fallback={<StateMessage state="loading" text={t("loading")} />}>
-      <Content />
-    </Suspense>
+    <AdminGuard>
+      <Home />
+    </AdminGuard>
   );
 }

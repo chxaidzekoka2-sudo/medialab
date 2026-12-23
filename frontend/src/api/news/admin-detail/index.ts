@@ -1,0 +1,1 @@
+export { getAdminNewsItem } from "./getAdminNewsItem";

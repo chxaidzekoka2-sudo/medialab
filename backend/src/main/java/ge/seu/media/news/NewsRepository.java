@@ -20,6 +20,13 @@ public interface NewsRepository extends Repository<News, Long> {
 
 	Optional<News> findByPublicIdAndStatus(String publicId, NewsStatus status);
 
+	// ქვემოთ: მხოლოდ ადმინისტრატორისთვის, ყველა სტატუსი.
+	Page<News> findAll(Pageable pageable);
+
+	Optional<News> findByPublicId(String publicId);
+
+	News save(News news);
+
 	@Query("""
 			select distinct n.academicYear from News n
 			where n.status = ge.seu.media.news.NewsStatus.PUBLISHED

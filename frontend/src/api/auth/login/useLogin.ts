@@ -3,6 +3,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { login } from "./login";
 
-export function useLogin(onSuccess: () => void) {
-  return useMutation({ mutationFn: login, onSuccess });
+export function useLogin() {
+  return useMutation({ mutationFn: login });
 }

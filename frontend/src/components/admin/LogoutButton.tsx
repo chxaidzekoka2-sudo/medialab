@@ -8,11 +8,16 @@ import { useRouter } from "@/i18n/navigation";
 export function LogoutButton() {
   const t = useTranslations("admin");
   const router = useRouter();
-  const { mutate, isPending, isError } = useLogout(() => router.replace("/admin/login"));
+  const { mutate, isPending, isError, reset } = useLogout();
+
+  function done() {
+    reset();
+    router.replace("/admin/login");
+  }
 
   return (
     <div className="flex flex-col items-end gap-1">
-      <Button onClick={() => mutate()} disabled={isPending}>
+      <Button onClick={() => mutate(undefined, { onSuccess: done })} disabled={isPending}>
         {t("signOut")}
       </Button>
       {isError && (
