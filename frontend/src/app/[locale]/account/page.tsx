@@ -30,7 +30,7 @@ async function Account() {
         <p>{t(`roles.${me.role}`)}</p>
       </div>
       <p className="text-lead text-navy">{t(`states.${me.state}`)}</p>
-      <RoleRights role={me.role} />
+      {me.state !== "REJECTED" && me.state !== "REVOKED" && <RoleRights role={me.role} />}
       {me.role === "ADMIN" && me.state === "ACTIVE" && (
         <Link href="/admin" className="text-meta text-navy underline">
           {t("toPanel")}

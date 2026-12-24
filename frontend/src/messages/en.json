@@ -232,6 +232,16 @@
         "damaged": "The file is damaged or password protected",
         "failed": "Upload failed"
       }
+    },
+    "requests": {
+      "title": "Requests",
+      "user": "User",
+      "role": "Requested role",
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirmReject": "“{name}” — the request will be rejected. For now this cannot be undone.",
+      "empty": "There are no new requests",
+      "error": "Could not load the requests"
     }
   },
   "auth": {
