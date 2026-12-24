@@ -103,7 +103,7 @@ public class AdminMaterialService {
 
 	private AdminMaterialResponse toResponse(Material m) {
 		var list = m.getAuthors().stream()
-				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole()))
+				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole(), a.isSupervisor()))
 				.toList();
 		return new AdminMaterialResponse(m.getPublicId(), m.getSection().getCode(), m.getTitle(), m.getDescription(),
 				m.getAcademicYear(), m.getSemester(), m.getStatus(), m.getCoverUrl(), list, m.getPdfUrl(), m.getAudioUrl(),

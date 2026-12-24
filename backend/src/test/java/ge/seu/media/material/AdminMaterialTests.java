@@ -75,6 +75,19 @@ class AdminMaterialTests {
 	}
 
 	@Test
+	void remembersWhoIsSupervisor() throws Exception {
+		var authors = "[{\"firstName\":\"ნინო\",\"lastName\":\"ბერიძე\",\"role\":\"ფოტოგრაფი\"},"
+				+ "{\"firstName\":\"ქეთევან\",\"lastName\":\"სულაბერიძე\",\"role\":\"ლექტორი\",\"supervisor\":true}]";
+		var id = create(body("FRAME", "/c.jpg", authors, "", "[\"/a.jpg\"]"));
+		mvc.perform(asAdmin(post("/admin/materials/" + id + "/publish"))).andExpect(status().isNoContent());
+
+		mvc.perform(get("/materials/" + id))
+				.andExpect(jsonPath("$.material.authors[*].supervisor").value(contains(false, true)));
+		mvc.perform(asAdmin(get("/admin/materials/" + id)))
+				.andExpect(jsonPath("$.authors[*].supervisor").value(contains(false, true)));
+	}
+
+	@Test
 	void keepsOnlyTheWorkOfItsSectionAndSectionCannotChange() throws Exception {
 		var id = create(body("TV", "/c.jpg", AUTHOR, "https://youtu.be/abcdefghijk", "[\"/a.jpg\"]"));
 

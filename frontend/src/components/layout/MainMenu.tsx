@@ -4,6 +4,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useTranslations } from "next-intl";
 import { useState } from "react";
+import { useActiveSection } from "./activeSection";
 import { sectionCodes } from "@/api/materials/types";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -25,12 +26,14 @@ export function MainMenu() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const item = (href: string) => ({
+  const activeSection = useActiveSection();
+
+  const item = (href: string, inside = false) => ({
     href,
     onClick: () => setOpen(false),
-    "aria-current": pathname === href ? ("page" as const) : undefined,
-    className: `flex flex-col justify-center border-b-2 py-2 lg:h-12 lg:py-0 ${
-      pathname === href ? "border-gold text-navy" : "border-transparent hover:text-navy"
+    "aria-current": pathname === href ? ("page" as const) : inside ? true : undefined,
+    className: `flex flex-col justify-center border-b-2 py-2 lg:h-14 lg:py-0 ${
+      pathname === href || inside ? "border-gold text-navy" : "border-transparent hover:text-navy"
     }`,
   });
 
@@ -47,21 +50,21 @@ export function MainMenu() {
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
       <ul className={`${open ? "flex" : "hidden"} flex-col pb-3 lg:flex lg:flex-row lg:items-center lg:gap-7 lg:pb-0`}>
-        <li className="lg:border-r lg:border-line lg:pr-7">
+        <li className="lg:relative lg:pr-7 lg:after:absolute lg:after:inset-y-3.5 lg:after:right-0 lg:after:w-px lg:after:bg-line">
           <Link {...item("/")}>
             <span className="text-body font-bold">{t("nav.home")}</span>
           </Link>
         </li>
         {sectionCodes.map((code) => (
           <li key={code}>
-            <Link {...item(sectionLinks[code].href)}>
+            <Link {...item(sectionLinks[code].href, activeSection === code)}>
               <span className="text-body leading-5 font-semibold">{sectionLinks[code].brand}</span>
               <span className="text-eyebrow text-muted">{t(`sections.${code}.name`)}</span>
             </Link>
           </li>
         ))}
         {pageLinks.map((page, index) => (
-          <li key={page.href} className={index === 0 ? "lg:border-l lg:border-line lg:pl-7" : undefined}>
+          <li key={page.href} className={index === 0 ? "lg:relative lg:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line" : undefined}>
             <Link {...item(page.href)}>
               <span className="text-body font-semibold">{t(`nav.${page.key}`)}</span>
             </Link>

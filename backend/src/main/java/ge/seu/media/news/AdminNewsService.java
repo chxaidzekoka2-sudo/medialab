@@ -84,7 +84,7 @@ public class AdminNewsService {
 
 	private AdminNewsResponse toResponse(News n) {
 		var list = n.getAuthors().stream()
-				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole()))
+				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole(), a.isSupervisor()))
 				.toList();
 		return new AdminNewsResponse(n.getPublicId(), n.getTitle(), n.getBody(), n.getImageUrl(), n.getAcademicYear(),
 				n.getSemester(), n.getStatus(), list);

@@ -27,10 +27,10 @@ export default function HomePage() {
 
   return (
     <main>
-      <div className="mx-auto max-w-360 px-4 pt-16 lg:px-20">
-        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-navy pb-8 lg:flex-row lg:items-end">
+      <div className="mx-auto max-w-360 px-4 pt-16 lg:px-20 lg:pt-12">
+        <div className="mb-10 flex flex-col justify-between gap-4 border-b border-navy pb-8 lg:flex-row lg:pb-5 lg:items-end">
           <div>
-            <div className="mb-5 h-1 w-12 bg-gold" />
+            <div className="mb-4 h-1 w-12 bg-gold" />
             <h1 className="font-heading text-section text-navy">{t("home.newTitle")}</h1>
           </div>
           <p className="max-w-120 text-body text-muted">{t("home.newText")}</p>

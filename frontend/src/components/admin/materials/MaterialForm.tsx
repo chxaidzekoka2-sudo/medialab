@@ -77,7 +77,7 @@ export function MaterialForm({ item, defaultYear }: { item?: AdminMaterial; defa
         />
       </div>
       <WorkFields key={section} section={section} item={item} />
-      <AuthorFields rows={rows} onChange={setRows} />
+      <AuthorFields rows={rows} onChange={setRows} withSupervisor />
       {(invalid.length > 0 || error) && (
         <p role="alert" className="text-meta font-bold text-ink">
           {invalid.length > 0

@@ -22,7 +22,8 @@ public class AuthorService {
 			var lastName = request.lastName().strip();
 			var author = authors.findFirstByFirstNameAndLastNameOrderById(firstName, lastName)
 					.orElseGet(() -> authors.save(new Author(firstName, lastName)));
-			return new MaterialAuthor(author, request.role().strip());
+			return new MaterialAuthor(author, request.role().strip(),
+					Boolean.TRUE.equals(request.supervisor()));
 		}).toList();
 	}
 }

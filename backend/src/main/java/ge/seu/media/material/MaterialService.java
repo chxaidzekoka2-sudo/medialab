@@ -57,7 +57,7 @@ public class MaterialService {
 	private MaterialResponse toResponse(Material m) {
 		var section = m.getSection();
 		var authors = m.getAuthors().stream()
-				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole()))
+				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole(), a.isSupervisor()))
 				.toList();
 		return new MaterialResponse(m.getPublicId(),
 				new SectionResponse(section.getCode(), section.getBrand(), section.getNameGe()), m.getTitle(),

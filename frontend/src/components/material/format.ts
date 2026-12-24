@@ -25,9 +25,16 @@ export function formatDuration(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 }
 
+// სიებსა და ბარათებში ხელმძღვანელი არ ჩანს (PUB-001, PUB-005).
+export function listAuthors(material: Material) {
+  return material.authors
+    .filter((a) => !a.supervisor)
+    .map((a) => `${a.firstName} ${a.lastName}`)
+    .join(", ");
+}
+
 export function materialMeta(material: Material) {
-  const authors = material.authors.map((a) => `${a.firstName} ${a.lastName}`).join(", ");
-  return [authors, formatDate(material.publishedAt)].filter(Boolean).join(" · ");
+  return [listAuthors(material), formatDate(material.publishedAt)].filter(Boolean).join(" · ");
 }
 
 export function materialHref(material: Material) {

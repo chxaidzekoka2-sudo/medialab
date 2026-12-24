@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import type { MaterialPage, MaterialsParams } from "@/api/materials/types";
-import { formatDate, formatDuration, materialHref, materialMeta } from "@/components/material/format";
+import { formatDate, formatDuration, listAuthors, materialHref, materialMeta } from "@/components/material/format";
 import { PagedMaterials } from "@/components/material/PagedMaterials";
 import { Table } from "@/components/ui/Table";
 import { Link } from "@/i18n/navigation";
@@ -32,7 +32,7 @@ export function AudioList({ params, firstPage, emptyText }: Props) {
                 </>
               ),
             },
-            { key: "author", wideOnly: true, header: t("table.author"), cell: (m) => m.authors.map((a) => `${a.firstName} ${a.lastName}`).join(", ") },
+            { key: "author", wideOnly: true, header: t("table.author"), cell: listAuthors },
             { key: "date", wideOnly: true, header: t("table.date"), cell: (m) => formatDate(m.publishedAt) },
             { key: "duration", header: t("table.duration"), cell: (m) => (m.durationSeconds ? formatDuration(m.durationSeconds) : "") },
           ]}

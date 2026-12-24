@@ -7,11 +7,12 @@ type Props = {
   sizes: string;
   badgeSide?: "left" | "right";
   preload?: boolean;
+  squareOnDesktop?: boolean; // PUB-006
 };
 
-export function Cover({ image, badge, sizes, badgeSide = "left", preload }: Props) {
+export function Cover({ image, badge, sizes, badgeSide = "left", preload, squareOnDesktop }: Props) {
   return (
-    <div className="relative aspect-video overflow-hidden rounded-base bg-surface">
+    <div className={`relative aspect-video overflow-hidden rounded-base bg-surface ${squareOnDesktop ? "lg:aspect-square" : ""}`}>
       {image && <Image src={image} alt="" fill sizes={sizes} preload={preload} unoptimized={image.startsWith("https://")} className="object-cover" />}
       {badge && (
         <span

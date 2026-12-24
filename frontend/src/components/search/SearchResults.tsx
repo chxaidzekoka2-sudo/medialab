@@ -16,7 +16,7 @@ export function SearchResults({ params, firstPage }: Props) {
       {(materials, totalItems) => (
         <>
           <p className="mb-8 text-body text-muted">{t("count", { count: totalItems })}</p>
-          <MaterialGrid materials={materials} />
+          <MaterialGrid materials={materials} columns={4} />
         </>
       )}
     </PagedMaterials>

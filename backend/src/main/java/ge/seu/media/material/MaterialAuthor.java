@@ -14,12 +14,15 @@ public class MaterialAuthor {
 
 	private String role;
 
+	private boolean supervisor;
+
 	protected MaterialAuthor() {
 	}
 
-	public MaterialAuthor(Author author, String role) {
+	public MaterialAuthor(Author author, String role, boolean supervisor) {
 		this.author = author;
 		this.role = role;
+		this.supervisor = supervisor;
 	}
 
 	public Author getAuthor() {
@@ -28,5 +31,9 @@ public class MaterialAuthor {
 
 	public String getRole() {
 		return role;
+	}
+
+	public boolean isSupervisor() {
+		return supervisor;
 	}
 }

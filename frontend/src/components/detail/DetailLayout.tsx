@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import type { MaterialDetail } from "@/api/materials/types";
 import { formatDuration, formatLongDate } from "@/components/material/format";
 import { useMaterialText } from "@/components/material/useMaterialText";
+import { ActiveSection } from "@/components/layout/activeSection";
 import { Link } from "@/i18n/navigation";
 import { AuthorsAndShare } from "./AuthorsAndShare";
 
@@ -30,6 +31,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
 
   return (
     <article>
+      <ActiveSection code={material.section.code} />
       <Link href={sectionPaths[material.section.code]} className="inline-flex items-center gap-2 text-meta text-navy underline">
         <ArrowBackIcon fontSize="small" />
         {material.section.brand}

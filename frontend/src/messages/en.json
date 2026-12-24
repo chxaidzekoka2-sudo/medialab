@@ -79,7 +79,7 @@
   "search": {
     "title": "Search results: “{query}”",
     "heading": "Search",
-    "count": "{count} works · search is by author name only",
+    "count": "{count} works from all four sections · search is by author name only",
     "none": "No author found. Check the first and last name.",
     "prompt": "Type an author's first and last name in the field above."
   },
@@ -184,6 +184,7 @@
       "firstName": "First name",
       "lastName": "Last name",
       "role": "Role",
+      "supervisor": "Supervisor (hidden in lists)",
       "addAuthor": "Add author",
       "removeAuthor": "Remove author",
       "save": "Save",

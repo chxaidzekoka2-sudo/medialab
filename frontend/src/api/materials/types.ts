@@ -12,7 +12,7 @@ export const materialSchema = z.object({
   coverUrl: z.string().nullable(),
   durationSeconds: z.number().nullable(),
   photoCount: z.number().nullable(),
-  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string() })),
+  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string(), supervisor: z.boolean() })),
 });
 
 export const materialDetailSchema = z.object({
@@ -78,7 +78,7 @@ export const materialInputSchema = z.object({
   semester: z.enum(["FALL", "SPRING"]),
   coverUrl: file,
   authors: z
-    .array(z.object({ firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().min(1).max(100), role: z.string().trim().min(1).max(100) }))
+    .array(z.object({ firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().min(1).max(100), role: z.string().trim().min(1).max(100), supervisor: z.boolean().default(false) }))
     .max(10),
   pdfUrl: file,
   audioUrl: z.string().trim().max(500).regex(/^(|https:\/\/\S+)$/),
@@ -110,7 +110,7 @@ export const adminMaterialSchema = z.object({
   semester: z.enum(["FALL", "SPRING"]),
   status: z.enum(materialStatuses),
   coverUrl: z.string().nullable(),
-  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string() })),
+  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string(), supervisor: z.boolean() })),
   pdfUrl: z.string().nullable(),
   audioUrl: z.string().nullable(),
   transcript: z.string().nullable(),

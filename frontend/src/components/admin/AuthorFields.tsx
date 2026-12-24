@@ -3,11 +3,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 
-export type AuthorRow = { key: number; firstName: string; lastName: string; role: string };
+export type AuthorRow = { key: number; firstName: string; lastName: string; role: string; supervisor?: boolean };
 
-type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void; minRows?: number };
+type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void; minRows?: number; withSupervisor?: boolean };
 
-export function AuthorFields({ rows, onChange, minRows = 1 }: Props) {
+export function AuthorFields({ rows, onChange, minRows = 1, withSupervisor }: Props) {
   const t = useTranslations("admin.form");
   const set = (key: number, patch: Partial<AuthorRow>) =>
     onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
@@ -29,6 +29,17 @@ export function AuthorFields({ rows, onChange, minRows = 1 }: Props) {
           >
             <DeleteIcon />
           </button>
+          {withSupervisor && (
+            <label className="flex items-center gap-2 text-meta text-ink sm:col-span-4">
+              <input
+                type="checkbox"
+                checked={row.supervisor ?? false}
+                onChange={(e) => set(row.key, { supervisor: e.target.checked })}
+                className="size-4 accent-navy"
+              />
+              {t("supervisor")}
+            </label>
+          )}
         </div>
       ))}
       <div>

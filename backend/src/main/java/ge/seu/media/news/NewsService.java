@@ -46,7 +46,7 @@ public class NewsService {
 
 	private NewsResponse toResponse(News n) {
 		var authors = n.getAuthors().stream()
-				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole()))
+				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole(), a.isSupervisor()))
 				.toList();
 		return new NewsResponse(n.getPublicId(), n.getTitle(), n.getImageUrl(), n.getAcademicYear(), n.getSemester(),
 				n.getPublishedAt(), authors);

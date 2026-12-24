@@ -22,7 +22,7 @@
 | `indigo` | #2E368F | განყოფილების წარწერა, იკონის ფონი |
 | `ink`, `muted`, `placeholder` | #222A37, #555D69, #757575 | ტექსტი |
 | `line`, `field`, `surface` | #E2E3E7, #C9CED2, #E7ECF2 | ხაზი, ველის ჩარჩო, ფონი |
-| `text-eyebrow` … `text-display` | 12–40px | ტექსტის ზომები |
+| `text-eyebrow` … `text-display` | 12–40px | ტექსტის ზომები (`text-detail` 15px: განყოფილების აღწერა) |
 | `rounded-base` | 4px | მომრგვალება |
 | `max-w-page` | 1280px | გვერდის სიგანე (1440px-ზე 80px დაშორება) |
 

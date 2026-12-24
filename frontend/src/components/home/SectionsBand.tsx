@@ -16,8 +16,8 @@ export function SectionsBand() {
 
   return (
     <section className="bg-navy text-white">
-      <div className="mx-auto max-w-360 px-4 py-16 lg:px-20">
-        <div className="flex flex-col justify-between gap-4 lg:flex-row">
+      <div className="mx-auto max-w-360 px-4 py-16 lg:px-20 lg:py-12">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <h2 className="font-heading text-section">{t("home.sectionsTitle")}</h2>
           <p className="max-w-120 text-body text-white/80">{t("home.sectionsText")}</p>
         </div>
@@ -27,9 +27,9 @@ export function SectionsBand() {
               <span className="flex size-12 items-center justify-center rounded-base bg-indigo text-sky">
                 <SectionIcon code={code} />
               </span>
-              <h3 className="mt-5 font-heading text-card">{sections[code].brand}</h3>
+              <h3 className="mt-4 font-heading text-card">{sections[code].brand}</h3>
               <p className="mt-1 text-meta font-bold text-gold">{t(`sections.${code}.name`)}</p>
-              <p className="mt-3 text-meta text-white/80">{t(`sections.${code}.text`)}</p>
+              <p className="mt-3 text-detail text-white/80">{t(`sections.${code}.text`)}</p>
               <Link href={sections[code].href} className="mt-3 inline-flex items-center gap-2 text-meta font-bold hover:underline">
                 {t("home.viewSection")}
                 <ArrowForwardIcon fontSize="small" />
