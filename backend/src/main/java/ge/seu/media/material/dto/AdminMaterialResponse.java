@@ -8,7 +8,7 @@ import java.util.List;
 
 // პანელის მასალა. შესწორების მოთხოვნისას (requestKind = EDIT) ველებში შესწორებული ვერსიაა.
 public record AdminMaterialResponse(String publicId, SectionCode section, String title, String description,
-		int academicYear, Semester semester, MaterialStatus status, String coverUrl, List<AuthorResponse> authors,
+		int academicYear, Semester semester, MaterialStatus status, String coverUrl, List<AdminAuthorResponse> authors,
 		String pdfUrl, String audioUrl, String transcript, String videoUrl, Integer durationSeconds,
 		List<String> photos, String body, String ownerName, boolean mine, String decisionComment, RequestKind requestKind) {
 }

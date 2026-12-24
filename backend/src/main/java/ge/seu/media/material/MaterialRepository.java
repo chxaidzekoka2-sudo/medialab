@@ -23,6 +23,12 @@ public interface MaterialRepository extends Repository<Material, Long> {
 			  and (:year is null or m.academicYear = :year)
 			  and (:semester is null or m.semester = :semester)
 			  and (:home = false or m.section.code <> ge.seu.media.material.SectionCode.STORIES)
+			  and (:profile = '' or exists (
+			        select 1 from User u
+			        where u.profileCode = :profile
+			          and (m.createdBy = u or exists (
+			                select 1 from Material y join y.authors b
+			                where y = m and b.author.email = u.email))))
 			  and (:author = '' or exists (
 			        select 1 from Material x join x.authors a
 			        where x = m
@@ -30,8 +36,9 @@ public interface MaterialRepository extends Repository<Material, Long> {
 			            or locate(:author, lower(concat(a.author.lastName, ' ', a.author.firstName))) > 0)))
 			""")
 	// home: მთავარი გვერდის ნაკადი, SEU Stories-ის გარეშე (BRD 15). ძებნაში და პროფილში სტატიები ჩანს.
+	// profile: მომხმარებლის ატვირთული ან ის, სადაც ავტორის მეილი მისია (TD-18.5).
 	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, String author, boolean home,
-			Pageable pageable);
+			String profile, Pageable pageable);
 
 	// მხოლოდ გამოქვეყნებული: სხვა სტატუსის მასალა საჯაროდ არ არსებობს.
 	@EntityGraph(attributePaths = "section")

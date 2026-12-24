@@ -5,7 +5,7 @@ import ge.seu.media.error.IncompleteException;
 import ge.seu.media.error.InvalidInputException;
 import ge.seu.media.material.dto.AdminMaterialResponse;
 import ge.seu.media.material.dto.AdminMaterialRow;
-import ge.seu.media.material.dto.AuthorResponse;
+import ge.seu.media.material.dto.AdminAuthorResponse;
 import ge.seu.media.material.dto.MaterialRequest;
 import ge.seu.media.user.User;
 import java.util.List;
@@ -37,7 +37,7 @@ class MaterialWriter {
 		var preview = new Material(material.getPublicId(), material.getSection(), null);
 		preview.describe(request.title().strip(), request.description().strip(), request.academicYear(),
 				request.semester(), blankToNull(request.coverUrl()), request.authors().stream()
-						.map(a -> new MaterialAuthor(new Author(a.firstName().strip(), a.lastName().strip()),
+						.map(a -> new MaterialAuthor(new Author(a.firstName().strip(), a.lastName().strip(), authors.email(a)),
 								a.role().strip(), Boolean.TRUE.equals(a.supervisor())))
 						.toList());
 		preview.attachWork(blankToNull(request.pdfUrl()), blankToNull(request.audioUrl()),
@@ -63,8 +63,8 @@ class MaterialWriter {
 			return fromRevision(m, readRevision(m), mine);
 		}
 		var list = m.getAuthors().stream()
-				.map(a -> new AuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole(),
-						a.isSupervisor()))
+				.map(a -> new AdminAuthorResponse(a.getAuthor().getFirstName(), a.getAuthor().getLastName(), a.getRole(),
+						a.isSupervisor(), a.getAuthor().getEmail()))
 				.toList();
 		return new AdminMaterialResponse(m.getPublicId(), m.getSection().getCode(), m.getTitle(), m.getDescription(),
 				m.getAcademicYear(), m.getSemester(), m.getStatus(), m.getCoverUrl(), list, m.getPdfUrl(),
@@ -84,7 +84,8 @@ class MaterialWriter {
 
 	private AdminMaterialResponse fromRevision(Material m, MaterialRequest r, boolean mine) {
 		var list = r.authors().stream()
-				.map(a -> new AuthorResponse(a.firstName(), a.lastName(), a.role(), Boolean.TRUE.equals(a.supervisor())))
+				.map(a -> new AdminAuthorResponse(a.firstName(), a.lastName(), a.role(), Boolean.TRUE.equals(a.supervisor()),
+						authors.email(a)))
 				.toList();
 		var code = m.getSection().getCode();
 		return new AdminMaterialResponse(m.getPublicId(), code, r.title(), r.description(), r.academicYear(),

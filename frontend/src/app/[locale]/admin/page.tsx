@@ -17,6 +17,7 @@ async function Home() {
 
   const tiles: Tile[] = [
     { href: "/admin/my", label: t("panel.my") },
+    ...(me ? [{ href: `/u/${me.profileCode}`, label: t("panel.myProfile"), note: t("panel.profileNote") }] : []),
     {
       href: "/admin/notifications",
       label: t("panel.notifications"),

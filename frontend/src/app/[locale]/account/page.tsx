@@ -36,6 +36,14 @@ async function Account() {
           {t("toPanel")}
         </Link>
       )}
+      {me.state === "ACTIVE" && (
+        <div className="flex flex-col gap-1">
+          <Link href={`/u/${me.profileCode}`} className="text-meta text-navy underline">
+            {t("myProfile")}
+          </Link>
+          <p className="text-meta text-muted">{t("profileHint")}</p>
+        </div>
+      )}
       <LogoutButton />
     </div>
   );

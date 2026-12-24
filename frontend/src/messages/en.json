@@ -213,7 +213,8 @@
         "photos": "photos",
         "transcript": "transcript",
         "section": "section"
-      }
+      },
+      "authorEmail": "Author's SEU email (optional: the work also appears on their profile)"
     },
     "materials": {
       "title": "Materials",
@@ -287,7 +288,9 @@
       "history": "Action history",
       "notifications": "Notifications",
       "waiting": "{count, plural, =0 {nothing new} other {# waiting}}",
-      "unread": "{count, plural, =0 {all read} other {# unread}}"
+      "unread": "{count, plural, =0 {all read} other {# unread}}",
+      "myProfile": "My public profile",
+      "profileNote": "Public link for employers"
     },
     "my": {
       "title": "My materials",
@@ -475,6 +478,13 @@
       "failed": "Something went wrong, please try again",
       "taken": "This email is already registered. Look in “Users” or “Requests”.",
       "lastAdmin": "The last administrator cannot be revoked"
-    }
+    },
+    "myProfile": "My public profile",
+    "profileHint": "This link opens without an account, so you can send it to an employer."
+  },
+  "profile": {
+    "label": "Student profile",
+    "count": "{count, plural, =0 {No published work yet} one {# published work} other {# published works}}",
+    "empty": "No published work yet"
   }
 }

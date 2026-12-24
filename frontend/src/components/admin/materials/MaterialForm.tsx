@@ -29,7 +29,7 @@ export function MaterialForm({ item, defaultYear, mode = "admin" }: Props) {
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [section, setSection] = useState<SectionCode>(item?.section ?? "PRINT_MEDIA");
-  const [rows, setRows] = useState<AuthorRow[]>(item?.authors.length ? item.authors.map((a, key) => ({ ...a, key })) : emptyRows);
+  const [rows, setRows] = useState<AuthorRow[]>(item?.authors.length ? item.authors.map((a, key) => ({ ...a, email: a.email ?? "", key })) : emptyRows);
   const [invalid, setInvalid] = useState<string[]>([]);
   const adminCreate = useCreateMaterial();
   const adminUpdate = useUpdateMaterial(item?.publicId ?? "");
@@ -85,7 +85,7 @@ export function MaterialForm({ item, defaultYear, mode = "admin" }: Props) {
         />
       </div>
       <WorkFields key={section} section={section} item={item} />
-      <AuthorFields rows={rows} onChange={setRows} withSupervisor />
+      <AuthorFields rows={rows} onChange={setRows} withSupervisor withEmail />
       {(invalid.length > 0 || error) && (
         <p role="alert" className="text-meta font-bold text-ink">
           {invalid.length > 0

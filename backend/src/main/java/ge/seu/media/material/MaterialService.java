@@ -29,9 +29,10 @@ public class MaterialService {
 
 	@Transactional(readOnly = true)
 	public MaterialPageResponse published(SectionCode section, Integer year, Semester semester, String author,
-			boolean home, Pageable pageable) {
+			boolean home, String profile, Pageable pageable) {
 		var request = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), NEWEST_FIRST);
-		Page<Material> page = repository.findPublished(section, year, semester, normalize(author), home, request);
+		Page<Material> page = repository.findPublished(section, year, semester, normalize(author), home,
+				profile == null ? "" : profile.strip(), request);
 		return new MaterialPageResponse(page.map(this::toResponse).getContent(), page.getNumber(), page.getSize(),
 				page.getTotalElements(), page.getTotalPages());
 	}

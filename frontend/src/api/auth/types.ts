@@ -9,6 +9,7 @@ export const meSchema = z.object({
   email: z.string(),
   role: z.enum(roles),
   state: z.enum(roleStates),
+  profileCode: z.string(),
 });
 
 const email = z.string().trim().min(1).max(200);

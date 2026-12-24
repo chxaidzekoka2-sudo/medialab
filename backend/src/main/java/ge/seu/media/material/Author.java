@@ -18,12 +18,16 @@ public class Author {
 
 	private String lastName;
 
+	// არასავალდებულო; პატარა ასოებით. მხოლოდ პროფილთან მისაბმელად.
+	private String email;
+
 	protected Author() {
 	}
 
-	public Author(String firstName, String lastName) {
+	public Author(String firstName, String lastName, String email) {
 		this.firstName = firstName;
 		this.lastName = lastName;
+		this.email = email;
 	}
 
 	public String getFirstName() {
@@ -32,5 +36,9 @@ public class Author {
 
 	public String getLastName() {
 		return lastName;
+	}
+
+	public String getEmail() {
+		return email;
 	}
 }

@@ -49,6 +49,7 @@ export type MaterialsParams = {
   semester?: Semester;
   author?: string;
   home?: boolean; // მთავარი გვერდის ნაკადი: SEU Stories-ის გარეშე
+  profile?: string; // სტუდენტის პროფილის კოდი: მისი ატვირთული და ავტორად მითითებული
 };
 
 export const yearsSchema = z.array(z.number());
@@ -89,7 +90,16 @@ export const materialInputSchema = z.object({
   semester: z.enum(["FALL", "SPRING"]),
   coverUrl: file,
   authors: z
-    .array(z.object({ firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().min(1).max(100), role: z.string().trim().min(1).max(100), supervisor: z.boolean().default(false) }))
+    .array(
+      z.object({
+        firstName: z.string().trim().min(1).max(100),
+        lastName: z.string().trim().min(1).max(100),
+        role: z.string().trim().min(1).max(100),
+        supervisor: z.boolean().default(false),
+        // არასავალდებულო SEU-ს მეილი: ნამუშევარი ამ სტუდენტის პროფილშიც ჩანს. დომენს ბექი ამოწმებს.
+        email: z.string().trim().max(254).regex(/^(|[^@\s]+@[^@\s]+)$/).default(""),
+      }),
+    )
     .max(10),
   pdfUrl: file,
   audioUrl: z.string().trim().max(500).regex(soundCloudUrl).or(z.literal("")),
@@ -122,7 +132,7 @@ export const adminMaterialSchema = z.object({
   semester: z.enum(["FALL", "SPRING"]),
   status: z.enum(materialStatuses),
   coverUrl: z.string().nullable(),
-  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string(), supervisor: z.boolean() })),
+  authors: z.array(z.object({ firstName: z.string(), lastName: z.string(), role: z.string(), supervisor: z.boolean(), email: z.string().nullable() })),
   pdfUrl: z.string().nullable(),
   audioUrl: z.string().nullable(),
   transcript: z.string().nullable(),

@@ -11,5 +11,6 @@ export function getMaterials(params: MaterialsParams, page = 0): Promise<Materia
   if (params.semester) query.set("semester", params.semester);
   if (params.author) query.set("author", params.author);
   if (params.home) query.set("home", "true");
+  if (params.profile) query.set("profile", params.profile);
   return apiGet(`/materials?${query}`, materialPageSchema);
 }

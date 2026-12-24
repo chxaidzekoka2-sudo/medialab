@@ -51,6 +51,7 @@
 | აუდიოს გვერდი (PUB-006) | `frontend/src/app/[locale]/m/[publicId]/page.tsx`, `components/detail/`, `components/audio/InlinePlayer.tsx` |
 | ქვედა აუდიოფლეერი (PUB-007) | `frontend/src/components/audio/` (საიტის ჩარჩოშია, გვერდის შეცვლისას არ წყდება; ხმას SoundCloud-ის ფლეერი უკრავს) |
 | SEU Stories (სტატიები, BRD 0.8) | `frontend/src/app/[locale]/stories/`, `frontend/src/components/detail/StoryDetail.tsx` (დიზაინში ცალკე ეკრანი არ არის, აწყობილია სექციის და დეტალის საერთო კომპონენტებით) |
+| სტუდენტის პროფილი (BRD 9, TD-18.5) | `frontend/src/app/[locale]/u/[code]/` (დიზაინში ეკრანი არ არის: სექციის სათაურის სტილი და მასალების ბადე) |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |
