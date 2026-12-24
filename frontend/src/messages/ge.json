@@ -240,7 +240,8 @@
         "COVER": "JPG, PNG, WebP · 5 MB-მდე · სიგანე 1200 px-დან",
         "NEWS": "JPG, PNG, WebP · 5 MB-მდე · სიგანე 1200 px-დან",
         "PHOTO": "JPG, PNG, WebP · თითო 10 MB-მდე · გრძელი მხარე 1600 px-დან",
-        "PDF": "PDF · 50 MB-მდე"
+        "PDF": "PDF · 50 MB-მდე",
+        "DOCUMENT": "PDF · 10 MB-მდე"
       },
       "errors": {
         "tooLarge": "ფაილი ზღვარზე დიდია",

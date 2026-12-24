@@ -1,8 +1,8 @@
 package ge.seu.media.file;
 
-// ზღვრები BRD-ის „ფაილების ზღვრები“-დან.
+// ზღვრები BRD-ის „ფაილების ზღვრები“-დან. DOCUMENT: წესები და სარედაქციო პოლიტიკა (TD-18.8).
 public enum FileKind {
-	COVER(5, 1200, false), NEWS(5, 1200, false), PHOTO(10, 1600, true), PDF(50, 0, false);
+	COVER(5, 1200, false), NEWS(5, 1200, false), PHOTO(10, 1600, true), PDF(50, 0, false), DOCUMENT(10, 0, false);
 
 	private final long maxBytes;
 	private final int minPixels;
@@ -16,6 +16,15 @@ public enum FileKind {
 
 	long maxBytes() {
 		return maxBytes;
+	}
+
+	boolean isPdf() {
+		return this == PDF || this == DOCUMENT;
+	}
+
+	// სიახლეებს და დოკუმენტებს მხოლოდ ადმინი მართავს.
+	boolean adminOnly() {
+		return this == NEWS || this == DOCUMENT;
 	}
 
 	// ყდას სიგანე ეთვლება, ფოტოს გრძელი მხარე.

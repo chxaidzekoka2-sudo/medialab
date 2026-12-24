@@ -1,5 +1,7 @@
 package ge.seu.media.file;
 
+import ge.seu.media.auth.Actor;
+import ge.seu.media.error.ForbiddenException;
 import ge.seu.media.error.NotFoundException;
 import ge.seu.media.error.UploadException;
 import java.io.ByteArrayInputStream;
@@ -27,14 +29,17 @@ public class FileService {
 		this.published = published;
 	}
 
-	public String upload(MultipartFile file, FileKind kind) {
+	public String upload(MultipartFile file, FileKind kind, Actor actor) {
+		if (kind.adminOnly() && !actor.isAdmin()) {
+			throw new ForbiddenException();
+		}
 		if (file.getSize() > kind.maxBytes()) {
 			throw UploadException.tooLarge();
 		}
 		try {
 			var bytes = file.getBytes();
 			String extension;
-			if (kind == FileKind.PDF) {
+			if (kind.isPdf()) {
 				pdf.check(bytes);
 				extension = "pdf";
 			}
@@ -52,9 +57,13 @@ public class FileService {
 		}
 	}
 
-	// გამოუქვეყნებელი მასალის ფაილი სხვისთვის არ არსებობს.
-	public Resource open(String name, boolean admin) {
-		if (!admin && !published.contains(PREFIX + name)) {
+	// გამოუქვეყნებელი მასალის ფაილს ხედავს ადმინი, რედაქტორი (დასადასტურებლად) და მასალის ავტორი.
+	// სხვისთვის ის არ არსებობს.
+	public Resource open(String name, Actor viewer) {
+		var url = PREFIX + name;
+		var allowed = viewer != null && viewer.canReview() || published.contains(url)
+				|| viewer != null && viewer.userId() != null && published.ownedBy(url, viewer.userId());
+		if (!allowed) {
 			throw new NotFoundException();
 		}
 		return storage.find(name).orElseThrow(NotFoundException::new);

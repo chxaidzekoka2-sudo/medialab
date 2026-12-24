@@ -6,5 +6,5 @@ export async function uploadFile(file: File, kind: FileKind): Promise<string> {
   const form = new FormData();
   form.set("file", file);
   form.set("kind", kind);
-  return (await apiUpload("/admin/files", form, uploadSchema)).url;
+  return (await apiUpload("/panel/files", form, uploadSchema)).url;
 }

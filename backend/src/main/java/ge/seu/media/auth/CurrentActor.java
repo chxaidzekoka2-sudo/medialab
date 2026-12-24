@@ -3,6 +3,8 @@ package ge.seu.media.auth;
 import ge.seu.media.user.Role;
 import ge.seu.media.user.UserRepository;
 import java.util.Arrays;
+import java.util.Optional;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -15,6 +17,20 @@ public class CurrentActor {
 
 	public CurrentActor(UserRepository users) {
 		this.users = users;
+	}
+
+	// საჯარო მისამართზე: შესული მომხმარებელი ან ცარიელი (სტუმარი).
+	public Optional<Actor> find() {
+		var auth = SecurityContextHolder.getContext().getAuthentication();
+		if (auth == null || auth instanceof AnonymousAuthenticationToken || !auth.isAuthenticated()) {
+			return Optional.empty();
+		}
+		try {
+			return Optional.of(get());
+		}
+		catch (AccessDeniedException e) {
+			return Optional.empty();
+		}
 	}
 
 	public Actor get() {
