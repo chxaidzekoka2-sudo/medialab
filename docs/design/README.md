@@ -53,6 +53,8 @@
 | SEU Stories (სტატიები, BRD 0.8) | `frontend/src/app/[locale]/stories/`, `frontend/src/components/detail/StoryDetail.tsx` (დიზაინში ცალკე ეკრანი არ არის, აწყობილია სექციის და დეტალის საერთო კომპონენტებით) |
 | სტუდენტის პროფილი (BRD 9, TD-18.5) | `frontend/src/app/[locale]/u/[code]/` (დიზაინში ეკრანი არ არის: სექციის სათაურის სტილი და მასალების ბადე) |
 | ანალიტიკა (BRD 10, TD-18.6) | `frontend/src/app/[locale]/admin/analytics/` (ისტორიის ცხრილის მსგავსად, საერთო Table და Pager) |
+| დოკუმენტები (BRD 11, TD-18.8) | ადმინი: `frontend/src/app/[locale]/admin/documents/`; საჯარო: `frontend/src/app/[locale]/documents/` (მუდმივი ბმული `/documents/RULES` PDF-ზე გადადის) |
+| საიტის ქვედა ნაწილი (footer) | `frontend/src/components/layout/Footer.tsx` (დიზაინში არ არის: ზედა ზოლის ხაზი `border-line`, ტექსტი `text-meta`, ბმულები `text-navy`) |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |

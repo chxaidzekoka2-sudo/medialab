@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { AudioPlayerProvider } from "@/components/audio/AudioPlayerProvider";
+import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { QueryProvider } from "@/components/layout/QueryProvider";
 import { routing } from "@/i18n/routing";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               <AudioPlayerProvider>
                 <Header />
                 {children}
+                <Footer />
               </AudioPlayerProvider>
             </QueryProvider>
           </NextIntlClientProvider>

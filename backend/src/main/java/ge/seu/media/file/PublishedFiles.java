@@ -19,6 +19,7 @@ class PublishedFiles {
 				    or exists (select 1 from material_photo p join material m on m.id = p.material_id
 				               where m.status = 'PUBLISHED' and p.url = :url)
 				    or exists (select 1 from news where status = 'PUBLISHED' and image_url = :url)
+				    or exists (select 1 from site_document where file_url = :url)
 				""").param("url", url).query(Boolean.class).single();
 	}
 

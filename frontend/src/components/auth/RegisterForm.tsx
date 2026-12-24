@@ -15,6 +15,7 @@ import { useAuthError } from "./useAuthError";
 
 export function RegisterForm() {
   const t = useTranslations("auth");
+  const docs = useTranslations("documents");
   const errorText = useAuthError();
   const [role, setRole] = useState<Role>("UPLOADER");
   const [problem, setProblem] = useState<"fill" | "shortPassword" | "rules" | null>(null);
@@ -47,6 +48,16 @@ export function RegisterForm() {
           {t("registered")}
         </p>
         <RoleRights role={role} />
+        <p className="text-meta text-ink">
+          {t("readDocuments")}{" "}
+          <Link href="/documents/RULES" className="text-navy underline">
+            {docs("RULES")}
+          </Link>
+          {" · "}
+          <Link href="/documents/EDITORIAL_POLICY" className="text-navy underline">
+            {docs("EDITORIAL_POLICY")}
+          </Link>
+        </p>
         <Link href="/login" onClick={() => reset()} className="text-meta text-navy underline">
           {t("toLogin")}
         </Link>
@@ -75,7 +86,12 @@ export function RegisterForm() {
       <RoleRights role={role} />
       <label className="flex items-start gap-2 text-meta text-ink">
         <input type="checkbox" name="acceptRules" className="mt-1 size-4 accent-navy" />
-        {t("acceptRules")}
+        <span>
+          {t("acceptRules")}{" "}
+          <Link href="/documents/RULES" target="_blank" rel="noopener" className="text-navy underline">
+            {t("openRules")}
+          </Link>
+        </span>
       </label>
       <FormAlert message={problem ? t(`errors.${problem}`) : errorText(error)} />
       <Button type="submit" disabled={isPending}>

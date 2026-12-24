@@ -424,6 +424,16 @@
       "approved": "Approved",
       "rejected": "Rejected",
       "total": "Total"
+    },
+    "documents": {
+      "title": "Documents",
+      "note": "Rules and editorial policy as PDF. The links appear at the bottom of the site and during registration. Uploading a new file replaces the old one at once.",
+      "updated": "Updated {when}",
+      "open": "Open",
+      "missing": "Not uploaded yet",
+      "remove": "Delete",
+      "removeConfirm": "The document will be removed from the site. Continue?",
+      "saved": "Saved"
     }
   },
   "auth": {
@@ -490,11 +500,23 @@
       "lastAdmin": "The last administrator cannot be revoked"
     },
     "myProfile": "My public profile",
-    "profileHint": "This link opens without an account, so you can send it to an employer."
+    "profileHint": "This link opens without an account, so you can send it to an employer.",
+    "readDocuments": "Please read:",
+    "openRules": "(open the rules)"
   },
   "profile": {
     "label": "Student profile",
     "count": "{count, plural, =0 {No published work yet} one {# published work} other {# published works}}",
     "empty": "No published work yet"
+  },
+  "documents": {
+    "RULES": "Platform rules",
+    "EDITORIAL_POLICY": "Editorial policy",
+    "missing": "This document has not been uploaded yet",
+    "title": "Documents"
+  },
+  "footer": {
+    "name": "SEU media platform · student work",
+    "label": "Site links"
   }
 }
