@@ -69,6 +69,15 @@ public class User {
 		this.passwordHash = passwordHash;
 	}
 
+	// Google-ის მუდმივი იდენტიფიკატორი: შემდეგ შესვლაზე მეილის შეცვლაც არ უშლის.
+	public void linkGoogle(String subject) {
+		this.googleSubject = subject;
+	}
+
+	public String getGoogleSubject() {
+		return googleSubject;
+	}
+
 	public void acceptRules() {
 		this.rulesAcceptedAt = Instant.now();
 	}

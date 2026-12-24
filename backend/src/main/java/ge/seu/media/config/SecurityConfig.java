@@ -1,6 +1,9 @@
 package ge.seu.media.config;
 
 import ge.seu.media.auth.CurrentAccountFilter;
+import ge.seu.media.auth.google.GoogleLoginHandler;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import ge.seu.media.user.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,7 +31,15 @@ public class SecurityConfig {
 
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http, CsrfTokenRepository csrfTokens,
-			SecurityContextRepository contexts, UserRepository users) throws Exception {
+			SecurityContextRepository contexts, UserRepository users,
+			ObjectProvider<ClientRegistrationRepository> google, GoogleLoginHandler googleLogin) throws Exception {
+		// Google მხოლოდ გასაღების არსებობისას ირთვება (TD-2.7).
+		var registrations = google.getIfAvailable();
+		if (registrations != null) {
+			http.oauth2Login(oauth -> oauth.clientRegistrationRepository(registrations)
+					.successHandler(googleLogin::onSuccess)
+					.failureHandler(googleLogin::onFailure));
+		}
 		return http
 				.csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens))
 				.securityContext(context -> context.securityContextRepository(contexts))
@@ -39,7 +50,8 @@ public class SecurityConfig {
 						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*", "/files/*", "/profiles/*", "/documents", "/sections").permitAll()
 						.requestMatchers("/health", "/docs", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 						.requestMatchers("/auth/csrf", "/auth/login", "/auth/register", "/auth/confirm", "/auth/forgot",
-								"/auth/reset").permitAll()
+								"/auth/reset", "/auth/options", "/auth/google/pending", "/auth/google/complete").permitAll()
+						.requestMatchers("/oauth2/authorization/google", "/login/oauth2/code/google").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
 						// პანელი: მხოლოდ დადასტურებული როლით (BRD 7). ჩანაწერზე წვდომას service ამოწმებს.
 						.requestMatchers("/panel/**").hasAnyRole("ADMIN", "EDITOR", "UPLOADER")

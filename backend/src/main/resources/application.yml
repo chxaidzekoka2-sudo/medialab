@@ -51,6 +51,10 @@ app:
   # საიტის მისამართი მეილის ბმულებისთვის.
   url: ${APP_URL:http://localhost:3000}
   allowed-email-domain: ${ALLOWED_EMAIL_DOMAIN:seu.edu.ge}
+  # Google-ით შესვლა (TD-2.7): გასაღების გარეშე ღილაკი არ ჩანს და მხოლოდ პაროლით შესვლა მუშაობს.
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
   # პირველი ადმინისტრატორი: გამოიყენება მხოლოდ მაშინ, როცა აქტიური ადმინი არ არსებობს.
   first-admin:
     email: ${ADMIN_EMAIL:}

@@ -29,6 +29,18 @@ export const confirmSchema = z.object({ token: z.string().min(1).max(100), passw
 export const resetSchema = z.object({ token: z.string().min(1).max(100), password: newPassword });
 
 export type Me = z.infer<typeof meSchema>;
+
+// Google-ის ღილაკი მხოლოდ მაშინ ჩანს, როცა სერვერზე გასაღებია (TD-2.7).
+export const loginOptionsSchema = z.object({ google: z.boolean() });
+export const googlePendingSchema = z.object({ email: z.string(), firstName: z.string().nullable(), lastName: z.string().nullable() });
+export const googleCompleteSchema = z.object({
+  firstName: z.string().trim().min(1).max(100),
+  lastName: z.string().trim().min(1).max(100),
+  role: z.enum(roles),
+  acceptRules: z.literal(true),
+});
+export type GooglePending = z.infer<typeof googlePendingSchema>;
+export type GoogleCompleteInput = z.infer<typeof googleCompleteSchema>;
 export type Role = Me["role"];
 export type LoginInput = z.infer<typeof loginSchema>;
 export type RegisterInput = z.infer<typeof registerSchema>;

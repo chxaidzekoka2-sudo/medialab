@@ -510,12 +510,20 @@
       "tooMany": "Too many attempts, try again in 15 minutes",
       "failed": "Something went wrong, please try again",
       "taken": "This email is already registered. Look in “Users” or “Requests”.",
-      "lastAdmin": "The last administrator cannot be revoked"
+      "lastAdmin": "The last administrator cannot be revoked",
+      "googleDomain": "Google sign-in works only with a verified SEU email",
+      "googleFailed": "Google sign-in failed, please try again"
     },
     "myProfile": "My public profile",
     "profileHint": "This link opens without an account, so you can send it to an employer.",
     "readDocuments": "Please read:",
-    "openRules": "(open the rules)"
+    "openRules": "(open the rules)",
+    "google": "Sign in with Google (SEU email)",
+    "or": "or",
+    "googleTitle": "Finish registration",
+    "googleIntro": "Google confirmed the email {email}. Choose a role and read the rules; the request then goes to the administrator.",
+    "googleFinish": "Send request",
+    "googleExpired": "Registration timed out. Please sign in with Google again."
   },
   "profile": {
     "label": "Student profile",

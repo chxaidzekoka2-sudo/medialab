@@ -9,10 +9,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.util.UUID;
 import org.springframework.security.authentication.BadCredentialsException;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.context.SecurityContextRepository;
-import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -21,18 +18,16 @@ public class LoginService {
 	private final UserRepository users;
 	private final Passwords passwords;
 	private final RateLimiter limiter;
-	private final SecurityContextRepository contexts;
-	private final CsrfTokenRepository csrfTokens;
+	private final SessionSignIn sessions;
 	// არარსებულ მეილზეც პაროლი მოწმდება, რომ პასუხის დრო ერთნაირი იყოს.
 	private final String dummyHash;
 
 	public LoginService(UserRepository users, Passwords passwords, RateLimiter limiter,
-			SecurityContextRepository contexts, CsrfTokenRepository csrfTokens, PasswordEncoder encoder) {
+			SessionSignIn sessions, PasswordEncoder encoder) {
 		this.users = users;
 		this.passwords = passwords;
 		this.limiter = limiter;
-		this.contexts = contexts;
-		this.csrfTokens = csrfTokens;
+		this.sessions = sessions;
 		this.dummyHash = encoder.encode(UUID.randomUUID().toString());
 	}
 
@@ -49,15 +44,7 @@ public class LoginService {
 			throw new EmailNotConfirmedException();
 		}
 		limiter.forget("login", normalized);
-
-		// შესვლის შემდეგ სესიის და CSRF-ის ძველი ნიშნები აღარ გამოდგება.
-		request.getSession(true);
-		request.changeSessionId();
-		var context = SecurityContextHolder.createEmptyContext();
-		context.setAuthentication(AccountPrincipal.authentication(user.get()));
-		SecurityContextHolder.setContext(context);
-		contexts.saveContext(context, request, response);
-		csrfTokens.saveToken(null, request, response);
+		sessions.signIn(user.get(), request, response);
 		return user.get();
 	}
 }
