@@ -11,11 +11,11 @@ export function Header() {
 
   return (
     <header className="border-b border-line">
-      <div className="mx-auto max-w-360 px-4 lg:px-20">
+      <div className="relative mx-auto max-w-360 px-4 lg:px-20">
         <div className="flex flex-wrap items-center justify-between gap-4 py-5">
-          <Link href="/" className="flex items-center gap-5">
+          <Link href="/" className="flex items-center gap-3 pr-12 lg:gap-5 lg:pr-0">
             <Image src="/seu-logo.png" alt="SEU" width={74} height={50} preload />
-            <span className="border-l border-line pl-5">
+            <span className="border-l border-line pl-3 lg:pl-5">
               <span className="block font-heading text-body text-navy">{t("name")}</span>
               <span className="block text-meta text-muted">{t("tagline")}</span>
             </span>
@@ -24,9 +24,12 @@ export function Header() {
             <Suspense>
               <SearchForm />
             </Suspense>
-            <Suspense>
-              <LanguageSwitch />
-            </Suspense>
+            {/* ტელეფონზე ენა მენიუშია, ძებნის ველი მთელ სიგანეზეა. */}
+            <div className="hidden lg:block">
+              <Suspense>
+                <LanguageSwitch />
+              </Suspense>
+            </div>
           </div>
         </div>
         <Suspense>

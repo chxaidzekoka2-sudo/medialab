@@ -3,12 +3,14 @@ import { ShareLink } from "./ShareLink";
 
 type Author = { firstName: string; lastName: string; role: string };
 
-export function AuthorsAndShare({ authors }: { authors: Author[] }) {
+type Props = { authors: Author[]; authorsClassName?: string; shareClassName?: string };
+
+export function AuthorsAndShare({ authors, authorsClassName, shareClassName }: Props) {
   const t = useTranslations("detail");
 
   return (
     <>
-      <section>
+      <section className={authorsClassName}>
         <h2 className="font-heading text-card text-navy">{t("authors")}</h2>
         <ul className="divide-y divide-line">
           {authors.map((author, index) => (
@@ -19,7 +21,7 @@ export function AuthorsAndShare({ authors }: { authors: Author[] }) {
           ))}
         </ul>
       </section>
-      <section>
+      <section className={shareClassName}>
         <h2 className="mb-3 font-heading text-card text-navy">{t("share")}</h2>
         <ShareLink />
       </section>

@@ -5,6 +5,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useActiveSection } from "./activeSection";
+import { LanguageSwitch } from "./LanguageSwitch";
 import { sectionCodes } from "@/api/materials/types";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -45,7 +46,7 @@ export function MainMenu() {
         onClick={() => setOpen(!open)}
         aria-expanded={open}
         aria-label={open ? t("header.closeMenu") : t("header.openMenu")}
-        className="mb-3 cursor-pointer text-navy lg:hidden"
+        className="absolute top-6 right-1.5 flex size-11 cursor-pointer items-center justify-center text-navy lg:hidden"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -70,6 +71,9 @@ export function MainMenu() {
             </Link>
           </li>
         ))}
+        <li className="pt-3 lg:hidden">
+          <LanguageSwitch />
+        </li>
       </ul>
     </nav>
   );

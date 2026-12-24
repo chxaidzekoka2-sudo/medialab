@@ -36,21 +36,23 @@ export function DetailLayout({ material, media, children, aside }: Props) {
         <ArrowBackIcon fontSize="small" />
         {material.section.brand}
       </Link>
-      <div className="mt-8 grid gap-10 lg:grid-cols-[2fr_1fr]">
-        <div className="flex min-w-0 flex-col gap-6">
-          <div>
+      {/* ტელეფონზე ორივე სვეტი იშლება (contents) და რიგს order განსაზღვრავს:
+          სათაური, ყდა, ფლეერი, აღწერა, ავტორები, ტექსტი, გაზიარება. */}
+      <div className="mt-8 flex flex-col gap-6 lg:grid lg:grid-cols-[2fr_1fr] lg:gap-10">
+        <div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-6">
+          <div className="order-1 lg:order-none">
             <p className="text-eyebrow font-bold text-indigo">{text.eyebrow(material)}</p>
             <h1 className="mt-3 font-heading text-section text-navy lg:text-display">{material.title}</h1>
             <p className="mt-3 text-meta text-muted">{facts.filter(Boolean).join(" · ")}</p>
           </div>
-          {media}
-          <p className="text-lead text-ink">{material.description}</p>
-          {children}
+          <div className="order-3 min-w-0 lg:order-none">{media}</div>
+          <p className="order-4 text-lead text-ink lg:order-none">{material.description}</p>
+          {children && <div className="order-6 lg:order-none">{children}</div>}
         </div>
 
-        <aside className="flex flex-col gap-8">
-          {aside}
-          <AuthorsAndShare authors={material.authors} />
+        <aside className="contents lg:flex lg:flex-col lg:gap-8">
+          {aside && <div className="order-2 lg:order-none">{aside}</div>}
+          <AuthorsAndShare authors={material.authors} authorsClassName="order-5 lg:order-none" shareClassName="order-7 lg:order-none" />
         </aside>
       </div>
     </article>
