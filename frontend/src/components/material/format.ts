@@ -37,6 +37,6 @@ export function materialMeta(material: Material) {
   return [listAuthors(material), formatDate(material.publishedAt)].filter(Boolean).join(" · ");
 }
 
-export function materialHref(material: Material) {
+export function materialHref(material: Pick<Material, "publicId">) {
   return `/m/${material.publicId}`;
 }

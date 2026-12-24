@@ -97,6 +97,19 @@ class AdminMaterialTests {
 	}
 
 	@Test
+	void acceptsOnlySoundCloudAudio() throws Exception {
+		var audio = body("ON_AIR", "", "[]", "", "[]");
+		for (String link : new String[] { "https://example.com/a/b", "https://soundcloud.com.evil.ge/a/b",
+				"http://soundcloud.com/a/b", "https://soundcloud.com/a" }) {
+			mvc.perform(asAdmin(post("/admin/materials")).content(audio.replace("\"audioUrl\":\"\"", "\"audioUrl\":\"" + link + "\"")))
+					.andExpect(status().isBadRequest());
+		}
+		mvc.perform(asAdmin(post("/admin/materials"))
+				.content(audio.replace("\"audioUrl\":\"\"", "\"audioUrl\":\"https://soundcloud.com/seu-media/night-market\"")))
+				.andExpect(status().isCreated());
+	}
+
+	@Test
 	void rejectsBadLinksAndOtherRoles() throws Exception {
 		for (String content : new String[] { body("TV", "", "[]", "https://example.com/video", "[]"),
 				body("TV", "javascript:alert(1)", "[]", "", "[]"), body("FRAME", "", "[]", "", "[\"//evil/a.jpg\"]") }) {

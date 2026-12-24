@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { AudioPlayerProvider } from "@/components/audio/AudioPlayerProvider";
 import { Header } from "@/components/layout/Header";
 import { QueryProvider } from "@/components/layout/QueryProvider";
 import { routing } from "@/i18n/routing";
@@ -48,8 +49,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         <AppRouterCacheProvider>
           <NextIntlClientProvider>
             <QueryProvider>
-              <Header />
-              {children}
+              <AudioPlayerProvider>
+                <Header />
+                {children}
+              </AudioPlayerProvider>
             </QueryProvider>
           </NextIntlClientProvider>
         </AppRouterCacheProvider>

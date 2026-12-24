@@ -21,7 +21,7 @@ public record MaterialRequest(
 		@NotNull @Size(max = 500) @Pattern(regexp = FILE) String coverUrl,
 		@NotNull @Size(max = 10) List<@NotNull @Valid AuthorRequest> authors,
 		@NotNull @Size(max = 500) @Pattern(regexp = FILE) String pdfUrl,
-		@NotNull @Size(max = 500) @Pattern(regexp = "|https://\\S+") String audioUrl,
+		@NotNull @Size(max = 500) @Pattern(regexp = SOUNDCLOUD) String audioUrl,
 		@NotNull @Size(max = 100000) String transcript,
 		@NotNull @Size(max = 500) @Pattern(regexp = YOUTUBE) String videoUrl,
 		@Min(1) @Max(86400) Integer durationSeconds,
@@ -29,6 +29,9 @@ public record MaterialRequest(
 
 	// ცარიელი, https ბმული ან საიტის შიდა გზა.
 	static final String FILE = "|https://\\S+|/(?!/)\\S*";
+
+	// აუდიოს ფლეერი მხოლოდ SoundCloud-ს აჩვენებს (TD-18.7).
+	static final String SOUNDCLOUD = "|https://(www\\.|m\\.)?soundcloud\\.com/[\\w-]+/[\\w-]+(/[\\w-]+)?/?([?#]\\S*)?";
 
 	// ფლეერი მხოლოდ YouTube-ს აჩვენებს.
 	static final String YOUTUBE = "|https://(www\\.|m\\.)?(youtube\\.com/(watch\\?(\\S*&)?v=|embed/|shorts/|live/)|youtu\\.be/)[\\w-]{11}([?&#]\\S*)?";

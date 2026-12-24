@@ -88,7 +88,13 @@
     "newTab": "Opens in a new tab",
     "unavailable": "Audio is unavailable right now",
     "transcript": "Transcript",
-    "noTranscript": "No transcript"
+    "noTranscript": "No transcript",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Seek",
+    "close": "Close player",
+    "player": "Audio player",
+    "failed": "Audio could not be played"
   },
   "detail": {
     "authors": "Authors",
@@ -209,7 +215,7 @@
       "description": "Description",
       "coverUrl": "Cover image link",
       "pdfUrl": "PDF link",
-      "audioUrl": "Audio link (https)",
+      "audioUrl": "Audio link (SoundCloud)",
       "videoUrl": "YouTube video link",
       "duration": "Duration, mm:ss (optional)",
       "transcript": "Transcript (optional)",

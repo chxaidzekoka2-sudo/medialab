@@ -193,8 +193,9 @@ INSERT INTO material_author (material_id, author_id, role, position)
 SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.public_id = 'kvali00002' AND a.first_name = 'ნინო' AND a.last_name = 'ბერიძე'
 ON CONFLICT DO NOTHING;
 
--- სატესტო ბმული: აუდიოსერვისი ჯერ არ არის შერჩეული.
-UPDATE material SET audio_url = 'https://example.com/audio/' || public_id WHERE section_code = 'ON_AIR' AND audio_url IS NULL AND status = 'PUBLISHED';
+-- სატესტო ბმული: SoundCloud-ის საჯარო სადემონსტრაციო ჩანაწერი (TD-18.7).
+UPDATE material SET audio_url = 'https://soundcloud.com/forss/flickermood'
+WHERE section_code = 'ON_AIR' AND status = 'PUBLISHED' AND (audio_url IS NULL OR audio_url LIKE 'https://example.com/%');
 UPDATE material SET transcript = 'ჟურნალისტი: საათი თორმეტს უჩვენებს. ქუჩა, რომელიც დღისით ცარიელია, ახლა ფარნებით არის განათებული.
 გამყიდველი: დღისით სხვა სამსახური მაქვს. აქ ათი წელია ვდგავარ, ხალხი უკვე მიცნობს.
 ჟურნალისტი: რას ყიდულობენ ყველაზე ხშირად ამ დროს?

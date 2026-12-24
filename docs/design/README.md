@@ -48,7 +48,8 @@
 | ეკრანი | ფაილები |
 |---|---|
 | მთავარი (PUB-001) | `frontend/src/app/[locale]/page.tsx`, `components/home/`, `components/layout/` |
-| აუდიოს გვერდი (PUB-006) | `frontend/src/app/[locale]/m/[publicId]/page.tsx`, `components/detail/` |
+| აუდიოს გვერდი (PUB-006) | `frontend/src/app/[locale]/m/[publicId]/page.tsx`, `components/detail/`, `components/audio/InlinePlayer.tsx` |
+| ქვედა აუდიოფლეერი (PUB-007) | `frontend/src/components/audio/` (საიტის ჩარჩოშია, გვერდის შეცვლისას არ წყდება; ხმას SoundCloud-ის ფლეერი უკრავს) |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |
