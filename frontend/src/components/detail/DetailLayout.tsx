@@ -8,7 +8,7 @@ import { ActiveSection } from "@/components/layout/activeSection";
 import { Link } from "@/i18n/navigation";
 import { AuthorsAndShare } from "./AuthorsAndShare";
 
-const sectionPaths = { PRINT_MEDIA: "/print-media", ON_AIR: "/on-air", TV: "/tv", FRAME: "/frame" } as const;
+const sectionPaths = { PRINT_MEDIA: "/print-media", ON_AIR: "/on-air", TV: "/tv", FRAME: "/frame", STORIES: "/stories" } as const;
 
 type Props = {
   material: MaterialDetail["material"];

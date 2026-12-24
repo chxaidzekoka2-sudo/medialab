@@ -9,6 +9,7 @@ import { AudioDetail } from "@/components/detail/AudioDetail";
 import { DetailLayout } from "@/components/detail/DetailLayout";
 import { MagazineDetail } from "@/components/detail/MagazineDetail";
 import { PhotoGallery } from "@/components/detail/PhotoGallery";
+import { StoryDetail } from "@/components/detail/StoryDetail";
 import { VideoDetail } from "@/components/detail/VideoDetail";
 import { StateMessage } from "@/components/ui/StateMessage";
 
@@ -50,6 +51,8 @@ async function Content({ params }: { params: Props["params"] }) {
       return <DetailLayout material={detail.material} media={<PhotoGallery photos={detail.photos} />} />;
     case "PRINT_MEDIA":
       return <MagazineDetail detail={detail} />;
+    case "STORIES":
+      return <StoryDetail detail={detail} />;
   }
 }
 

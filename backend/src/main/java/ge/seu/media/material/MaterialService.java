@@ -29,9 +29,9 @@ public class MaterialService {
 
 	@Transactional(readOnly = true)
 	public MaterialPageResponse published(SectionCode section, Integer year, Semester semester, String author,
-			Pageable pageable) {
+			boolean home, Pageable pageable) {
 		var request = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), NEWEST_FIRST);
-		Page<Material> page = repository.findPublished(section, year, semester, normalize(author), request);
+		Page<Material> page = repository.findPublished(section, year, semester, normalize(author), home, request);
 		return new MaterialPageResponse(page.map(this::toResponse).getContent(), page.getNumber(), page.getSize(),
 				page.getTotalElements(), page.getTotalPages());
 	}
@@ -46,7 +46,7 @@ public class MaterialService {
 		var material = repository.findByPublicIdAndStatus(publicId, MaterialStatus.PUBLISHED)
 				.orElseThrow(NotFoundException::new);
 		return new MaterialDetailResponse(toResponse(material), material.getAudioUrl(), material.getTranscript(),
-				material.getVideoUrl(), List.copyOf(material.getPhotos()), material.getPdfUrl());
+				material.getVideoUrl(), List.copyOf(material.getPhotos()), material.getPdfUrl(), material.getBody());
 	}
 
 	// ზედმეტი ჰარები და ასოების ზომა ძებნაზე არ მოქმედებს. ცარიელი ნიშნავს „ძებნის გარეშე“.

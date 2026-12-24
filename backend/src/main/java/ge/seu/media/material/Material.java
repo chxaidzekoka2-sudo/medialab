@@ -65,6 +65,8 @@ public class Material {
 
 	private String pdfUrl;
 
+	private String body;
+
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "created_by")
 	private User createdBy;
@@ -124,13 +126,14 @@ public class Material {
 
 	// ინახება მხოლოდ განყოფილების შესაბამისი ნამუშევარი.
 	public void attachWork(String pdfUrl, String audioUrl, String transcript, String videoUrl, Integer durationSeconds,
-			List<String> newPhotos) {
+			List<String> newPhotos, String body) {
 		var code = section.getCode();
 		this.pdfUrl = code == SectionCode.PRINT_MEDIA ? pdfUrl : null;
 		this.audioUrl = code == SectionCode.ON_AIR ? audioUrl : null;
 		this.transcript = code == SectionCode.ON_AIR ? transcript : null;
 		this.videoUrl = code == SectionCode.TV ? videoUrl : null;
 		this.durationSeconds = code == SectionCode.ON_AIR || code == SectionCode.TV ? durationSeconds : null;
+		this.body = code == SectionCode.STORIES ? body : null;
 		photos.clear();
 		if (code == SectionCode.FRAME) {
 			photos.addAll(newPhotos);
@@ -144,6 +147,7 @@ public class Material {
 			case ON_AIR -> audioUrl != null;
 			case TV -> videoUrl != null;
 			case FRAME -> !photos.isEmpty();
+			case STORIES -> body != null;
 		};
 		return work && !title.isBlank() && !description.isBlank() && coverUrl != null && !authors.isEmpty();
 	}
@@ -321,6 +325,10 @@ public class Material {
 
 	public String getPdfUrl() {
 		return pdfUrl;
+	}
+
+	public String getBody() {
+		return body;
 	}
 
 	public List<String> getPhotos() {

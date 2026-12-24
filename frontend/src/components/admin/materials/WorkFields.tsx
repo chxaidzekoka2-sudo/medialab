@@ -38,5 +38,7 @@ export function WorkFields({ section, item }: { section: SectionCode; item?: Adm
       );
     case "FRAME":
       return <PhotosField label={t("photos")} defaultValue={item?.photos.join("\n") ?? ""} />;
+    case "STORIES":
+      return <TextArea name="body" label={t("body")} defaultValue={item?.body ?? ""} rows={20} maxLength={100000} />;
   }
 }

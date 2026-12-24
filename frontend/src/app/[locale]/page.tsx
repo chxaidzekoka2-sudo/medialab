@@ -9,7 +9,7 @@ import { StateMessage } from "@/components/ui/StateMessage";
 
 async function Feed() {
   await connection(); // მასალები ყოველ მოთხოვნაზე ახლიდან იკითხება
-  const firstPage = await getMaterials({ size: HOME_PAGE_SIZE }).catch(() => null);
+  const firstPage = await getMaterials({ size: HOME_PAGE_SIZE, home: true }).catch(() => null);
 
   if (!firstPage) {
     const t = await getTranslations("states");

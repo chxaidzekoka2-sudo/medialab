@@ -5,7 +5,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { useCreateMaterial } from "@/api/materials/create";
 import { useCreateMyMaterial } from "@/api/materials/panel-create";
 import { useUpdateMyMaterial } from "@/api/materials/panel-update";
-import { materialInputSchema, sectionCodes, semesters, type AdminMaterial, type SectionCode } from "@/api/materials/types";
+import { allSectionCodes, materialInputSchema, semesters, type AdminMaterial, type SectionCode } from "@/api/materials/types";
 import { useUpdateMaterial } from "@/api/materials/update";
 import { AuthorFields, type AuthorRow } from "@/components/admin/AuthorFields";
 import { UploadField } from "@/components/admin/UploadField";
@@ -18,7 +18,7 @@ import { apiErrors } from "@/lib/api-client";
 import { WorkFields } from "./WorkFields";
 
 const emptyRows: AuthorRow[] = [{ key: 0, firstName: "", lastName: "", role: "" }];
-const workDefaults = { pdfUrl: "", audioUrl: "", transcript: "", videoUrl: "", durationSeconds: "", photos: "" };
+const workDefaults = { pdfUrl: "", audioUrl: "", transcript: "", videoUrl: "", durationSeconds: "", photos: "", body: "" };
 
 type Props = { item?: AdminMaterial; defaultYear: number; mode?: "admin" | "panel" };
 
@@ -67,9 +67,9 @@ export function MaterialForm({ item, defaultYear, mode = "admin" }: Props) {
       <SelectField
         label={t("admin.materials.section")}
         value={section}
-        onChange={(e) => setSection(sectionCodes.find((code) => code === e.target.value) ?? section)}
+        onChange={(e) => setSection(allSectionCodes.find((code) => code === e.target.value) ?? section)}
         disabled={Boolean(item)}
-        options={sectionCodes.map((code) => ({ value: code, label: t(`sections.${code}.name`) }))}
+        options={allSectionCodes.map((code) => ({ value: code, label: t(`sections.${code}.name`) }))}
       />
       <p className="text-meta text-muted">{t("admin.materials.hint")}</p>
       <TextField name="title" label={t("table.title")} defaultValue={item?.title} maxLength={200} />

@@ -40,6 +40,11 @@
       "name": "Frame",
       "text": "Photo reports and photo stories",
       "subtitle": "Photo reports and photo stories"
+    },
+    "STORIES": {
+      "name": "Read",
+      "text": "Articles, interviews, reports and analysis",
+      "subtitle": "Articles, interviews, reports and analysis"
     }
   },
   "home": {
@@ -223,7 +228,8 @@
       "videoUrl": "YouTube video link",
       "duration": "Duration, mm:ss (optional)",
       "transcript": "Transcript (optional)",
-      "photos": "Photo links, one per line (up to 60)"
+      "photos": "Photo links, one per line (up to 60)",
+      "body": "Article text (start a new paragraph with an empty line)"
     },
     "upload": {
       "choose": "Upload a file",

@@ -1,11 +1,13 @@
 import { z } from "zod";
 
+// ოთხი განყოფილება (BRD 3). SEU Stories მათგან გამიჯნულია, მაგრამ მასალის იგივე გზას გადის.
 export const sectionCodes = ["PRINT_MEDIA", "ON_AIR", "TV", "FRAME"] as const;
-export type SectionCode = (typeof sectionCodes)[number];
+export const allSectionCodes = [...sectionCodes, "STORIES"] as const;
+export type SectionCode = (typeof allSectionCodes)[number];
 
 export const materialSchema = z.object({
   publicId: z.string(),
-  section: z.object({ code: z.enum(sectionCodes), brand: z.string() }),
+  section: z.object({ code: z.enum(allSectionCodes), brand: z.string() }),
   title: z.string(),
   description: z.string(),
   publishedAt: z.string(),
@@ -22,6 +24,7 @@ export const materialDetailSchema = z.object({
   videoUrl: z.string().nullable(),
   photos: z.array(z.string()),
   pdfUrl: z.string().nullable(),
+  body: z.string().nullable(),
 });
 
 export type MaterialDetail = z.infer<typeof materialDetailSchema>;
@@ -45,6 +48,7 @@ export type MaterialsParams = {
   year?: number;
   semester?: Semester;
   author?: string;
+  home?: boolean; // მთავარი გვერდის ნაკადი: SEU Stories-ის გარეშე
 };
 
 export const yearsSchema = z.array(z.number());
@@ -78,7 +82,7 @@ const youtube = /^(|https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?(\S*&)?v=|embed
 
 // ფორმის შემოწმება; იგივე წესები ბექშიც მოწმდება.
 export const materialInputSchema = z.object({
-  section: z.enum(sectionCodes),
+  section: z.enum(allSectionCodes),
   title: z.string().trim().min(1).max(200),
   description: z.string().trim().max(20000),
   academicYear: z.coerce.number().int().min(2000).max(2100),
@@ -106,11 +110,12 @@ export const materialInputSchema = z.object({
     .string()
     .transform((value) => value.split("\n").map((line) => line.trim()).filter(Boolean))
     .pipe(z.array(file).max(60)),
+  body: z.string().max(100000),
 });
 
 export const adminMaterialSchema = z.object({
   publicId: z.string(),
-  section: z.enum(sectionCodes),
+  section: z.enum(allSectionCodes),
   title: z.string(),
   description: z.string(),
   academicYear: z.number(),
@@ -124,6 +129,7 @@ export const adminMaterialSchema = z.object({
   videoUrl: z.string().nullable(),
   durationSeconds: z.number().nullable(),
   photos: z.array(z.string()),
+  body: z.string().nullable(),
   ownerName: z.string().nullable(),
   mine: z.boolean(),
   decisionComment: z.string().nullable(),

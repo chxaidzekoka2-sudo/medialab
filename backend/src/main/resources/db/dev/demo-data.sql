@@ -319,3 +319,18 @@ ON CONFLICT (public_id) DO NOTHING;
 INSERT INTO news_author (news_id, author_id, role, position)
 SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id IN ('info000015', 'info000016') AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
 ON CONFLICT DO NOTHING;
+
+-- SEU Stories: სატესტო სტატია (TD-18.4).
+INSERT INTO material (public_id, section_code, title, description, academic_year, semester, status, published_at, cover_url, body)
+VALUES ('story00001', 'STORIES', 'ინტერვიუ: როგორ იწყება სტუდენტური გაზეთი', 'სამი სტუდენტი გვიყვება, როგორ შექმნეს პირველი ნომერი.', 2026, 'FALL', 'PUBLISHED', '2026-12-21T12:00:00+04:00', '/demo/campus0001.jpg',
+'პირველი ნომრის იდეა ლექციის შემდეგ, დერეფანში გაჩნდა. სამი სტუდენტი შეთანხმდა, რომ თვეში ერთხელ ერთი თემის გარშემო დაწერდნენ.
+
+რედაქციას ჯერ ოთახი არ ჰქონდა: სტატიებს ბიბლიოთეკაში წერდნენ, სურათებს კი ტელეფონით იღებდნენ.
+
+„მთავარი ის იყო, რომ ყოველ სტატიას ორი ადამიანი კითხულობდა“, – ამბობს თამარი.')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO author (first_name, last_name) SELECT 'თამარ', 'ქავთარაძე' WHERE NOT EXISTS (SELECT 1 FROM author WHERE first_name = 'თამარ' AND last_name = 'ქავთარაძე');
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'story00001' AND a.first_name = 'თამარ' AND a.last_name = 'ქავთარაძე'
+ON CONFLICT DO NOTHING;
+UPDATE material SET cover_url = '/demo/campus0001.jpg' WHERE public_id = 'story00001';

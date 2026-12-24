@@ -29,7 +29,7 @@ class MaterialWriter {
 		material.describe(r.title().strip(), r.description().strip(), r.academicYear(), r.semester(),
 				blankToNull(r.coverUrl()), authors.resolve(r.authors()));
 		material.attachWork(blankToNull(r.pdfUrl()), blankToNull(r.audioUrl()), blankToNull(r.transcript()),
-				blankToNull(r.videoUrl()), r.durationSeconds(), r.photos());
+				blankToNull(r.videoUrl()), r.durationSeconds(), r.photos(), blankToNull(r.body()));
 	}
 
 	// შესწორება ინახება ისე, როგორც გამოიგზავნა; ჯერ მოწმდება, რომ გამოქვეყნებული მასალა არასრული არ გახდება.
@@ -42,7 +42,7 @@ class MaterialWriter {
 						.toList());
 		preview.attachWork(blankToNull(request.pdfUrl()), blankToNull(request.audioUrl()),
 				blankToNull(request.transcript()), blankToNull(request.videoUrl()), request.durationSeconds(),
-				request.photos());
+				request.photos(), blankToNull(request.body()));
 		if (!preview.isComplete()) {
 			throw new IncompleteException();
 		}
@@ -69,7 +69,7 @@ class MaterialWriter {
 		return new AdminMaterialResponse(m.getPublicId(), m.getSection().getCode(), m.getTitle(), m.getDescription(),
 				m.getAcademicYear(), m.getSemester(), m.getStatus(), m.getCoverUrl(), list, m.getPdfUrl(),
 				m.getAudioUrl(), m.getTranscript(), m.getVideoUrl(), m.getDurationSeconds(), List.copyOf(m.getPhotos()),
-				ownerName(m), mine, m.getDecisionComment(), m.getRequestKind());
+				m.getBody(), ownerName(m), mine, m.getDecisionComment(), m.getRequestKind());
 	}
 
 	AdminMaterialRow toRow(Material m) {
@@ -90,7 +90,8 @@ class MaterialWriter {
 		return new AdminMaterialResponse(m.getPublicId(), code, r.title(), r.description(), r.academicYear(),
 				r.semester(), m.getStatus(), blankToNull(r.coverUrl()), list, blankToNull(r.pdfUrl()),
 				blankToNull(r.audioUrl()), blankToNull(r.transcript()), blankToNull(r.videoUrl()), r.durationSeconds(),
-				code == SectionCode.FRAME ? List.copyOf(r.photos()) : List.of(), ownerName(m), mine,
+				code == SectionCode.FRAME ? List.copyOf(r.photos()) : List.of(),
+				code == SectionCode.STORIES ? blankToNull(r.body()) : null, ownerName(m), mine,
 				m.getDecisionComment(), m.getRequestKind());
 	}
 

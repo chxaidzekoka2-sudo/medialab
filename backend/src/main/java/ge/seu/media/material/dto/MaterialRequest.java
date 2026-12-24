@@ -25,7 +25,9 @@ public record MaterialRequest(
 		@NotNull @Size(max = 100000) String transcript,
 		@NotNull @Size(max = 500) @Pattern(regexp = YOUTUBE) String videoUrl,
 		@Min(1) @Max(86400) Integer durationSeconds,
-		@NotNull @Size(max = 60) List<@NotBlank @Size(max = 500) @Pattern(regexp = FILE) String> photos) {
+		@NotNull @Size(max = 60) List<@NotBlank @Size(max = 500) @Pattern(regexp = FILE) String> photos,
+		// SEU Stories-ის სტატიის ტექსტი; სხვა განყოფილებაში არ ინახება.
+		@Size(max = 100000) String body) {
 
 	// ცარიელი, https ბმული ან საიტის შიდა გზა.
 	static final String FILE = "|https://\\S+|/(?!/)\\S*";

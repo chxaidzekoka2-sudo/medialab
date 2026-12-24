@@ -64,6 +64,13 @@ export function MainMenu() {
             </Link>
           </li>
         ))}
+        {/* SEU Stories დანარჩენი განყოფილებებისგან გამიჯნულია და საკუთარი პუნქტი აქვს (BRD 6). */}
+        <li className="lg:relative lg:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line">
+          <Link {...item("/stories", activeSection === "STORIES")}>
+            <span className="text-body leading-5 font-semibold">SEU Stories</span>
+            <span className="text-eyebrow text-muted">{t("sections.STORIES.name")}</span>
+          </Link>
+        </li>
         {pageLinks.map((page, index) => (
           <li key={page.href} className={index === 0 ? "lg:relative lg:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line" : undefined}>
             <Link {...item(page.href)}>
