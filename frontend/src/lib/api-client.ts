@@ -17,6 +17,8 @@ export const apiErrors = {
   emailDomain: "რეგისტრაცია შესაძლებელია მხოლოდ სეუ-ს მეილით",
   invalidToken: "ბმული არასწორია ან ვადა გაუვიდა",
   notConfirmed: "მეილი არ არის დადასტურებული",
+  emailTaken: "ეს მეილი უკვე რეგისტრირებულია",
+  lastAdmin: "ბოლო ადმინისტრატორის გაუქმება შეუძლებელია",
   tooMany: "ძალიან ბევრი ცდა, სცადეთ 15 წუთში",
 } as const;
 
@@ -71,6 +73,8 @@ const codeErrors: Record<string, string> = {
   EMAIL_DOMAIN: apiErrors.emailDomain,
   INVALID_TOKEN: apiErrors.invalidToken,
   EMAIL_NOT_CONFIRMED: apiErrors.notConfirmed,
+  EMAIL_TAKEN: apiErrors.emailTaken,
+  LAST_ADMIN: apiErrors.lastAdmin,
   TOO_MANY: apiErrors.tooMany,
 };
 

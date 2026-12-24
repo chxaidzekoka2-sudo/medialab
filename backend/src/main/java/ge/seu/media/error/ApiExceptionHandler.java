@@ -63,6 +63,18 @@ public class ApiExceptionHandler {
 		return new ApiError("TOO_MANY");
 	}
 
+	@ExceptionHandler(LastAdminException.class)
+	@ResponseStatus(HttpStatus.CONFLICT)
+	ApiError lastAdmin(LastAdminException e) {
+		return new ApiError("LAST_ADMIN");
+	}
+
+	@ExceptionHandler(EmailTakenException.class)
+	@ResponseStatus(HttpStatus.CONFLICT)
+	ApiError emailTaken(EmailTakenException e) {
+		return new ApiError("EMAIL_TAKEN");
+	}
+
 	@ExceptionHandler(UploadException.class)
 	ResponseEntity<ApiError> upload(UploadException e) {
 		return ResponseEntity.status(e.status()).body(new ApiError(e.code()));

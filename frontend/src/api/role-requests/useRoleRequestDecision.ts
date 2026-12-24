@@ -7,6 +7,7 @@ export function useRoleRequestDecision(mutationFn: (id: number) => Promise<void>
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    onSettled: () => queryClient.invalidateQueries({ queryKey: ["role-requests"] }),
+    onSettled: () =>
+      Promise.all(["role-requests", "users"].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
   });
 }

@@ -2,9 +2,9 @@ import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { MaterialStatus } from "@/api/materials/types";
 import { formatDate } from "@/components/material/format";
-import { Button } from "@/components/ui/Button";
 import { Table } from "@/components/ui/Table";
 import { Link } from "@/i18n/navigation";
+import { Pager } from "./Pager";
 
 type Row = { publicId: string; title: string; status: MaterialStatus; publishedAt: string | null; note?: string };
 
@@ -53,17 +53,7 @@ export function ContentTable({ rows, editPath, actions, page, totalPages, onPage
           { key: "actions", header: "", wideOnly: true, cell: actions },
         ]}
       />
-      {totalPages > 1 && (
-        <div className="flex items-center justify-center gap-4">
-          <Button onClick={() => onPage(page - 1)} disabled={page === 0}>
-            {t("admin.actions.previous")}
-          </Button>
-          <p className="text-meta text-muted">{page + 1} / {totalPages}</p>
-          <Button onClick={() => onPage(page + 1)} disabled={page + 1 >= totalPages}>
-            {t("admin.actions.next")}
-          </Button>
-        </div>
-      )}
+      <Pager page={page} totalPages={totalPages} onPage={onPage} />
     </>
   );
 }

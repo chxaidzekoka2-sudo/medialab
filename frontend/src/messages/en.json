@@ -239,9 +239,30 @@
       "role": "Requested role",
       "approve": "Approve",
       "reject": "Reject",
-      "confirmReject": "“{name}” — the request will be rejected. For now this cannot be undone.",
+      "confirmReject": "“{name}” — the request will be rejected. You can restore it from the “Users” page.",
       "empty": "There are no new requests",
       "error": "Could not load the requests"
+    },
+    "users": {
+      "title": "Users",
+      "new": "New user",
+      "add": "Add",
+      "added": "User added. A link for setting the password is being sent to {email}; it is valid for 24 hours.",
+      "revoke": "Revoke",
+      "restore": "Restore",
+      "confirm": {
+        "revoke": "“{name}” will no longer be able to work in the panel (role: {role}). Published materials stay on the site.",
+        "restore": "“{name}” will get the role: {role}. It takes effect immediately."
+      },
+      "states": {
+        "UNCONFIRMED": "Unconfirmed",
+        "REQUESTED": "Waiting",
+        "ACTIVE": "Active",
+        "REJECTED": "Rejected",
+        "REVOKED": "Revoked"
+      },
+      "empty": "There are no users yet",
+      "error": "Could not load the users"
     }
   },
   "auth": {
@@ -303,7 +324,9 @@
       "token": "The link is invalid or has expired",
       "notConfirmed": "Confirm your email first. Can't find the link? Register again.",
       "tooMany": "Too many attempts, try again in 15 minutes",
-      "failed": "Something went wrong, please try again"
+      "failed": "Something went wrong, please try again",
+      "taken": "This email is already registered. Look in “Users” or “Requests”.",
+      "lastAdmin": "The last administrator cannot be revoked"
     }
   }
 }

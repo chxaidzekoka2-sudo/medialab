@@ -42,6 +42,12 @@ public class LinkSender {
 				appUrl + "/ge/reset?token=" + token);
 	}
 
+	public void sendInvitation(User user, String token) {
+		send(user.getEmail(), "SEU მედიაპლატფორმა: თქვენ დაგამატეს",
+				"ადმინისტრატორმა პლატფორმაზე დაგამატათ. პაროლის დასაყენებლად გახსენით ბმული (მოქმედებს 24 საათი):",
+				appUrl + "/ge/reset?token=" + token);
+	}
+
 	// იგზავნება ბაზაში შენახვის შემდეგ და ცალკე ნაკადში: პასუხის დრო არ ამხელს, არსებობს თუ არა მეილი.
 	private void send(String to, String subject, String text, String link) {
 		Runnable task = () -> Thread.ofVirtual().start(() -> deliver(to, subject, text + "\n\n" + link, link));
