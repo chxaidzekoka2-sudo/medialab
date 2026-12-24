@@ -13,11 +13,12 @@ async function Check({ children }: { children: ReactNode }) {
     const t = await getTranslations("admin");
     return <StateMessage state="error" text={t("failed")} />;
   }
-  if (!me) return redirect({ href: "/admin/login", locale: await getLocale() });
+  if (!me) return redirect({ href: "/login", locale: await getLocale() });
+  if (me.role !== "ADMIN" || me.state !== "ACTIVE") return redirect({ href: "/account", locale: await getLocale() });
   return children;
 }
 
-// შიგთავსი მხოლოდ შესულს ჩანს. მონაცემს ბექი ცალკე ამოწმებს ყოველ მოთხოვნაზე.
+// შიგთავსი მხოლოდ აქტიურ ადმინს ჩანს. მონაცემს ბექი ცალკე ამოწმებს ყოველ მოთხოვნაზე.
 export async function AdminGuard({ children }: { children: ReactNode }) {
   const t = await getTranslations("states");
   return (

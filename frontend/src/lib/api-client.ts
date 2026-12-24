@@ -14,6 +14,10 @@ export const apiErrors = {
   unsupported: "ფაილის ფორმატი დაუშვებელია",
   tooSmall: "სურათი ზომით პატარაა",
   damaged: "ფაილი დაზიანებულია ან პაროლით არის დაცული",
+  emailDomain: "რეგისტრაცია შესაძლებელია მხოლოდ სეუ-ს მეილით",
+  invalidToken: "ბმული არასწორია ან ვადა გაუვიდა",
+  notConfirmed: "მეილი არ არის დადასტურებული",
+  tooMany: "ძალიან ბევრი ცდა, სცადეთ 15 წუთში",
 } as const;
 
 async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
@@ -62,9 +66,22 @@ const statusErrors: Record<number, string> = {
   422: apiErrors.incomplete,
 };
 
+// ბექის კოდები, რომელთაც საკუთარი ტექსტი აქვთ.
+const codeErrors: Record<string, string> = {
+  EMAIL_DOMAIN: apiErrors.emailDomain,
+  INVALID_TOKEN: apiErrors.invalidToken,
+  EMAIL_NOT_CONFIRMED: apiErrors.notConfirmed,
+  TOO_MANY: apiErrors.tooMany,
+};
+
+async function sendError(response: Response): Promise<Error> {
+  const body = (await response.json().catch(() => null)) as { code?: string } | null;
+  return new Error(codeErrors[body?.code ?? ""] ?? statusErrors[response.status] ?? apiErrors.response);
+}
+
 export async function apiSend(method: "POST" | "PUT", path: string, body?: unknown): Promise<Response> {
   const response = await send(method, path, body === undefined ? undefined : JSON.stringify(body), "application/json");
-  if (!response.ok) throw new Error(statusErrors[response.status] ?? apiErrors.response);
+  if (!response.ok) throw await sendError(response);
   return response;
 }
 

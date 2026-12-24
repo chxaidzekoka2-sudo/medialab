@@ -1,5 +1,7 @@
 package ge.seu.media.config;
 
+import ge.seu.media.auth.CurrentAccountFilter;
+import ge.seu.media.user.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -8,6 +10,7 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
+import org.springframework.security.web.context.SecurityContextHolderFilter;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
@@ -25,16 +28,18 @@ public class SecurityConfig {
 
 	@Bean
 	SecurityFilterChain filterChain(HttpSecurity http, CsrfTokenRepository csrfTokens,
-			SecurityContextRepository contexts) throws Exception {
+			SecurityContextRepository contexts, UserRepository users) throws Exception {
 		return http
 				.csrf(csrf -> csrf.spa().csrfTokenRepository(csrfTokens))
 				.securityContext(context -> context.securityContextRepository(contexts))
+				.addFilterAfter(new CurrentAccountFilter(users), SecurityContextHolderFilter.class)
 				.logout(logout -> logout.logoutUrl("/auth/logout")
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*", "/files/*").permitAll()
 						.requestMatchers("/health", "/docs", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-						.requestMatchers("/auth/csrf", "/auth/login").permitAll()
+						.requestMatchers("/auth/csrf", "/auth/login", "/auth/register", "/auth/confirm", "/auth/forgot",
+								"/auth/reset").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
 						.anyRequest().authenticated())
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))

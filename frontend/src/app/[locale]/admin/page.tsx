@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { getMe } from "@/api/auth/me";
 import { AdminGuard } from "@/components/admin/AdminGuard";
-import { LogoutButton } from "@/components/admin/LogoutButton";
+import { LogoutButton } from "@/components/auth/LogoutButton";
 import { Link } from "@/i18n/navigation";
 
 async function Home() {
@@ -14,7 +14,7 @@ async function Home() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-heading text-section text-navy">{t("title")}</h1>
-          <p className="text-lead text-muted">{t("signedInAs", { name: me?.username ?? "" })}</p>
+          <p className="text-lead text-muted">{t("signedInAs", { name: me ? `${me.firstName} ${me.lastName}` : "" })}</p>
         </div>
         <LogoutButton />
       </div>

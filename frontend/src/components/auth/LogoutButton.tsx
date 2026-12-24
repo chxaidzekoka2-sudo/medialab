@@ -12,7 +12,7 @@ export function LogoutButton() {
 
   function done() {
     reset();
-    router.replace("/admin/login");
+    router.replace("/login");
   }
 
   return (

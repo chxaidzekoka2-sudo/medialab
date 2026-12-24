@@ -33,6 +33,36 @@ public class ApiExceptionHandler {
 		return new ApiError("WRONG_CREDENTIALS");
 	}
 
+	@ExceptionHandler(InvalidInputException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	ApiError invalidInput(InvalidInputException e) {
+		return new ApiError("BAD_REQUEST");
+	}
+
+	@ExceptionHandler(InvalidTokenException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	ApiError invalidToken(InvalidTokenException e) {
+		return new ApiError("INVALID_TOKEN");
+	}
+
+	@ExceptionHandler(EmailDomainException.class)
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	ApiError emailDomain(EmailDomainException e) {
+		return new ApiError("EMAIL_DOMAIN");
+	}
+
+	@ExceptionHandler(EmailNotConfirmedException.class)
+	@ResponseStatus(HttpStatus.FORBIDDEN)
+	ApiError notConfirmed(EmailNotConfirmedException e) {
+		return new ApiError("EMAIL_NOT_CONFIRMED");
+	}
+
+	@ExceptionHandler(TooManyRequestsException.class)
+	@ResponseStatus(HttpStatus.TOO_MANY_REQUESTS)
+	ApiError tooMany(TooManyRequestsException e) {
+		return new ApiError("TOO_MANY");
+	}
+
 	@ExceptionHandler(UploadException.class)
 	ResponseEntity<ApiError> upload(UploadException e) {
 		return ResponseEntity.status(e.status()).body(new ApiError(e.code()));

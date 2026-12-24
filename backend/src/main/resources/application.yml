@@ -22,6 +22,8 @@ spring:
 
 server:
   port: 3001
+  # ბრაუზერის მისამართი Next.js-ის გავლით მოდის (ცდების ზღვრისთვის).
+  forward-headers-strategy: native
   tomcat:
     # ზღვარზე დიდ ფაილზეც კლიენტმა პასუხი უნდა მიიღოს.
     max-swallow-size: 60MB
@@ -46,8 +48,15 @@ app:
   storage-dir: ${STORAGE_DIR:uploads}
   # სატესტო მასალების ჩაყრა. ჩართვა: .env-ში DEMO_DATA=true
   demo-data: ${DEMO_DATA:false}
-  # დროებითი სატესტო შესვლა SEU-ს ანგარიშის მიერთებამდე. რეალურ სერვერზე გამორთული უნდა იყოს.
-  test-login:
-    enabled: ${TEST_LOGIN:false}
-    username: ${ADMIN_USER:}
+  # საიტის მისამართი მეილის ბმულებისთვის.
+  url: ${APP_URL:http://localhost:3000}
+  allowed-email-domain: ${ALLOWED_EMAIL_DOMAIN:seu.edu.ge}
+  # პირველი ადმინისტრატორი: გამოიყენება მხოლოდ მაშინ, როცა აქტიური ადმინი არ არსებობს.
+  first-admin:
+    email: ${ADMIN_EMAIL:}
     password: ${ADMIN_PASSWORD:}
+  # SMTP იწერება .env-ში (spring.mail.host და ა.შ.). მის გარეშე ბმული ჟურნალში იწერება,
+  # თუ MAIL_LOG_LINKS=true (მხოლოდ საკუთარ კომპიუტერზე).
+  mail:
+    from: ${MAIL_FROM:no-reply@seu.edu.ge}
+    log-links: ${MAIL_LOG_LINKS:false}

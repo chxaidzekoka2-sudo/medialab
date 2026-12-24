@@ -4,5 +4,8 @@ spring:
 app:
   storage-dir: target/test-uploads
   demo-data: false
-  test-login:
-    enabled: false
+  first-admin:
+    email: ""
+    password: ""
+  mail:
+    log-links: false

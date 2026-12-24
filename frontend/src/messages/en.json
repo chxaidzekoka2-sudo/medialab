@@ -133,14 +133,7 @@
     "error": "Could not load the page"
   },
   "admin": {
-    "loginTitle": "Panel sign-in",
-    "testNote": "Temporary test sign-in. It will be replaced with the SEU account.",
-    "username": "Username",
-    "password": "Password",
-    "signIn": "Sign in",
     "signOut": "Sign out",
-    "fill": "Fill in both fields",
-    "wrongCredentials": "Wrong username or password",
     "failed": "Something went wrong, try again",
     "title": "Admin panel",
     "signedInAs": "Signed in as {name}",
@@ -239,6 +232,68 @@
         "damaged": "The file is damaged or password protected",
         "failed": "Upload failed"
       }
+    }
+  },
+  "auth": {
+    "loginTitle": "Sign in",
+    "registerTitle": "Registration",
+    "forgotTitle": "Password recovery",
+    "confirmTitle": "Confirm your email",
+    "resetTitle": "New password",
+    "accountTitle": "My account",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "password": "Password",
+    "newPassword": "New password (at least 8 characters)",
+    "role": "Role",
+    "emailInfoLabel": "About the email",
+    "emailInfo": "You can register only with a SEU email. Registration with any other email is not possible.",
+    "acceptRules": "I have read my rights and agree to the platform rules",
+    "signIn": "Sign in",
+    "register": "Register",
+    "sendLink": "Send link",
+    "confirm": "Confirm",
+    "savePassword": "Save password",
+    "toLogin": "Sign-in page",
+    "toRegister": "Register",
+    "toForgot": "Forgot your password?",
+    "toPanel": "Admin panel",
+    "registered": "Check your email and open the link. It is valid for 24 hours. After confirmation an administrator will review your request.",
+    "forgotSent": "If such an account exists, we have sent a link to the email.",
+    "confirmHint": "Enter the password you chose at registration.",
+    "resetHint": "Choose a new password.",
+    "confirmed": "Email confirmed. Your request has been sent to an administrator.",
+    "resetDone": "Password changed.",
+    "roles": {
+      "UPLOADER": "Uploader",
+      "EDITOR": "Editor",
+      "ADMIN": "Administrator"
+    },
+    "states": {
+      "UNCONFIRMED": "Email not confirmed yet",
+      "REQUESTED": "Your request is being reviewed by an administrator",
+      "ACTIVE": "Account is active",
+      "REJECTED": "Your request was rejected",
+      "REVOKED": "Your rights were revoked"
+    },
+    "rights": {
+      "title": "Your rights",
+      "UPLOADER": "Upload material and send it for approval. It appears on the site after approval.",
+      "EDITOR": "Approve, return or reject other people's work. You cannot approve your own.",
+      "ADMIN": "Full control of the site: materials, news, pages, users and approval."
+    },
+    "errors": {
+      "fill": "Fill in all fields",
+      "shortPassword": "The password must be at least 8 characters",
+      "rules": "You need to accept the rules",
+      "credentials": "Wrong email or password",
+      "invalid": "The entered data is invalid",
+      "domain": "You can register only with a SEU email",
+      "token": "The link is invalid or has expired",
+      "notConfirmed": "Confirm your email first. Can't find the link? Register again.",
+      "tooMany": "Too many attempts, try again in 15 minutes",
+      "failed": "Something went wrong, please try again"
     }
   }
 }
