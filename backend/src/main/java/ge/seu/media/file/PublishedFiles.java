@@ -20,6 +20,7 @@ class PublishedFiles {
 				               where m.status = 'PUBLISHED' and p.url = :url)
 				    or exists (select 1 from news where status = 'PUBLISHED' and image_url = :url)
 				    or exists (select 1 from site_document where file_url = :url)
+				    or exists (select 1 from section where logo_url = :url)
 				""").param("url", url).query(Boolean.class).single();
 	}
 

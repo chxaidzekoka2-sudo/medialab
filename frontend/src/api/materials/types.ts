@@ -7,7 +7,7 @@ export type SectionCode = (typeof allSectionCodes)[number];
 
 export const materialSchema = z.object({
   publicId: z.string(),
-  section: z.object({ code: z.enum(allSectionCodes), brand: z.string() }),
+  section: z.object({ code: z.enum(allSectionCodes), brand: z.string(), nameGe: z.string() }),
   title: z.string(),
   description: z.string(),
   publishedAt: z.string(),

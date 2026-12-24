@@ -34,10 +34,16 @@ public class FileController {
 		return new UploadResponse(service.upload(file, kind, actor.get()));
 	}
 
-	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf)}")
+	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf|svg)}")
 	public ResponseEntity<Resource> file(@PathVariable String name) {
 		var resource = service.open(name, actor.find().orElse(null));
-		return ResponseEntity.ok()
+		var response = ResponseEntity.ok();
+		if (name.endsWith(".svg")) {
+			// SVG-ს პირდაპირ გახსნისასაც სკრიპტი ვერ გაეშვება.
+			response.header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+		}
+		return response
+				.header("X-Content-Type-Options", "nosniff")
 				.cacheControl(CacheControl.noCache())
 				.contentType(MediaTypeFactory.getMediaType(name).orElse(MediaType.APPLICATION_OCTET_STREAM))
 				.body(resource);

@@ -9,6 +9,7 @@ export const fileKinds = {
   PHOTO: { accept: "image/jpeg,image/png,image/webp", megabytes: 10 },
   PDF: { accept: "application/pdf", megabytes: 50 },
   DOCUMENT: { accept: "application/pdf", megabytes: 10 },
+  LOGO: { accept: "image/svg+xml,image/png", megabytes: 1 },
 } as const;
 
 export type FileKind = keyof typeof fileKinds;

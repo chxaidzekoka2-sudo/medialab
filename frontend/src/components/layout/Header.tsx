@@ -3,7 +3,7 @@ import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { MainMenu } from "./MainMenu";
+import { MainMenuLoader } from "./MainMenuLoader";
 import { SearchForm } from "./SearchForm";
 
 export function Header() {
@@ -33,7 +33,7 @@ export function Header() {
           </div>
         </div>
         <Suspense>
-          <MainMenu />
+          <MainMenuLoader />
         </Suspense>
       </div>
     </header>

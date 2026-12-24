@@ -6,15 +6,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useActiveSection } from "./activeSection";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { sectionCodes } from "@/api/materials/types";
+import type { SectionView } from "@/components/section/sectionInfo";
 import { Link, usePathname } from "@/i18n/navigation";
 
-const sectionLinks = {
-  PRINT_MEDIA: { href: "/print-media", brand: "SEU Print Media" },
-  ON_AIR: { href: "/on-air", brand: "SEU On Air" },
-  TV: { href: "/tv", brand: "SEU TV" },
-  FRAME: { href: "/frame", brand: "SEU Frame" },
-} as const;
 
 const pageLinks = [
   { href: "/news", key: "news" },
@@ -22,7 +16,8 @@ const pageLinks = [
   { href: "/contact", key: "contact" },
 ] as const;
 
-export function MainMenu() {
+// sections: ოთხი განყოფილება და SEU Stories, სახელები ბაზიდან (MainMenuLoader).
+export function MainMenu({ sections, stories }: { sections: SectionView[]; stories: SectionView }) {
   const t = useTranslations();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -56,19 +51,19 @@ export function MainMenu() {
             <span className="text-body font-bold">{t("nav.home")}</span>
           </Link>
         </li>
-        {sectionCodes.map((code) => (
-          <li key={code}>
-            <Link {...item(sectionLinks[code].href, activeSection === code)}>
-              <span className="text-body leading-5 font-semibold">{sectionLinks[code].brand}</span>
-              <span className="text-eyebrow text-muted">{t(`sections.${code}.name`)}</span>
+        {sections.map((section) => (
+          <li key={section.code}>
+            <Link {...item(section.href, activeSection === section.code)}>
+              <span className="text-body leading-5 font-semibold">{section.brand}</span>
+              <span className="text-eyebrow text-muted">{section.name}</span>
             </Link>
           </li>
         ))}
         {/* SEU Stories დანარჩენი განყოფილებებისგან გამიჯნულია და საკუთარი პუნქტი აქვს (BRD 6). */}
         <li className="lg:relative lg:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line">
-          <Link {...item("/stories", activeSection === "STORIES")}>
-            <span className="text-body leading-5 font-semibold">SEU Stories</span>
-            <span className="text-eyebrow text-muted">{t("sections.STORIES.name")}</span>
+          <Link {...item(stories.href, activeSection === "STORIES")}>
+            <span className="text-body leading-5 font-semibold">{stories.brand}</span>
+            <span className="text-eyebrow text-muted">{stories.name}</span>
           </Link>
         </li>
         {pageLinks.map((page, index) => (

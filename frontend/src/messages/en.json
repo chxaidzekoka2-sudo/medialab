@@ -241,7 +241,8 @@
         "NEWS": "JPG, PNG, WebP · up to 5 MB · at least 1200 px wide",
         "PHOTO": "JPG, PNG, WebP · up to 10 MB each · long side at least 1600 px",
         "PDF": "PDF · up to 50 MB",
-        "DOCUMENT": "PDF · up to 10 MB"
+        "DOCUMENT": "PDF · up to 10 MB",
+        "LOGO": "SVG or PNG with transparent background · up to 1 MB"
       },
       "errors": {
         "tooLarge": "The file is too large",
@@ -434,6 +435,18 @@
       "remove": "Delete",
       "removeConfirm": "The document will be removed from the site. Continue?",
       "saved": "Saved"
+    },
+    "sections": {
+      "title": "Sections",
+      "note": "The brand (English name) and logo appear in the menu, on the home page and on the section page; the Georgian name is the subtitle. Order: smaller numbers come first. SEU Stories always stays separate in the menu.",
+      "brand": "Brand (English name)",
+      "nameGe": "Georgian name",
+      "position": "Order",
+      "logo": "Logo link",
+      "invalid": "Fill in brand and name; order 1 to 99; logo must be an uploaded file",
+      "failed": "Could not save",
+      "saved": "Saved",
+      "save": "Save"
     }
   },
   "auth": {

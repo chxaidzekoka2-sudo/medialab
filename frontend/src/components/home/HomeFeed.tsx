@@ -12,9 +12,10 @@ import { Card } from "@/components/ui/Card";
 import { StateMessage } from "@/components/ui/StateMessage";
 import { Featured } from "./Featured";
 import { SectionsBand } from "./SectionsBand";
+import type { SectionView } from "@/components/section/sectionInfo";
 import { SideList } from "./SideList";
 
-export function HomeFeed({ firstPage }: { firstPage: MaterialPage }) {
+export function HomeFeed({ firstPage, sections }: { firstPage: MaterialPage; sections: SectionView[] }) {
   const t = useTranslations();
   const text = useMaterialText();
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isError } = useMaterials({ size: HOME_PAGE_SIZE }, firstPage);
@@ -40,7 +41,7 @@ export function HomeFeed({ firstPage }: { firstPage: MaterialPage }) {
         )}
       </div>
 
-      <SectionsBand />
+      <SectionsBand sections={sections} />
 
       {earlier.length > 0 && (
         <section className="mx-auto max-w-360 px-4 py-16 lg:px-20">

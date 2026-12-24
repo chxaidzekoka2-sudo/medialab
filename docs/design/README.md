@@ -55,6 +55,7 @@
 | ანალიტიკა (BRD 10, TD-18.6) | `frontend/src/app/[locale]/admin/analytics/` (ისტორიის ცხრილის მსგავსად, საერთო Table და Pager) |
 | დოკუმენტები (BRD 11, TD-18.8) | ადმინი: `frontend/src/app/[locale]/admin/documents/`; საჯარო: `frontend/src/app/[locale]/documents/` (მუდმივი ბმული `/documents/RULES` PDF-ზე გადადის) |
 | საიტის ქვედა ნაწილი (footer) | `frontend/src/components/layout/Footer.tsx` (დიზაინში არ არის: ზედა ზოლის ხაზი `border-line`, ტექსტი `text-meta`, ბმულები `text-navy`) |
+| განყოფილებების მართვა (TD-2.19, TD-8.17) | ადმინი: `frontend/src/app/[locale]/admin/sections/`; ლოგო: `frontend/src/components/section/SectionLogo.tsx` (ლოგოს გარეშე ძველი ხატულა ჩანს `bg-indigo text-sky`) |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |

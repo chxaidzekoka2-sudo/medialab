@@ -43,6 +43,10 @@ public class FileService {
 				pdf.check(bytes);
 				extension = "pdf";
 			}
+			else if (kind == FileKind.LOGO && SvgCheck.isSvg(bytes)) {
+				SvgCheck.check(bytes);
+				extension = "svg";
+			}
 			else {
 				var image = images.process(bytes, kind);
 				bytes = image.content();

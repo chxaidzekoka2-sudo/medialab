@@ -55,6 +55,7 @@ async function Home() {
       { href: "/admin/history", label: t("panel.history") },
       { href: "/admin/analytics", label: t("analytics.title") },
       { href: "/admin/documents", label: t("documents.title") },
+      { href: "/admin/sections", label: t("sections.title") },
     );
   }
 
