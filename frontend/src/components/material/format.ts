@@ -7,6 +7,21 @@ const dateFormat = new Intl.DateTimeFormat("en-GB", {
   year: "numeric",
 });
 
+const dateTimeFormat = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Tbilisi",
+  day: "2-digit",
+  month: "2-digit",
+  year: "numeric",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+// „24.12.2026 17:05“ (ისტორია, შეტყობინებები).
+export function formatDateTime(iso: string) {
+  return dateTimeFormat.format(new Date(iso)).replaceAll("/", ".").replace(",", "");
+}
+
 export function formatDate(iso: string) {
   return dateFormat.format(new Date(iso)).replaceAll("/", ".");
 }

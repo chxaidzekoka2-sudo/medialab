@@ -41,6 +41,8 @@ public class SecurityConfig {
 						.requestMatchers("/auth/csrf", "/auth/login", "/auth/register", "/auth/confirm", "/auth/forgot",
 								"/auth/reset").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
+						// პანელი: მხოლოდ დადასტურებული როლით (BRD 7). ჩანაწერზე წვდომას service ამოწმებს.
+						.requestMatchers("/panel/**").hasAnyRole("ADMIN", "EDITOR", "UPLOADER")
 						.anyRequest().authenticated())
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 				.build();

@@ -19,7 +19,7 @@ public record AccountPrincipal(long userId, String email, String passwordHash)
 		return email;
 	}
 
-	static Authentication authentication(User user) {
+	public static Authentication authentication(User user) {
 		var principal = new AccountPrincipal(user.getId(), user.getEmail(), user.getPasswordHash());
 		var authorities = user.getRoleState() == RoleState.ACTIVE
 				? List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()))

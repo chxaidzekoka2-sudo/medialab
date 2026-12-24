@@ -1,0 +1,1 @@
+export { getPanelMaterial } from "./getPanelMaterial";

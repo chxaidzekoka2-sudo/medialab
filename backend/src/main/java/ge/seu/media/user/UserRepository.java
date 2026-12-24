@@ -19,6 +19,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	Page<User> findByRoleState(RoleState roleState, Pageable pageable);
 
+	List<User> findByRoleInAndRoleState(Collection<Role> roles, RoleState roleState);
+
 	Page<User> findByRoleStateIn(Collection<RoleState> states, Pageable pageable);
 
 	// ყველა აქტიური ადმინი იკეტება: ორი ადმინი ერთმანეთს ერთდროულად ვერ გააუქმებს.

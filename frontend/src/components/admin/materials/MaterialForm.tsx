@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
 import { useCreateMaterial } from "@/api/materials/create";
+import { useCreateMyMaterial } from "@/api/materials/panel-create";
+import { useUpdateMyMaterial } from "@/api/materials/panel-update";
 import { materialInputSchema, sectionCodes, semesters, type AdminMaterial, type SectionCode } from "@/api/materials/types";
 import { useUpdateMaterial } from "@/api/materials/update";
 import { AuthorFields, type AuthorRow } from "@/components/admin/AuthorFields";
@@ -18,17 +20,23 @@ import { WorkFields } from "./WorkFields";
 const emptyRows: AuthorRow[] = [{ key: 0, firstName: "", lastName: "", role: "" }];
 const workDefaults = { pdfUrl: "", audioUrl: "", transcript: "", videoUrl: "", durationSeconds: "", photos: "" };
 
+type Props = { item?: AdminMaterial; defaultYear: number; mode?: "admin" | "panel" };
+
 // item-ის გარეშე ახალი მასალა იქმნება, item-ით იცვლება. განყოფილება შექმნის შემდეგ არ იცვლება.
-export function MaterialForm({ item, defaultYear }: { item?: AdminMaterial; defaultYear: number }) {
+// admin: ადმინის ცვლილება მაშინვე მოქმედებს; panel: საკუთარი მასალა (გამოქვეყნებულის შესწორება მოთხოვნაა).
+export function MaterialForm({ item, defaultYear, mode = "admin" }: Props) {
   const t = useTranslations();
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [section, setSection] = useState<SectionCode>(item?.section ?? "PRINT_MEDIA");
   const [rows, setRows] = useState<AuthorRow[]>(item?.authors.length ? item.authors.map((a, key) => ({ ...a, key })) : emptyRows);
   const [invalid, setInvalid] = useState<string[]>([]);
-  const create = useCreateMaterial();
-  const update = useUpdateMaterial(item?.publicId ?? "");
-  const save = item ? update : create;
+  const adminCreate = useCreateMaterial();
+  const adminUpdate = useUpdateMaterial(item?.publicId ?? "");
+  const panelCreate = useCreateMyMaterial();
+  const panelUpdate = useUpdateMyMaterial(item?.publicId ?? "");
+  const save = mode === "panel" ? (item ? panelUpdate : panelCreate) : item ? adminUpdate : adminCreate;
+  const listPath = mode === "panel" ? "/admin/my" : "/admin/materials";
 
   // შენახვის შემდეგ ფორმა სუფთავდება: Next გვერდის მდგომარეობას ინახავს.
   function done() {
@@ -38,7 +46,7 @@ export function MaterialForm({ item, defaultYear }: { item?: AdminMaterial; defa
       setSection("PRINT_MEDIA");
     }
     save.reset();
-    router.push("/admin/materials");
+    router.push(listPath);
     router.refresh();
   }
 

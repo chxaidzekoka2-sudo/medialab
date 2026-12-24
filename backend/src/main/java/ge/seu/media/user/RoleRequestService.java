@@ -1,5 +1,8 @@
 package ge.seu.media.user;
 
+import ge.seu.media.auth.Actor;
+import ge.seu.media.history.HistoryAction;
+import ge.seu.media.history.HistoryService;
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.NotFoundException;
 import ge.seu.media.user.dto.RoleRequestPageResponse;
@@ -15,9 +18,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class RoleRequestService {
 
 	private final UserRepository users;
+	private final HistoryService history;
 
-	public RoleRequestService(UserRepository users) {
+	public RoleRequestService(UserRepository users, HistoryService history) {
 		this.users = users;
+		this.history = history;
 	}
 
 	// ძველი მოთხოვნა პირველია.
@@ -31,20 +36,21 @@ public class RoleRequestService {
 	}
 
 	@Transactional
-	public void approve(long id) {
-		decide(id, RoleState.ACTIVE);
+	public void approve(long id, Actor actor) {
+		decide(id, RoleState.ACTIVE, actor, HistoryAction.ROLE_APPROVED);
 	}
 
 	@Transactional
-	public void reject(long id) {
-		decide(id, RoleState.REJECTED);
+	public void reject(long id, Actor actor) {
+		decide(id, RoleState.REJECTED, actor, HistoryAction.ROLE_REJECTED);
 	}
 
-	private void decide(long id, RoleState decision) {
+	private void decide(long id, RoleState decision, Actor actor, HistoryAction action) {
 		var user = users.findForUpdate(id).orElseThrow(NotFoundException::new);
 		if (user.getRoleState() != RoleState.REQUESTED) {
 			throw new ConflictException();
 		}
 		user.changeState(decision);
+		history.user(actor, action, user);
 	}
 }

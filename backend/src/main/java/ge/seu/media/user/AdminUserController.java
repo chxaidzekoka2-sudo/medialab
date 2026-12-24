@@ -1,5 +1,6 @@
 package ge.seu.media.user;
 
+import ge.seu.media.auth.CurrentActor;
 import ge.seu.media.user.dto.AddUserRequest;
 import ge.seu.media.user.dto.UserPageResponse;
 import jakarta.validation.Valid;
@@ -20,9 +21,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class AdminUserController {
 
 	private final AdminUserService service;
+	private final CurrentActor actor;
 
-	public AdminUserController(AdminUserService service) {
+	public AdminUserController(AdminUserService service, CurrentActor actor) {
 		this.service = service;
+		this.actor = actor;
 	}
 
 	@GetMapping
@@ -33,18 +36,18 @@ public class AdminUserController {
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
 	public void add(@Valid @RequestBody AddUserRequest request) {
-		service.add(request);
+		service.add(request, actor.get());
 	}
 
 	@PostMapping("/{id}/revoke")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void revoke(@PathVariable long id) {
-		service.revoke(id);
+		service.revoke(id, actor.get());
 	}
 
 	@PostMapping("/{id}/restore")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void restore(@PathVariable long id) {
-		service.restore(id);
+		service.restore(id, actor.get());
 	}
 }

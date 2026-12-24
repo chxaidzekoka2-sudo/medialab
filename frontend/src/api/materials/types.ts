@@ -49,7 +49,9 @@ export type MaterialsParams = {
 
 export const yearsSchema = z.array(z.number());
 
-export const materialStatuses = ["DRAFT", "PENDING", "RETURNED", "PUBLISHED", "DEACTIVATED"] as const;
+export const materialStatuses = ["DRAFT", "PENDING", "RETURNED", "REJECTED", "PUBLISHED", "DEACTIVATED"] as const;
+export const requestKinds = ["EDIT", "DEACTIVATE", "DELETE"] as const;
+export type RequestKind = (typeof requestKinds)[number];
 export type MaterialStatus = (typeof materialStatuses)[number];
 
 export const adminMaterialPageSchema = z.object({
@@ -60,6 +62,9 @@ export const adminMaterialPageSchema = z.object({
       sectionBrand: z.string(),
       status: z.enum(materialStatuses),
       publishedAt: z.string().nullable(),
+      ownerName: z.string().nullable(),
+      requestKind: z.enum(requestKinds).nullable(),
+      decisionComment: z.string().nullable(),
     }),
   ),
   page: z.number(),
@@ -119,7 +124,32 @@ export const adminMaterialSchema = z.object({
   videoUrl: z.string().nullable(),
   durationSeconds: z.number().nullable(),
   photos: z.array(z.string()),
+  ownerName: z.string().nullable(),
+  mine: z.boolean(),
+  decisionComment: z.string().nullable(),
+  requestKind: z.enum(requestKinds).nullable(),
 });
+
+// დასადასტურებელი: რედაქტორის რიგი (PUBLISH, EDIT) და ადმინის რიგი (DEACTIVATE, DELETE).
+export const queuePageSchema = z.object({
+  items: z.array(
+    z.object({
+      publicId: z.string(),
+      title: z.string(),
+      sectionBrand: z.string(),
+      ownerName: z.string().nullable(),
+      kind: z.enum(["PUBLISH", ...requestKinds]),
+      since: z.string().nullable(),
+    }),
+  ),
+  page: z.number(),
+  totalPages: z.number(),
+  totalItems: z.number(),
+});
+
+export type QueuePage = z.infer<typeof queuePageSchema>;
+export type QueueRow = QueuePage["items"][number];
+export type AdminMaterialRow = AdminMaterialPage["items"][number];
 
 export type AdminMaterialPage = z.infer<typeof adminMaterialPageSchema>;
 export type AdminMaterial = z.infer<typeof adminMaterialSchema>;

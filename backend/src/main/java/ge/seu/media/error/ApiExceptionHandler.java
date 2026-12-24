@@ -98,6 +98,12 @@ public class ApiExceptionHandler {
 		return new ApiError("CONFLICT");
 	}
 
+	@ExceptionHandler(ForbiddenException.class)
+	@ResponseStatus(HttpStatus.FORBIDDEN)
+	ApiError forbidden(ForbiddenException e) {
+		return new ApiError("FORBIDDEN");
+	}
+
 	@ExceptionHandler(NotFoundException.class)
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	ApiError notFound(NotFoundException e) {

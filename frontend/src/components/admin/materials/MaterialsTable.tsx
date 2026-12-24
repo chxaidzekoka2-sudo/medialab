@@ -19,7 +19,7 @@ export function MaterialsTable({ firstPage }: { firstPage: AdminMaterialPage }) 
 
   return (
     <ContentTable
-      rows={data.items.map((item) => ({ ...item, note: item.sectionBrand }))}
+      rows={data.items.map((item) => ({ ...item, note: [item.sectionBrand, item.ownerName].filter(Boolean).join(" · ") }))}
       editPath="/admin/materials"
       actions={(row) => <MaterialActions publicId={row.publicId} title={row.title} status={row.status} />}
       page={page}

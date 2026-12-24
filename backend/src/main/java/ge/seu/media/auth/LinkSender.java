@@ -48,6 +48,11 @@ public class LinkSender {
 				appUrl + "/ge/reset?token=" + token);
 	}
 
+	// მოთხოვნისა და გადაწყვეტილების შეტყობინება (BRD 8). ბმული პანელზე მიდის.
+	public void sendNotice(User user, String subject, String text) {
+		send(user.getEmail(), subject, text, appUrl + "/ge/admin");
+	}
+
 	// იგზავნება ბაზაში შენახვის შემდეგ და ცალკე ნაკადში: პასუხის დრო არ ამხელს, არსებობს თუ არა მეილი.
 	private void send(String to, String subject, String text, String link) {
 		Runnable task = () -> Thread.ofVirtual().start(() -> deliver(to, subject, text + "\n\n" + link, link));

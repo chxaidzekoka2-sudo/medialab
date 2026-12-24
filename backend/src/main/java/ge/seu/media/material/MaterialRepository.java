@@ -4,8 +4,12 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import ge.seu.media.user.User;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.data.repository.Repository;
 
 public interface MaterialRepository extends Repository<Material, Long> {
@@ -38,6 +42,45 @@ public interface MaterialRepository extends Repository<Material, Long> {
 	Optional<Material> findByPublicId(String publicId);
 
 	Material save(Material material);
+
+	void delete(Material material);
+
+	// ჩაკეტვა: ორი რედაქტორი ერთ მასალაზე სხვადასხვა გადაწყვეტილებას ვერ ჩაწერს.
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select m from Material m where m.publicId = :publicId")
+	Optional<Material> findForUpdate(@Param("publicId") String publicId);
+
+	// ამტვირთველის საკუთარი მასალები, ყველა სტატუსი.
+	@EntityGraph(attributePaths = "section")
+	Page<Material> findByCreatedBy(User createdBy, Pageable pageable);
+
+	// რედაქტორის რიგი: გაგზავნილი მასალა და შესწორების მოთხოვნა. საკუთარი არ ჩანს (exclude), ძველი პირველია.
+	@EntityGraph(attributePaths = { "section", "createdBy" })
+	@Query(value = """
+			select m from Material m
+			where (m.status = ge.seu.media.material.MaterialStatus.PENDING
+			       or m.requestKind = ge.seu.media.material.RequestKind.EDIT)
+			  and (:exclude is null or m.createdBy is null or m.createdBy.id <> :exclude)
+			order by coalesce(m.requestedAt, m.submittedAt), m.id
+			""", countQuery = """
+			select count(m) from Material m
+			where (m.status = ge.seu.media.material.MaterialStatus.PENDING
+			       or m.requestKind = ge.seu.media.material.RequestKind.EDIT)
+			  and (:exclude is null or m.createdBy is null or m.createdBy.id <> :exclude)
+			""")
+	Page<Material> findReviewQueue(@Param("exclude") Long exclude, Pageable pageable);
+
+	// ადმინის რიგი: დეაქტივაციისა და წაშლის მოთხოვნები.
+	@EntityGraph(attributePaths = { "section", "createdBy" })
+	@Query(value = """
+			select m from Material m
+			where m.requestKind in (ge.seu.media.material.RequestKind.DEACTIVATE, ge.seu.media.material.RequestKind.DELETE)
+			order by m.requestedAt, m.id
+			""", countQuery = """
+			select count(m) from Material m
+			where m.requestKind in (ge.seu.media.material.RequestKind.DEACTIVATE, ge.seu.media.material.RequestKind.DELETE)
+			""")
+	Page<Material> findRemovalRequests(Pageable pageable);
 
 	@Query("""
 			select distinct m.academicYear from Material m

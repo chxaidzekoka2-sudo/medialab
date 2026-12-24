@@ -14,6 +14,9 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.Table;
+import ge.seu.media.error.ConflictException;
+import ge.seu.media.error.IncompleteException;
+import ge.seu.media.user.User;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -62,6 +65,27 @@ public class Material {
 
 	private String pdfUrl;
 
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "created_by")
+	private User createdBy;
+
+	private Instant submittedAt;
+
+	private String decisionComment;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "decided_by")
+	private User decidedBy;
+
+	private Instant decidedAt;
+
+	@Enumerated(EnumType.STRING)
+	private RequestKind requestKind;
+
+	private Instant requestedAt;
+
+	private String revision;
+
 	@ElementCollection
 	@CollectionTable(name = "material_photo", joinColumns = @JoinColumn(name = "material_id"))
 	@OrderColumn(name = "position")
@@ -80,9 +104,10 @@ public class Material {
 	}
 
 	// ახალი მასალა ყოველთვის მონახაზია. განყოფილება შემდეგ აღარ იცვლება.
-	public Material(String publicId, Section section) {
+	public Material(String publicId, Section section, User createdBy) {
 		this.publicId = publicId;
 		this.section = section;
+		this.createdBy = createdBy;
 		this.status = MaterialStatus.DRAFT;
 	}
 
@@ -133,6 +158,109 @@ public class Material {
 
 	public void deactivate() {
 		status = MaterialStatus.DEACTIVATED;
+		clearRequest();
+	}
+
+	// ამტვირთველი ასწორებს მხოლოდ მონახაზს ან დაბრუნებულს (გამოქვეყნებულზე შესწორება მოთხოვნაა).
+	public boolean isEditableByOwner() {
+		return status == MaterialStatus.DRAFT || status == MaterialStatus.RETURNED;
+	}
+
+	public void submit(Instant now) {
+		if (!isEditableByOwner()) {
+			throw new ConflictException();
+		}
+		if (!isComplete()) {
+			throw new IncompleteException();
+		}
+		status = MaterialStatus.PENDING;
+		submittedAt = now;
+	}
+
+	// რედაქტორის ან ადმინის გადაწყვეტილება გაგზავნილ მასალაზე.
+	public void approve(User by, Instant now) {
+		requireStatus(MaterialStatus.PENDING);
+		decided(by, null, now);
+		publish(now);
+	}
+
+	public void sendBack(User by, String comment, Instant now) {
+		requireStatus(MaterialStatus.PENDING);
+		decided(by, comment, now);
+		status = MaterialStatus.RETURNED;
+	}
+
+	public void reject(User by, String comment, Instant now) {
+		requireStatus(MaterialStatus.PENDING);
+		decided(by, comment, now);
+		status = MaterialStatus.REJECTED;
+	}
+
+	// მოთხოვნა მხოლოდ გამოქვეყნებულზეა (წაშლისა – დეაქტივირებულზეც), ერთდროულად ერთი.
+	public void request(RequestKind kind, String revisionJson, Instant now) {
+		var allowed = status == MaterialStatus.PUBLISHED
+				|| (kind == RequestKind.DELETE && status == MaterialStatus.DEACTIVATED);
+		var replacesEdit = kind == RequestKind.EDIT && requestKind == RequestKind.EDIT;
+		if (!allowed || (requestKind != null && !replacesEdit)) {
+			throw new ConflictException();
+		}
+		requestKind = kind;
+		requestedAt = now;
+		revision = revisionJson;
+	}
+
+	public void decideRequest(User by, String comment, Instant now) {
+		if (requestKind == null) {
+			throw new ConflictException();
+		}
+		decided(by, comment, now);
+		clearRequest();
+	}
+
+	private void clearRequest() {
+		requestKind = null;
+		requestedAt = null;
+		revision = null;
+	}
+
+	private void decided(User by, String comment, Instant now) {
+		decidedBy = by;
+		decisionComment = comment;
+		decidedAt = now;
+	}
+
+	private void requireStatus(MaterialStatus expected) {
+		if (status != expected) {
+			throw new ConflictException();
+		}
+	}
+
+	public User getCreatedBy() {
+		return createdBy;
+	}
+
+	public Instant getSubmittedAt() {
+		return submittedAt;
+	}
+
+	public String getDecisionComment() {
+		return decisionComment;
+	}
+
+	public Instant getDecidedAt() {
+		return decidedAt;
+	}
+
+	public RequestKind getRequestKind() {
+		return requestKind;
+	}
+
+	public Instant getRequestedAt() {
+		return requestedAt;
+	}
+
+	public String getRevision() {
+		return revision;
 	}
 
 	public MaterialStatus getStatus() {

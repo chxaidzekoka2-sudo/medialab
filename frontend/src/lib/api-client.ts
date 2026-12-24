@@ -20,6 +20,7 @@ export const apiErrors = {
   emailTaken: "ეს მეილი უკვე რეგისტრირებულია",
   lastAdmin: "ბოლო ადმინისტრატორის გაუქმება შეუძლებელია",
   tooMany: "ძალიან ბევრი ცდა, სცადეთ 15 წუთში",
+  forbidden: "ამ მოქმედების უფლება არ გაქვთ",
 } as const;
 
 async function serverRequest(): Promise<{ base: string; headers: HeadersInit }> {
@@ -50,7 +51,7 @@ export async function apiGet<T>(path: string, schema: z.ZodType<T>): Promise<T> 
 const csrfCookie = () => document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
 
 // ცვლილების მოთხოვნა: მხოლოდ ბრაუზერიდან, CSRF ნიშნით.
-async function send(method: "POST" | "PUT", path: string, body: BodyInit | undefined, contentType?: string): Promise<Response> {
+async function send(method: "POST" | "PUT" | "DELETE", path: string, body: BodyInit | undefined, contentType?: string): Promise<Response> {
   const offline = () => {
     throw new Error(apiErrors.network);
   };
@@ -64,6 +65,7 @@ async function send(method: "POST" | "PUT", path: string, body: BodyInit | undef
 const statusErrors: Record<number, string> = {
   400: apiErrors.invalid,
   401: apiErrors.unauthorized,
+  403: apiErrors.forbidden,
   409: apiErrors.conflict,
   422: apiErrors.incomplete,
 };
@@ -83,7 +85,7 @@ async function sendError(response: Response): Promise<Error> {
   return new Error(codeErrors[body?.code ?? ""] ?? statusErrors[response.status] ?? apiErrors.response);
 }
 
-export async function apiSend(method: "POST" | "PUT", path: string, body?: unknown): Promise<Response> {
+export async function apiSend(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown): Promise<Response> {
   const response = await send(method, path, body === undefined ? undefined : JSON.stringify(body), "application/json");
   if (!response.ok) throw await sendError(response);
   return response;

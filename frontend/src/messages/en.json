@@ -165,17 +165,21 @@
       "PENDING": "Waiting for approval",
       "RETURNED": "Returned",
       "PUBLISHED": "Published",
-      "DEACTIVATED": "Turned off"
+      "DEACTIVATED": "Deactivated",
+      "REJECTED": "Rejected"
     },
     "actions": {
       "status": "Status",
       "publish": "Publish",
-      "deactivate": "Turn off",
+      "deactivate": "Deactivate",
       "cancel": "Cancel",
-      "confirmDeactivate": "“{title}” will be removed from the site. The record is not deleted.",
+      "confirmDeactivate": "“{title}” will be removed from the site but stays in the panel and can be published again.",
       "previous": "Previous",
       "next": "Next",
-      "incomplete": "Cannot publish: fill in the description, cover, an author and the work itself"
+      "incomplete": "Cannot publish: fill in the description, cover, an author and the work itself",
+      "delete": "Delete",
+      "confirmDelete": "“{title}” will be deleted completely: it disappears from the site and the panel. Delete it?",
+      "owner": "Added by"
     },
     "form": {
       "year": "Academic year start",
@@ -269,7 +273,139 @@
       },
       "empty": "There are no users yet",
       "error": "Could not load the users"
-    }
+    },
+    "panel": {
+      "my": "My materials",
+      "review": "Awaiting approval",
+      "materialRequests": "Deactivation and deletion",
+      "history": "Action history",
+      "notifications": "Notifications",
+      "waiting": "{count, plural, =0 {nothing new} other {# waiting}}",
+      "unread": "{count, plural, =0 {all read} other {# unread}}"
+    },
+    "my": {
+      "title": "My materials",
+      "add": "New material",
+      "edit": "Material",
+      "empty": "You have not added any materials yet",
+      "submit": "Send for approval",
+      "requestDeactivation": "Request deactivation",
+      "requestDeletion": "Request deletion",
+      "confirmDeactivation": "The administrator will get your request to deactivate “{title}”. Until then it stays on the site.",
+      "confirmDeletion": "The administrator will get your request to delete “{title}”. A deleted material disappears from the site and the panel.",
+      "send": "Send",
+      "notes": {
+        "DRAFT": "Draft: not on the site. Send it for approval when it is ready.",
+        "PENDING": "Waiting for an editor or administrator. It cannot be changed meanwhile.",
+        "RETURNED": "Returned for changes. Fix it and send it again.",
+        "REJECTED": "Rejected: it cannot be sent again.",
+        "PUBLISHED": "Published. Edits appear on the site after approval.",
+        "DEACTIVATED": "Deactivated: not shown on the site."
+      },
+      "comment": "Note: {comment}",
+      "requests": {
+        "EDIT": "Your edit awaits approval. The site shows the old version.",
+        "DEACTIVATE": "Deactivation requested. It stays on the site until then.",
+        "DELETE": "Deletion requested."
+      },
+      "view": "View on site"
+    },
+    "review": {
+      "title": "Awaiting approval",
+      "empty": "Nothing awaits approval",
+      "kind": {
+        "PUBLISH": "Publication",
+        "EDIT": "Edit",
+        "DEACTIVATE": "Deactivation",
+        "DELETE": "Deletion"
+      },
+      "type": "Request",
+      "since": "Sent",
+      "owner": "Uploader",
+      "open": "Open",
+      "approve": "Approve",
+      "return": "Return with a note",
+      "reject": "Reject",
+      "comment": "Note or reason (the uploader sees it)",
+      "commentRequired": "Write a note or reason",
+      "ownWork": "This is your own work: another editor or the administrator approves it.",
+      "edit": "Edited version. The site still shows the old one.",
+      "work": "Work",
+      "link": "Link",
+      "photosCount": "{count} photos",
+      "preview": "Material"
+    },
+    "materialRequests": {
+      "title": "Deactivation and deletion requests",
+      "empty": "No new requests",
+      "approve": "Approve",
+      "decline": "Decline",
+      "declineReason": "Why not (the uploader sees it)",
+      "confirmDelete": "“{title}” will be deleted completely: it disappears from the site and the panel.",
+      "confirmDeactivate": "“{title}” will be removed from the site and stay in the panel."
+    },
+    "history": {
+      "title": "Action history",
+      "empty": "No entries yet",
+      "when": "When",
+      "who": "Who",
+      "what": "What",
+      "about": "About",
+      "actions": {
+        "CREATED": "added a material",
+        "UPDATED": "edited a material",
+        "SUBMITTED": "sent for approval",
+        "APPROVED": "approved and published",
+        "RETURNED": "returned with a note",
+        "REJECTED": "rejected",
+        "PUBLISHED": "published",
+        "DEACTIVATED": "deactivated",
+        "DELETED": "deleted",
+        "EDIT_REQUESTED": "requested an edit",
+        "EDIT_APPROVED": "approved an edit",
+        "EDIT_RETURNED": "did not approve an edit",
+        "DEACTIVATION_REQUESTED": "requested deactivation",
+        "DELETION_REQUESTED": "requested deletion",
+        "REQUEST_DECLINED": "declined a request",
+        "ROLE_REQUESTED": "requested a role",
+        "ROLE_APPROVED": "approved a role",
+        "ROLE_REJECTED": "rejected a role request",
+        "USER_ADDED": "added a user",
+        "ROLE_REVOKED": "revoked a role",
+        "ROLE_RESTORED": "restored a role"
+      }
+    },
+    "notifications": {
+      "title": "Notifications",
+      "empty": "No notifications",
+      "readAll": "Mark all as read",
+      "new": "New",
+      "actions": {
+        "SUBMITTED": "A new material awaits approval",
+        "EDIT_REQUESTED": "An edit awaits approval",
+        "DEACTIVATION_REQUESTED": "Deactivation request",
+        "DELETION_REQUESTED": "Deletion request",
+        "ROLE_REQUESTED": "New registration request",
+        "APPROVED": "Your material was published",
+        "RETURNED": "Your material was returned for changes",
+        "REJECTED": "Your material was rejected",
+        "EDIT_APPROVED": "Your edit was approved",
+        "EDIT_RETURNED": "Your edit was not approved",
+        "REQUEST_DECLINED": "Your request was declined",
+        "DEACTIVATED": "Your material was deactivated",
+        "DELETED": "Your material was deleted",
+        "ROLE_APPROVED": "Your role was approved",
+        "ROLE_REJECTED": "Your role request was rejected",
+        "CREATED": "added a material",
+        "UPDATED": "edited a material",
+        "PUBLISHED": "published",
+        "USER_ADDED": "added a user",
+        "ROLE_REVOKED": "revoked a role",
+        "ROLE_RESTORED": "restored a role"
+      }
+    },
+    "conflict": "The material changed meanwhile or this action is not possible now. Reload the page.",
+    "forbidden": "You are not allowed to do this"
   },
   "auth": {
     "loginTitle": "Sign in",

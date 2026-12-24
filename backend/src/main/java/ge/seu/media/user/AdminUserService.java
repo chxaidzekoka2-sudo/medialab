@@ -1,5 +1,8 @@
 package ge.seu.media.user;
 
+import ge.seu.media.auth.Actor;
+import ge.seu.media.history.HistoryAction;
+import ge.seu.media.history.HistoryService;
 import ge.seu.media.auth.LinkSender;
 import ge.seu.media.auth.TokenKind;
 import ge.seu.media.auth.TokenService;
@@ -28,12 +31,15 @@ public class AdminUserService {
 	private final EmailDomain domain;
 	private final TokenService tokens;
 	private final LinkSender links;
+	private final HistoryService history;
 
-	public AdminUserService(UserRepository users, EmailDomain domain, TokenService tokens, LinkSender links) {
+	public AdminUserService(UserRepository users, EmailDomain domain, TokenService tokens, LinkSender links,
+			HistoryService history) {
 		this.users = users;
 		this.domain = domain;
 		this.tokens = tokens;
 		this.links = links;
+		this.history = history;
 	}
 
 	@Transactional(readOnly = true)
@@ -48,7 +54,7 @@ public class AdminUserService {
 
 	// დამტკიცება არ სჭირდება; პაროლს მომხმარებელი მეილზე მიღებული ბმულით აყენებს.
 	@Transactional
-	public void add(AddUserRequest request) {
+	public void add(AddUserRequest request, Actor actor) {
 		var email = EmailDomain.normalize(request.email());
 		if (!domain.allows(email)) {
 			throw new EmailDomainException();
@@ -63,10 +69,11 @@ public class AdminUserService {
 		user.changeState(RoleState.ACTIVE);
 		users.save(user);
 		links.sendInvitation(user, tokens.issue(user, TokenKind.RESET));
+		history.user(actor, HistoryAction.USER_ADDED, user);
 	}
 
 	@Transactional
-	public void revoke(long id) {
+	public void revoke(long id, Actor actor) {
 		var admins = users.findActiveAdminsForUpdate();
 		var user = find(id);
 		if (user.getRoleState() != RoleState.ACTIVE) {
@@ -76,16 +83,18 @@ public class AdminUserService {
 			throw new LastAdminException();
 		}
 		user.changeState(RoleState.REVOKED);
+		history.user(actor, HistoryAction.ROLE_REVOKED, user);
 	}
 
 	// უარყოფილს ან გაუქმებულს თავისი როლი უბრუნდება.
 	@Transactional
-	public void restore(long id) {
+	public void restore(long id, Actor actor) {
 		var user = find(id);
 		if (user.getRoleState() != RoleState.REJECTED && user.getRoleState() != RoleState.REVOKED) {
 			throw new ConflictException();
 		}
 		user.changeState(RoleState.ACTIVE);
+		history.user(actor, HistoryAction.ROLE_RESTORED, user);
 	}
 
 	private User find(long id) {
