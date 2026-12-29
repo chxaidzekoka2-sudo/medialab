@@ -3,6 +3,10 @@ import { z } from "zod";
 export const sectionCodes = ["PRINT_MEDIA", "ON_AIR", "TV", "FRAME", "STORIES"] as const;
 export type SectionCode = (typeof sectionCodes)[number];
 
+export const authorKinds = ["STUDENT", "LECTURER", "STAFF"] as const;
+export type AuthorKind = (typeof authorKinds)[number];
+export const maxCourse = 6;
+
 export const materialSchema = z.object({
   publicId: z.string(),
   section: z.object({ code: z.enum(sectionCodes), brand: z.string(), nameGe: z.string() }),
@@ -54,7 +58,26 @@ const versionRowSchema = z.object({
 
 export const versionPageSchema = z.object({ items: z.array(versionRowSchema), page: z.number(), totalPages: z.number() });
 
-export const versionSchema = z.object({ version: versionRowSchema, detail: materialDetailSchema, changed: changedFieldsSchema });
+// მეილი, ვინ არის, პროგრამა და კურსი მხოლოდ პანელშია, საჯაროდ არ ჩანს.
+export const formAuthorSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  role: z.string(),
+  supervisor: z.boolean(),
+  email: z.string().nullable(),
+  kind: z.enum(authorKinds).nullable(),
+  program: z.string().nullable(),
+  course: z.number().nullable(),
+});
+
+export type FormAuthor = z.infer<typeof formAuthorSchema>;
+
+export const versionSchema = z.object({
+  version: versionRowSchema,
+  detail: materialDetailSchema,
+  changed: changedFieldsSchema,
+  authors: z.array(formAuthorSchema),
+});
 
 export type VersionPage = z.infer<typeof versionPageSchema>;
 export type Version = z.infer<typeof versionSchema>;
@@ -130,7 +153,18 @@ export const materialInputSchema = z.object({
   semester: z.enum(["FALL", "SPRING"]),
   coverUrl: file,
   authors: z
-    .array(z.object({ firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().min(1).max(100), role: z.string().trim().min(1).max(100), supervisor: z.boolean().default(false), email: z.string().trim().max(200).default("") }))
+    .array(
+      z.object({
+        firstName: z.string().trim().min(1).max(100),
+        lastName: z.string().trim().min(1).max(100),
+        role: z.string().trim().min(1).max(100),
+        supervisor: z.boolean().default(false),
+        email: z.string().trim().max(200).default(""),
+        kind: z.enum(authorKinds).nullable().default(null),
+        program: z.string().trim().max(200).default(""),
+        course: z.number().int().min(1).max(maxCourse).nullable().default(null),
+      }),
+    )
     .max(10),
   pdfUrl: file,
   audioUrl: z.string().trim().max(500).regex(soundcloud),
@@ -152,15 +186,6 @@ export const materialInputSchema = z.object({
     .string()
     .transform((value) => value.split("\n").map((line) => line.trim()).filter(Boolean))
     .pipe(z.array(file).max(60)),
-});
-
-// მეილი მხოლოდ ფორმასა და განხილვაშია, საჯაროდ არ ჩანს.
-export const formAuthorSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
-  role: z.string(),
-  supervisor: z.boolean(),
-  email: z.string().nullable(),
 });
 
 export const adminMaterialSchema = z.object({

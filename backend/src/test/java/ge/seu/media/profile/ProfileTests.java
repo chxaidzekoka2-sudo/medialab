@@ -116,7 +116,7 @@ class ProfileTests {
 	@Test
 	void reviewerSeesLinkedEmailAndForeignDomainIsRejected() throws Exception {
 		var id = submitted(nino, "TV", "gio@seu.edu.ge");
-		send(boss, get("/review/materials/" + id)).andExpect(jsonPath("$.linkedAuthors[*].email", contains("gio@seu.edu.ge")));
+		send(boss, get("/review/materials/" + id)).andExpect(jsonPath("$.authors[*].email", contains("gio@seu.edu.ge")));
 		send(nino, get("/my/materials/" + id)).andExpect(jsonPath("$.authors[0].email").value("gio@seu.edu.ge"));
 
 		send(nino, post("/my/materials").content(body("TV", "gio@seu.edu.ge.example.com")))

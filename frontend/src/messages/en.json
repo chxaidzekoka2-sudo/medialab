@@ -364,6 +364,21 @@
       "fixed": "SEU Stories is separate in the menu and always comes last.",
       "invalid": "Fill in both names for every section",
       "error": "Could not load the sections"
+    },
+    "author": {
+      "title": "Author details (not shown on the site)",
+      "kind": "Who they are",
+      "none": "Not specified",
+      "kinds": {
+        "STUDENT": "Student",
+        "LECTURER": "Lecturer",
+        "STAFF": "Staff"
+      },
+      "program": "Program",
+      "course": "Year of study",
+      "courseNumber": "Year of study: {number}",
+      "linked": "Will appear in the profile: {email}",
+      "hidden": "Shown only in the panel, not on the site."
     }
   },
   "auth": {
@@ -514,8 +529,7 @@
     "current": "Current version on the site",
     "deleteTitle": "Delete permanently",
     "deleteConfirm": "Do you really want to delete “{title}”? It will be deleted from the site and the panel and cannot be restored. Only the title stays in the history.",
-    "deleteButton": "Delete",
-    "linked": "Will also appear in the profiles of:"
+    "deleteButton": "Delete"
   },
   "notifications": {
     "title": "Notifications",

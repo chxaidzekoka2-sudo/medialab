@@ -58,7 +58,7 @@ export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Pr
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
     // სრულიად ცარიელი ავტორის ხაზი მონახაზში არ ითვლება.
-    const authors = rows.filter((row) => row.firstName || row.lastName || row.role || row.email).map((row) => ({ ...row, email: row.email ?? "" }));
+    const authors = rows.filter((row) => row.firstName || row.lastName || row.role || row.email || row.kind).map((row) => ({ ...row, email: row.email ?? "", program: row.program ?? "" }));
     const input = materialInputSchema.safeParse({ ...workDefaults, ...fields, section, authors });
     setInvalid(input.success ? [] : [...new Set(input.error.issues.map((issue) => String(issue.path[0])))]);
     if (input.success) save.mutate(input.data, { onSuccess: done });

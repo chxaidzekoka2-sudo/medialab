@@ -14,7 +14,7 @@ public record AdminMaterialResponse(String publicId, SectionCode section, String
 
 	// content: თვითონ მასალა ან მისი შესწორება.
 	public static AdminMaterialResponse of(Material m, MaterialContent content, ChangeResponse change) {
-		var authors = content.getAuthors().stream().map(FormAuthorResponse::of).toList();
+		var authors = FormAuthorResponse.of(content);
 		return new AdminMaterialResponse(m.getPublicId(), m.getSection().getCode(), content.getTitle(),
 				content.getDescription(), content.getAcademicYear(), content.getSemester(), m.getStatus(),
 				content.getCoverUrl(), authors, content.getPdfUrl(), content.getAudioUrl(), content.getTranscript(),

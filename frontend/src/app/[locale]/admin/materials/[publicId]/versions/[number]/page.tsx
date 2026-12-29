@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getVersion } from "@/api/materials/version-detail";
 import { AdminGuard } from "@/components/admin/AdminGuard";
 import { AdminHeading } from "@/components/admin/AdminHeading";
+import { AuthorDetailsList } from "@/components/admin/AuthorDetailsList";
 import { asUnpublished } from "@/components/detail/asUnpublished";
 import { MaterialView } from "@/components/detail/MaterialView";
 import { formatDateTime } from "@/components/material/format";
@@ -20,7 +21,7 @@ async function Content({ params }: { params: Props["params"] }) {
   if (item === "error") return <StateMessage state="error" text={t("admin.versions.error")} />;
   if (!item) notFound();
 
-  const { version, detail, changed } = item;
+  const { version, detail, changed, authors } = item;
   return (
     <div className="flex flex-col gap-8">
       <AdminHeading
@@ -36,6 +37,7 @@ async function Content({ params }: { params: Props["params"] }) {
             : t("admin.versions.unchanged")}
         </p>
       </div>
+      <AuthorDetailsList authors={authors} />
       <div className="border-t border-line pt-8">
         <MaterialView detail={asUnpublished(detail)} />
       </div>

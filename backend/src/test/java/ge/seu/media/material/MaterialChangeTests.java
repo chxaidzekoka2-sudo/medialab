@@ -3,6 +3,8 @@ package ge.seu.media.material;
 import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.nullValue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -18,6 +20,7 @@ import ge.seu.media.user.RoleState;
 import ge.seu.media.user.User;
 import ge.seu.media.user.UserRepository;
 import jakarta.persistence.EntityManager;
+import java.nio.charset.StandardCharsets;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -280,6 +283,45 @@ class MaterialChangeTests {
 		send(boss, get("/admin/audit")).andExpect(jsonPath("$.items[0].action").value("MATERIAL_DELETED"))
 				.andExpect(jsonPath("$.items[0].materialTitle").value("სათაური"));
 		send(uploader, get("/notifications")).andExpect(jsonPath("$.items[0].kind").value("DELETE_APPROVED"));
+	}
+
+	@Test
+	void authorDetailsStayInPanelAndFollowEditAndVersion() throws Exception {
+		var student = body("სათაური", "/c.jpg").replace("\"role\":\"ოპერატორი\"",
+				"\"role\":\"ოპერატორი\",\"kind\":\"STUDENT\",\"program\":\" ჟურნალისტიკა \",\"course\":3");
+		var id = create(uploader, "/c.jpg");
+		send(uploader, put("/my/materials/" + id).content(student)).andExpect(status().isOk())
+				.andExpect(jsonPath("$.authors[0].program").value("ჟურნალისტიკა"));
+		send(uploader, post("/my/materials/" + id + "/submit")).andExpect(status().isNoContent());
+		send(editor, get("/review/materials/" + id)).andExpect(jsonPath("$.authors[0].kind").value("STUDENT"))
+				.andExpect(jsonPath("$.authors[0].course").value(3));
+		decide(editor, id, "approve", "MATERIAL").andExpect(status().isNoContent());
+
+		for (var path : new String[] { "/materials/" + id, "/materials?author=ნინო", "/materials" }) {
+			var json = mvc.perform(get(path)).andExpect(status().isOk()).andReturn().getResponse()
+					.getContentAsString(StandardCharsets.UTF_8);
+			assertTrue(json.contains(id));
+			for (var hidden : new String[] { "ჟურნალისტიკა", "STUDENT", "course", "program" }) {
+				assertFalse(json.contains(hidden), hidden + " in " + path);
+			}
+		}
+
+		// ლექტორს პროგრამა და კურსი არ ენახება; მხოლოდ ამ ველის შეცვლაც შესწორებაა და ძველი ვერსია ინახება.
+		send(uploader, put("/my/materials/" + id).content(student.replace("STUDENT", "LECTURER"))).andExpect(status().isOk())
+				.andExpect(jsonPath("$.authors[0].program").value(nullValue()))
+				.andExpect(jsonPath("$.authors[0].course").value(nullValue()));
+		send(uploader, post("/my/materials/" + id + "/submit")).andExpect(status().isNoContent());
+		send(editor, get("/review/materials/" + id)).andExpect(jsonPath("$.changed").value("authors"));
+		decide(editor, id, "approve", "EDIT").andExpect(status().isNoContent());
+		entities.flush();
+		entities.clear();
+		send(boss, get("/admin/materials/" + id)).andExpect(jsonPath("$.authors[0].kind").value("LECTURER"));
+		send(boss, get("/admin/materials/" + id + "/versions/1")).andExpect(jsonPath("$.authors[0].kind").value("STUDENT"))
+				.andExpect(jsonPath("$.authors[0].program").value("ჟურნალისტიკა"));
+
+		for (var bad : new String[] { student.replace(":3", ":7"), student.replace("STUDENT", "GUEST") }) {
+			send(uploader, post("/my/materials").content(bad)).andExpect(status().isBadRequest());
+		}
 	}
 
 	@Test

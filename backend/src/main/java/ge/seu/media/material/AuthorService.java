@@ -27,8 +27,9 @@ public class AuthorService {
 			var email = email(request.email());
 			var author = authors.findFirstByFirstNameAndLastNameAndEmailOrderById(firstName, lastName, email)
 					.orElseGet(() -> authors.save(new Author(firstName, lastName, email)));
-			return new MaterialAuthor(author, request.role().strip(),
-					Boolean.TRUE.equals(request.supervisor()));
+			var program = request.program() == null || request.program().isBlank() ? null : request.program().strip();
+			return new MaterialAuthor(author, request.role().strip(), Boolean.TRUE.equals(request.supervisor()),
+					request.kind(), program, request.course());
 		}).toList();
 	}
 

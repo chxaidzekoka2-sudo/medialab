@@ -27,8 +27,8 @@ export const reviewSchema = z.object({
   kind: z.enum(reviewKinds),
   // შესწორების ველები, რომლებიც საიტის ვერსიისგან განსხვავდება.
   changed: changedFieldsSchema,
-  // ავტორები, რომელთა პროფილშიც ნამუშევარი გამოჩნდება.
-  linkedAuthors: z.array(formAuthorSchema),
+  // პანელის მონაცემებით, რომლებიც საიტზე არ ჩანს.
+  authors: z.array(formAuthorSchema),
 });
 
 export const commentSchema = z.string().trim().min(1).max(2000);

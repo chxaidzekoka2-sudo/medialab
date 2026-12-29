@@ -2,8 +2,9 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
+import { AuthorDetailFields, type AuthorDetails } from "./AuthorDetailFields";
 
-export type AuthorRow = { key: number; firstName: string; lastName: string; role: string; supervisor?: boolean; email?: string | null };
+export type AuthorRow = { key: number; firstName: string; lastName: string; role: string; supervisor?: boolean; email?: string | null } & Partial<AuthorDetails>;
 
 type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void; minRows?: number; forMaterial?: boolean };
 
@@ -34,6 +35,7 @@ export function AuthorFields({ rows, onChange, minRows = 1, forMaterial }: Props
               <TextField type="email" label={t("authorEmail")} value={row.email ?? ""} onChange={(e) => set(row.key, { email: e.target.value })} maxLength={200} />
             </div>
           )}
+          {forMaterial && <AuthorDetailFields row={row} onChange={(patch) => set(row.key, patch)} />}
           {forMaterial && (
             <label className="flex items-center gap-2 text-meta text-ink sm:col-span-4">
               <input
