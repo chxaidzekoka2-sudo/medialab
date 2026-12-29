@@ -50,7 +50,7 @@ export async function apiGet<T>(path: string, schema: z.ZodType<T>): Promise<T> 
 const csrfCookie = () => document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]+)/)?.[1];
 
 // ცვლილების მოთხოვნა: მხოლოდ ბრაუზერიდან, CSRF ნიშნით.
-async function send(method: "POST" | "PUT", path: string, body: BodyInit | undefined, contentType?: string): Promise<Response> {
+async function send(method: "POST" | "PUT" | "DELETE", path: string, body: BodyInit | undefined, contentType?: string): Promise<Response> {
   const offline = () => {
     throw new Error(apiErrors.network);
   };
@@ -83,7 +83,7 @@ async function sendError(response: Response): Promise<Error> {
   return new Error(codeErrors[body?.code ?? ""] ?? statusErrors[response.status] ?? apiErrors.response);
 }
 
-export async function apiSend(method: "POST" | "PUT", path: string, body?: unknown): Promise<Response> {
+export async function apiSend(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown): Promise<Response> {
   const response = await send(method, path, body === undefined ? undefined : JSON.stringify(body), "application/json");
   if (!response.ok) throw await sendError(response);
   return response;

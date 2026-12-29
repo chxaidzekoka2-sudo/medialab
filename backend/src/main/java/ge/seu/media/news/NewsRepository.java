@@ -27,6 +27,8 @@ public interface NewsRepository extends Repository<News, Long> {
 
 	News save(News news);
 
+	void delete(News news);
+
 	@Query("""
 			select distinct n.academicYear from News n
 			where n.status = ge.seu.media.news.NewsStatus.PUBLISHED

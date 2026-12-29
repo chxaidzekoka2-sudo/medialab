@@ -13,6 +13,9 @@ export function NewsTable({ firstPage }: { firstPage: AdminNewsPage }) {
   const [page, setPage] = useState(0);
   const { data, isError } = useAdminNews(page, firstPage);
 
+  // ბოლო გვერდის ბოლო ჩანაწერი რომ წაიშალა, წინა გვერდზე ვბრუნდებით.
+  if (data && page > 0 && page >= data.totalPages) setPage(Math.max(0, data.totalPages - 1));
+
   if (isError) return <StateMessage state="error" text={t("news.error")} />;
   if (!data) return <StateMessage state="loading" text={t("states.loading")} />;
   if (data.items.length === 0) return <StateMessage state="empty" text={t("news.empty")} />;

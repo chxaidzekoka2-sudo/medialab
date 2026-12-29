@@ -36,7 +36,7 @@ export function HistoryTable({ firstPage }: { firstPage: AuditPage }) {
             cell: (row) => (
               <>
                 <p className="font-bold break-words">{row.userName ?? row.materialTitle}</p>
-                <p className="text-meta break-all text-muted">{row.userEmail ?? t("admin.history.material")}</p>
+                <p className="text-meta break-all text-muted">{row.userEmail ?? t(row.action === "NEWS_DELETED" ? "admin.history.news" : "admin.history.material")}</p>
                 {/* ტელეფონზე დანარჩენი სახელის ქვეშაა. */}
                 <div className="mt-2 text-meta sm:hidden">
                   <p>

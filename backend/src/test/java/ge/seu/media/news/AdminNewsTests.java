@@ -2,6 +2,7 @@ package ge.seu.media.news;
 
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -9,6 +10,11 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import ge.seu.media.auth.SignedIn;
+import ge.seu.media.user.Role;
+import ge.seu.media.user.RoleState;
+import ge.seu.media.user.User;
+import ge.seu.media.user.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -27,6 +33,9 @@ class AdminNewsTests {
 
 	@Autowired
 	MockMvc mvc;
+
+	@Autowired
+	UserRepository users;
 
 	private static MockHttpServletRequestBuilder asAdmin(MockHttpServletRequestBuilder request) {
 		return request.with(user("boss").roles("ADMIN")).with(csrf());
@@ -59,6 +68,30 @@ class AdminNewsTests {
 		mvc.perform(asAdmin(post("/admin/news/" + id + "/deactivate"))).andExpect(status().isNoContent());
 		mvc.perform(get("/news/" + id)).andExpect(status().isNotFound());
 		mvc.perform(asAdmin(get("/admin/news"))).andExpect(jsonPath("$.items[0].status").value("DEACTIVATED"));
+	}
+
+	@Test
+	void onlyAdministratorDeletesAndHistoryKeepsTitle() throws Exception {
+		var boss = new User("boss@seu.edu.ge", RoleState.ACTIVE);
+		boss.describe("მთავარი", "ადმინი", Role.ADMIN);
+		users.save(boss);
+		var created = mvc.perform(asAdmin(post("/admin/news")).contentType(MediaType.APPLICATION_JSON)
+				.content(body("წასაშლელი", "", AUTHOR))).andReturn().getResponse().getContentAsString();
+		String path = "/admin/news/" + JsonPath.read(created, "$.publicId");
+		mvc.perform(asAdmin(post(path + "/publish"))).andExpect(status().isNoContent());
+
+		mvc.perform(delete(path).param("confirm", "true").with(csrf())).andExpect(status().isUnauthorized());
+		mvc.perform(delete(path).param("confirm", "true").with(user("u").roles("EDITOR")).with(csrf()))
+				.andExpect(status().isForbidden());
+		mvc.perform(delete(path).with(SignedIn.as(boss)).with(csrf())).andExpect(status().is(422));
+		mvc.perform(asAdmin(get(path))).andExpect(status().isOk());
+
+		mvc.perform(delete(path).param("confirm", "true").with(SignedIn.as(boss)).with(csrf()))
+				.andExpect(status().isNoContent());
+		mvc.perform(asAdmin(get(path))).andExpect(status().isNotFound());
+		mvc.perform(get(path.replace("/admin", ""))).andExpect(status().isNotFound());
+		mvc.perform(asAdmin(get("/admin/audit"))).andExpect(jsonPath("$.items[0].action").value("NEWS_DELETED"))
+				.andExpect(jsonPath("$.items[0].materialTitle").value("წასაშლელი"));
 	}
 
 	@Test

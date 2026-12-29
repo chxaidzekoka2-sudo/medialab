@@ -150,7 +150,8 @@
       "add": "New item",
       "edit": "Edit news",
       "body": "Text",
-      "imageUrl": "Image link (optional)"
+      "imageUrl": "Image link (optional)",
+      "deleteConfirm": "Do you really want to delete “{title}”? It will be deleted from the site and the panel and cannot be restored. Only the title stays in the history."
     },
     "pages": {
       "ge": "Georgian",
@@ -278,7 +279,7 @@
     },
     "history": {
       "title": "History",
-      "user": "User or material",
+      "user": "User, material or news",
       "action": "Action",
       "actor": "Done by",
       "system": "System",
@@ -306,11 +307,13 @@
         "DEACTIVATE_REQUESTED": "Requested removal from the site",
         "DEACTIVATE_RETURNED": "Removal not approved",
         "DELETE_REQUESTED": "Requested deletion",
-        "DELETE_RETURNED": "Deletion not approved"
+        "DELETE_RETURNED": "Deletion not approved",
+        "NEWS_DELETED": "News item deleted"
       },
       "empty": "The history is empty",
       "error": "Could not load the history",
-      "material": "Material"
+      "material": "Material",
+      "news": "News item"
     },
     "conflict": "Not done: a request for this material is already waiting for a decision, or the record has changed in the meantime",
     "analytics": {

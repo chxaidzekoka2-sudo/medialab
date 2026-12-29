@@ -82,12 +82,12 @@ class MaterialRemovalService {
 	}
 
 	// იშლება მასალა, შესწორება, წინა ვერსიები და მოთხოვნა. ისტორიასა და შეტყობინებებში სათაური რჩება.
-	private void delete(Material material, long adminId) {
+	public void delete(Material material, long adminId) {
 		audit.recordMaterial(adminId, AuditAction.MATERIAL_DELETED, material);
 		notifications.materialDecided(material, NotificationKind.DELETE_APPROVED, adminId);
 		editRows.findByMaterial(material).ifPresent(editRows::delete);
 		versions.deleteByMaterial(material);
-		removals.delete(pending(material));
+		removals.findByMaterial(material).ifPresent(removals::delete);
 		materials.delete(material);
 	}
 

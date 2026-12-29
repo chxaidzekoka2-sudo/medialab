@@ -26,6 +26,7 @@ export const auditActions = [
   "DEACTIVATE_RETURNED",
   "DELETE_REQUESTED",
   "DELETE_RETURNED",
+  "NEWS_DELETED",
 ] as const;
 
 export const auditPageSchema = z.object({
@@ -36,7 +37,7 @@ export const auditPageSchema = z.object({
       // null: მოქმედება სისტემამ შეასრულა.
       actorName: z.string().nullable(),
       action: z.enum(auditActions),
-      // ივსება ან მომხმარებლის ველები, ან მასალის.
+      // ივსება ან მომხმარებლის ველები, ან მასალისა და სიახლის.
       userName: z.string().nullable(),
       userEmail: z.string().nullable(),
       role: z.enum(roles).nullable(),

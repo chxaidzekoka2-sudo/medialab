@@ -92,6 +92,12 @@ public class ApiExceptionHandler {
 		return new ApiError("INCOMPLETE");
 	}
 
+	@ExceptionHandler(ConfirmationRequiredException.class)
+	@ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
+	ApiError confirmationRequired(ConfirmationRequiredException e) {
+		return new ApiError("CONFIRMATION_REQUIRED");
+	}
+
 	@ExceptionHandler(ConflictException.class)
 	@ResponseStatus(HttpStatus.CONFLICT)
 	ApiError conflict(ConflictException e) {

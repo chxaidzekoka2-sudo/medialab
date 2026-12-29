@@ -1,5 +1,8 @@
 package ge.seu.media.news;
 
+import ge.seu.media.audit.AuditAction;
+import ge.seu.media.audit.AuditService;
+import ge.seu.media.error.ConfirmationRequiredException;
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.NotFoundException;
 import ge.seu.media.material.AuthorService;
@@ -21,10 +24,12 @@ public class AdminNewsService {
 
 	private final NewsRepository news;
 	private final AuthorService authors;
+	private final AuditService audit;
 
-	public AdminNewsService(NewsRepository news, AuthorService authors) {
+	public AdminNewsService(NewsRepository news, AuthorService authors, AuditService audit) {
 		this.news = news;
 		this.authors = authors;
+		this.audit = audit;
 	}
 
 	@Transactional(readOnly = true)
@@ -70,6 +75,17 @@ public class AdminNewsService {
 			throw new ConflictException();
 		}
 		item.deactivate();
+	}
+
+	// ისტორიაში სათაური რჩება.
+	@Transactional
+	public void delete(String publicId, boolean confirmed, long adminId) {
+		if (!confirmed) {
+			throw new ConfirmationRequiredException();
+		}
+		var item = find(publicId);
+		audit.recordNews(adminId, AuditAction.NEWS_DELETED, item);
+		news.delete(item);
 	}
 
 	private News find(String publicId) {

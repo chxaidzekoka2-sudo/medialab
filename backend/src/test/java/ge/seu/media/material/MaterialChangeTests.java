@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasItems;
 import static org.hamcrest.Matchers.nullValue;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -279,6 +280,40 @@ class MaterialChangeTests {
 		send(boss, get("/admin/audit")).andExpect(jsonPath("$.items[0].action").value("MATERIAL_DELETED"))
 				.andExpect(jsonPath("$.items[0].materialTitle").value("სათაური"));
 		send(uploader, get("/notifications")).andExpect(jsonPath("$.items[0].kind").value("DELETE_APPROVED"));
+	}
+
+	@Test
+	void adminDeletesWithoutRequestInAnyStateButOnlyWithConfirmation() throws Exception {
+		var draft = create(uploader, "");
+		var pending = submitted(uploader);
+		var rejected = submitted(uploader);
+		decide(boss, rejected, "reject", "MATERIAL").andExpect(status().isNoContent());
+		// გამოქვეყნებულს წინა ვერსია, გაგზავნილი შესწორება და დაბრუნებული მოთხოვნაც აქვს.
+		var published = published(uploader);
+		send(boss, put("/admin/materials/" + published).content(body("სხვა", "/c.jpg"))).andExpect(status().isOk());
+		requestRemoval(uploader, published, "DELETE").andExpect(status().isNoContent());
+		decide(boss, published, "return", "DELETE").andExpect(status().isNoContent());
+		submitEdit(published, "ახალი");
+
+		send(boss, delete("/admin/materials/" + published)).andExpect(status().is(422))
+				.andExpect(jsonPath("$.code").value("CONFIRMATION_REQUIRED"));
+		for (var other : new User[] { uploader, editor }) {
+			send(other, delete("/admin/materials/" + published).param("confirm", "true")).andExpect(status().isForbidden());
+		}
+		publicTitleIs(published, "სხვა");
+
+		for (var id : new String[] { draft, pending, rejected, published }) {
+			send(boss, delete("/admin/materials/" + id).param("confirm", "true")).andExpect(status().isNoContent());
+			entities.flush();
+			entities.clear();
+			send(boss, get("/admin/materials/" + id)).andExpect(status().isNotFound());
+			send(uploader, get("/my/materials/" + id)).andExpect(status().isNotFound());
+			send(uploader, get("/notifications")).andExpect(jsonPath("$.items[0].kind").value("DELETE_APPROVED"));
+			send(boss, get("/admin/audit")).andExpect(jsonPath("$.items[0].action").value("MATERIAL_DELETED"));
+		}
+		mvc.perform(get("/materials/" + published)).andExpect(status().isNotFound());
+		inReview(boss);
+		send(boss, delete("/admin/materials/" + published).param("confirm", "true")).andExpect(status().isNotFound());
 	}
 
 	@Test

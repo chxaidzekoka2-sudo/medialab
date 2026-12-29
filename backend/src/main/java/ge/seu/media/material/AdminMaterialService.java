@@ -2,6 +2,7 @@ package ge.seu.media.material;
 
 import ge.seu.media.audit.AuditAction;
 import ge.seu.media.audit.AuditService;
+import ge.seu.media.error.ConfirmationRequiredException;
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.IncompleteException;
 import ge.seu.media.error.NotFoundException;
@@ -103,6 +104,15 @@ public class AdminMaterialService {
 			throw new ConflictException();
 		}
 		removals.deactivate(material, adminId);
+	}
+
+	// სტატუსს მნიშვნელობა არ აქვს: ადმინს ამტვირთავის მოთხოვნა არ სჭირდება.
+	@Transactional
+	public void delete(String publicId, boolean confirmed, long adminId) {
+		if (!confirmed) {
+			throw new ConfirmationRequiredException();
+		}
+		removals.delete(find(publicId), adminId);
 	}
 
 	private Material find(String publicId) {

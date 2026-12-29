@@ -55,7 +55,7 @@ export function DecisionPanel({ publicId, kind, title }: { publicId: string; kin
       </div>
       <FormAlert message={errorText()} />
       {deleting && (
-        <DeleteModal title={title} busy={busy} onClose={() => setDeleting(false)} onConfirm={sendApproval} />
+        <DeleteModal text={t("review.deleteConfirm", { title })} busy={busy} onClose={() => setDeleting(false)} onConfirm={sendApproval} />
       )}
       {refusing && (
         <RefusalModal

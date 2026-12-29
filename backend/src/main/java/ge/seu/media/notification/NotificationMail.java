@@ -37,7 +37,7 @@ record NotificationMail(String subject, String text, String path) {
 					n.getPersonName() + " ითხოვს, სამუდამოდ წაიშალოს მასალა " + title + ".",
 					"/panel/review/" + n.getMaterialPublicId());
 			case DELETE_APPROVED -> new NotificationMail("თქვენი მასალა წაიშალა",
-					"მასალა " + title + " თქვენი მოთხოვნით სამუდამოდ წაიშალა.", "/panel");
+					"მასალა " + title + " ადმინისტრატორმა სამუდამოდ წაშალა.", "/panel");
 			case DELETE_RETURNED -> new NotificationMail("მასალის წაშლა არ დამტკიცდა",
 					"მასალა " + title + " არ წაშლილა. შენიშვნას პანელში ნახავთ.", "/panel/" + n.getMaterialPublicId());
 			case ROLE_REQUESTED -> new NotificationMail("რეგისტრაციის ახალი მოთხოვნა",
