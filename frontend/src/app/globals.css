@@ -73,6 +73,11 @@
   --color-deep: #2e368f;
 }
 
+/* გადახვევის ზოლის ადგილი ყოველთვის დაცულია: მოკლე და გრძელ გვერდებს შორის მენიუ გვერდზე არ იწევს. */
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   background: var(--color-white);
   color: var(--color-ink);
