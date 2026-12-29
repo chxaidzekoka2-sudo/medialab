@@ -41,6 +41,7 @@ public class SecurityConfig {
 						.requestMatchers("/auth/csrf", "/auth/login", "/auth/register", "/auth/confirm", "/auth/forgot",
 								"/auth/reset").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
+						.requestMatchers("/my/**", "/files").hasAnyRole("UPLOADER", "EDITOR", "ADMIN")
 						.anyRequest().authenticated())
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 				.build();

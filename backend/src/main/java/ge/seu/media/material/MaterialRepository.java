@@ -1,10 +1,12 @@
 package ge.seu.media.material;
 
+import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
 
@@ -36,6 +38,25 @@ public interface MaterialRepository extends Repository<Material, Long> {
 
 	@EntityGraph(attributePaths = "section")
 	Optional<Material> findByPublicId(String publicId);
+
+	// ქვემოთ ორი: მხოლოდ საკუთარი მასალა.
+	@EntityGraph(attributePaths = "section")
+	Page<Material> findByCreatedById(Long userId, Pageable pageable);
+
+	@EntityGraph(attributePaths = "section")
+	Optional<Material> findByPublicIdAndCreatedById(String publicId, Long userId);
+
+	// ჩაკეტვა: ამტვირთავის შესწორება და ადმინის გამოქვეყნება ერთმანეთს ვერ გადაფარავს.
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select m from Material m where m.publicId = :publicId")
+	Optional<Material> findForUpdate(String publicId);
+
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("""
+			select m from Material m
+			where m.createdBy.id = :userId and m.status = ge.seu.media.material.MaterialStatus.PENDING
+			""")
+	List<Material> findPendingForUpdate(long userId);
 
 	Material save(Material material);
 

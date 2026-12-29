@@ -1,5 +1,6 @@
 package ge.seu.media.material;
 
+import ge.seu.media.auth.AccountPrincipal;
 import ge.seu.media.material.dto.AdminMaterialPageResponse;
 import ge.seu.media.material.dto.AdminMaterialResponse;
 import ge.seu.media.material.dto.MaterialRequest;
@@ -7,6 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -39,8 +41,9 @@ public class AdminMaterialController {
 
 	@PostMapping
 	@ResponseStatus(HttpStatus.CREATED)
-	public AdminMaterialResponse create(@Valid @RequestBody MaterialRequest request) {
-		return service.create(request);
+	public AdminMaterialResponse create(@Valid @RequestBody MaterialRequest request,
+			@AuthenticationPrincipal AccountPrincipal admin) {
+		return service.create(request, admin.userId());
 	}
 
 	@PutMapping("/{publicId}")

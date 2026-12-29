@@ -346,6 +346,16 @@
       "lastAdmin": "The last administrator cannot be revoked"
     },
     "requestAgain": "Send request",
-    "requestAgainHint": "You can request a role again. An administrator will review it."
+    "requestAgainHint": "You can request a role again. An administrator will review it.",
+    "toMyMaterials": "My materials"
+  },
+  "panel": {
+    "title": "My materials",
+    "empty": "You have not added any materials yet",
+    "submit": "Submit",
+    "submitTitle": "Submit for approval",
+    "confirmSubmit": "“{title}” will be submitted for approval. You will not be able to change it unless it is returned to you.",
+    "incomplete": "Cannot submit: fill in the description, cover, author and the work itself",
+    "locked": "You cannot change this material now: it has been submitted or already decided on."
   }
 }

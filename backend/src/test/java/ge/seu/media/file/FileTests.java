@@ -44,7 +44,7 @@ class FileTests {
 	}
 
 	private ResultActions upload(byte[] bytes, String kind, String role) throws Exception {
-		return mvc.perform(multipart("/admin/files").file(new MockMultipartFile("file", "../../x.jpg", "image/jpeg", bytes))
+		return mvc.perform(multipart("/files").file(new MockMultipartFile("file", "../../x.jpg", "image/jpeg", bytes))
 				.param("kind", kind).with(user("u").roles(role)).with(csrf()));
 	}
 
@@ -81,6 +81,7 @@ class FileTests {
 		upload(image(1199, 800, "jpg"), "COVER", "ADMIN").andExpect(status().is(422));
 		upload(image(900, 1600, "jpg"), "PHOTO", "ADMIN").andExpect(status().isCreated());
 		upload(new byte[5 * 1024 * 1024 + 1], "COVER", "ADMIN").andExpect(status().is(413));
-		upload(image(1600, 900, "jpg"), "COVER", "UPLOADER").andExpect(status().isForbidden());
+		upload(image(1600, 900, "jpg"), "COVER", "UPLOADER").andExpect(status().isCreated());
+		upload(image(1600, 900, "jpg"), "COVER", "NONE").andExpect(status().isForbidden());
 	}
 }

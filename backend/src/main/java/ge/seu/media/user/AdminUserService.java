@@ -10,6 +10,7 @@ import ge.seu.media.error.EmailDomainException;
 import ge.seu.media.error.EmailTakenException;
 import ge.seu.media.error.LastAdminException;
 import ge.seu.media.error.NotFoundException;
+import ge.seu.media.material.MyMaterialService;
 import ge.seu.media.user.dto.AddUserRequest;
 import ge.seu.media.user.dto.UserPageResponse;
 import ge.seu.media.user.dto.UserResponse;
@@ -31,14 +32,16 @@ public class AdminUserService {
 	private final TokenService tokens;
 	private final LinkSender links;
 	private final AuditService audit;
+	private final MyMaterialService materials;
 
 	public AdminUserService(UserRepository users, EmailDomain domain, TokenService tokens, LinkSender links,
-			AuditService audit) {
+			AuditService audit, MyMaterialService materials) {
 		this.users = users;
 		this.domain = domain;
 		this.tokens = tokens;
 		this.links = links;
 		this.audit = audit;
+		this.materials = materials;
 	}
 
 	@Transactional(readOnly = true)
@@ -82,6 +85,7 @@ public class AdminUserService {
 			throw new LastAdminException();
 		}
 		user.changeState(RoleState.REVOKED);
+		materials.withdrawPending(id);
 		audit.record(adminId, AuditAction.REVOKED, user);
 	}
 

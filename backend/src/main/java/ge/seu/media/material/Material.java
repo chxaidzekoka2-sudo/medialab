@@ -1,5 +1,6 @@
 package ge.seu.media.material;
 
+import ge.seu.media.user.User;
 import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
 import jakarta.persistence.ElementCollection;
@@ -33,6 +34,11 @@ public class Material {
 	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumn(name = "section_code")
 	private Section section;
+
+	// null: მასალა ამ ველის გაჩენამდე დაემატა.
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "created_by")
+	private User createdBy;
 
 	private String title;
 
@@ -80,9 +86,10 @@ public class Material {
 	}
 
 	// ახალი მასალა ყოველთვის მონახაზია. განყოფილება შემდეგ აღარ იცვლება.
-	public Material(String publicId, Section section) {
+	public Material(String publicId, Section section, User createdBy) {
 		this.publicId = publicId;
 		this.section = section;
+		this.createdBy = createdBy;
 		this.status = MaterialStatus.DRAFT;
 	}
 
@@ -121,6 +128,23 @@ public class Material {
 			case FRAME -> !photos.isEmpty();
 		};
 		return work && !title.isBlank() && !description.isBlank() && coverUrl != null && !authors.isEmpty();
+	}
+
+	public boolean isCreatedBy(long userId) {
+		return createdBy != null && createdBy.getId() == userId;
+	}
+
+	// გაგზავნილს და გამოქვეყნებულს დამმატებელი პირდაპირ ვეღარ ცვლის.
+	public boolean isEditableByCreator() {
+		return status == MaterialStatus.DRAFT || status == MaterialStatus.RETURNED;
+	}
+
+	public void submit() {
+		status = MaterialStatus.PENDING;
+	}
+
+	public void withdraw() {
+		status = MaterialStatus.DRAFT;
 	}
 
 	// ხელახლა გამოქვეყნებისას პირველი თარიღი რჩება.

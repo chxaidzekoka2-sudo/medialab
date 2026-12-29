@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getAdminMaterial } from "@/api/materials/admin-detail";
 import { AdminGuard } from "@/components/admin/AdminGuard";
 import { AdminHeading } from "@/components/admin/AdminHeading";
-import { MaterialForm } from "@/components/admin/materials/MaterialForm";
+import { AdminMaterialForm } from "@/components/admin/materials/AdminMaterialForm";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 type Props = PageProps<"/[locale]/admin/materials/[publicId]">;
@@ -19,7 +19,7 @@ async function Content({ params }: { params: Props["params"] }) {
   return (
     <div className="flex flex-col gap-8">
       <AdminHeading title={t("admin.materials.edit")} backHref="/admin/materials" backLabel={t("admin.materials.title")} />
-      <MaterialForm key={item.publicId} item={item} defaultYear={item.academicYear} />
+      <AdminMaterialForm key={item.publicId} item={item} defaultYear={item.academicYear} />
     </div>
   );
 }

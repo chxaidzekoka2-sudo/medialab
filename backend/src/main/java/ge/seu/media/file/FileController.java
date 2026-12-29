@@ -1,5 +1,6 @@
 package ge.seu.media.file;
 
+import ge.seu.media.auth.AccountPrincipal;
 import ge.seu.media.file.dto.UploadResponse;
 import org.springframework.core.io.Resource;
 import org.springframework.http.CacheControl;
@@ -25,8 +26,8 @@ public class FileController {
 		this.service = service;
 	}
 
-	// /admin/** მხოლოდ ADMIN როლისთვისაა (SecurityConfig).
-	@PostMapping("/admin/files")
+	// ატვირთვა მხოლოდ დამტკიცებული როლის მქონეს შეუძლია (SecurityConfig).
+	@PostMapping("/files")
 	@ResponseStatus(HttpStatus.CREATED)
 	public UploadResponse upload(@RequestParam MultipartFile file, @RequestParam FileKind kind) {
 		return new UploadResponse(service.upload(file, kind));
@@ -35,7 +36,8 @@ public class FileController {
 	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf)}")
 	public ResponseEntity<Resource> file(@PathVariable String name, Authentication user) {
 		var admin = user != null && user.getAuthorities().stream().anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
-		var resource = service.open(name, admin);
+		var userId = user != null && user.getPrincipal() instanceof AccountPrincipal me ? me.userId() : null;
+		var resource = service.open(name, userId, admin);
 		return ResponseEntity.ok()
 				.cacheControl(CacheControl.noCache())
 				.contentType(MediaTypeFactory.getMediaType(name).orElse(MediaType.APPLICATION_OCTET_STREAM))

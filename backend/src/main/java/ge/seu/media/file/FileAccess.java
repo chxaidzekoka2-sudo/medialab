@@ -1,0 +1,26 @@
+package ge.seu.media.file;
+
+import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.stereotype.Repository;
+
+// ვის შეუძლია ფაილის ნახვა: გამოქვეყნებულის ყველას, დანარჩენის მხოლოდ მასალის დამმატებელს.
+@Repository
+class FileAccess {
+
+	private final JdbcClient jdbc;
+
+	FileAccess(JdbcClient jdbc) {
+		this.jdbc = jdbc;
+	}
+
+	// userId null-ია, როცა მნახველი შესული არ არის.
+	boolean allows(String url, Long userId) {
+		return jdbc.sql("""
+				select exists (select 1 from material m
+				               where (m.status = 'PUBLISHED' or m.created_by = cast(:user as bigint))
+				                 and (m.cover_url = :url or m.pdf_url = :url
+				                   or exists (select 1 from material_photo p where p.material_id = m.id and p.url = :url)))
+				    or exists (select 1 from news where status = 'PUBLISHED' and image_url = :url)
+				""").param("url", url).param("user", userId).query(Boolean.class).single();
+	}
+}

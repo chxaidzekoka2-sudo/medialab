@@ -21,7 +21,8 @@ export function LoginForm() {
   function done(me: Me) {
     form.current?.reset();
     reset();
-    router.replace(me.role === "ADMIN" && me.state === "ACTIVE" ? "/admin" : "/account");
+    if (me.state !== "ACTIVE") router.replace("/account");
+    else router.replace(me.role === "ADMIN" ? "/admin" : "/panel");
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {

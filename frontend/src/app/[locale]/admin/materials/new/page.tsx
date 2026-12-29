@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { AdminGuard } from "@/components/admin/AdminGuard";
 import { AdminHeading } from "@/components/admin/AdminHeading";
-import { MaterialForm } from "@/components/admin/materials/MaterialForm";
+import { AdminMaterialForm } from "@/components/admin/materials/AdminMaterialForm";
 import { academicYear } from "@/components/material/academicYear";
 
 async function Content() {
@@ -10,7 +10,7 @@ async function Content() {
   return (
     <div className="flex flex-col gap-8">
       <AdminHeading title={t("add")} backHref="/admin/materials" backLabel={t("title")} />
-      <MaterialForm defaultYear={academicYear(new Date())} />
+      <AdminMaterialForm defaultYear={academicYear(new Date())} />
     </div>
   );
 }

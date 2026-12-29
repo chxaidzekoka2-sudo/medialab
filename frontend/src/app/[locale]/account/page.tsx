@@ -36,9 +36,9 @@ async function Account() {
       ) : (
         <RoleRights role={me.role} />
       )}
-      {me.role === "ADMIN" && me.state === "ACTIVE" && (
-        <Link href="/admin" className="text-meta text-navy underline">
-          {t("toPanel")}
+      {me.state === "ACTIVE" && (
+        <Link href={me.role === "ADMIN" ? "/admin" : "/panel"} className="text-meta text-navy underline">
+          {t(me.role === "ADMIN" ? "toPanel" : "toMyMaterials")}
         </Link>
       )}
       <LogoutButton />

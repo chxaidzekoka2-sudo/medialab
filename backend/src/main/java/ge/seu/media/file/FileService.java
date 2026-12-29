@@ -18,13 +18,13 @@ public class FileService {
 	private final FileStorage storage;
 	private final ImageProcessor images;
 	private final PdfCheck pdf;
-	private final PublishedFiles published;
+	private final FileAccess access;
 
-	public FileService(FileStorage storage, ImageProcessor images, PdfCheck pdf, PublishedFiles published) {
+	public FileService(FileStorage storage, ImageProcessor images, PdfCheck pdf, FileAccess access) {
 		this.storage = storage;
 		this.images = images;
 		this.pdf = pdf;
-		this.published = published;
+		this.access = access;
 	}
 
 	public String upload(MultipartFile file, FileKind kind) {
@@ -52,9 +52,9 @@ public class FileService {
 		}
 	}
 
-	// გამოუქვეყნებელი მასალის ფაილი სხვისთვის არ არსებობს.
-	public Resource open(String name, boolean admin) {
-		if (!admin && !published.contains(PREFIX + name)) {
+	// გამოუქვეყნებელი მასალის ფაილი სხვისთვის არ არსებობს. userId null-ია, როცა მნახველი შესული არ არის.
+	public Resource open(String name, Long userId, boolean admin) {
+		if (!admin && !access.allows(PREFIX + name, userId)) {
 			throw new NotFoundException();
 		}
 		return storage.find(name).orElseThrow(NotFoundException::new);

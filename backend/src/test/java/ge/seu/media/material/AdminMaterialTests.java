@@ -10,6 +10,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import ge.seu.media.auth.SignedIn;
+import ge.seu.media.user.Role;
+import ge.seu.media.user.RoleState;
+import ge.seu.media.user.User;
+import ge.seu.media.user.UserRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,8 +37,20 @@ class AdminMaterialTests {
 
 	private static final String AUTHOR = "[{\"firstName\":\"ნინო\",\"lastName\":\"ბერიძე\",\"role\":\"ფოტოგრაფი\"}]";
 
-	private static MockHttpServletRequestBuilder asAdmin(MockHttpServletRequestBuilder request) {
-		return request.with(user("boss").roles("ADMIN")).with(csrf()).contentType(MediaType.APPLICATION_JSON);
+	@Autowired
+	UserRepository users;
+
+	private User boss;
+
+	@BeforeEach
+	void saveBoss() {
+		boss = new User("boss@seu.edu.ge", RoleState.ACTIVE);
+		boss.describe("მთავარი", "ადმინი", Role.ADMIN);
+		users.save(boss);
+	}
+
+	private MockHttpServletRequestBuilder asAdmin(MockHttpServletRequestBuilder request) {
+		return request.with(SignedIn.as(boss)).with(csrf()).contentType(MediaType.APPLICATION_JSON);
 	}
 
 	private static String body(String section, String cover, String authors, String video, String photos) {
