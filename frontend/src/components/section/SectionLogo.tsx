@@ -15,7 +15,7 @@ export function SectionLogo({ code, logoUrl, size }: Props) {
     );
   }
   return (
-    <span className={`flex ${box} shrink-0 items-center justify-center rounded-base bg-indigo text-sky`}>
+    <span className={`flex ${box} shrink-0 items-center justify-center rounded-base bg-indigo text-sky dark:bg-deep`}>
       <SectionIcon code={code} />
     </span>
   );

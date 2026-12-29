@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { MainMenuLoader } from "./MainMenuLoader";
 import { SearchForm } from "./SearchForm";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
   const t = useTranslations("header");
@@ -14,7 +15,9 @@ export function Header() {
       <div className="relative mx-auto max-w-360 px-4 lg:px-20">
         <div className="flex flex-wrap items-center justify-between gap-4 py-5">
           <Link href="/" className="flex items-center gap-3 pr-12 lg:gap-5 lg:pr-0">
-            <Image src="/seu-logo.png" alt="SEU" width={74} height={50} preload />
+            {/* მუქ რეჟიმში ლოგოს თეთრასოიანი ვერსია (უნივერსიტეტის ოფიციალური, მუქი ფონისთვის). */}
+            <Image src="/seu-logo.png" alt="SEU" width={74} height={50} preload className="dark:hidden" />
+            <Image src="/seu-logo-dark.png" alt="SEU" width={74} height={46} className="hidden dark:block" />
             <span className="border-l border-line pl-3 lg:pl-5">
               <span className="block font-heading text-body text-navy">{t("name")}</span>
               <span className="block text-meta text-muted">{t("tagline")}</span>
@@ -25,10 +28,11 @@ export function Header() {
               <SearchForm />
             </Suspense>
             {/* ტელეფონზე ენა მენიუშია, ძებნის ველი მთელ სიგანეზეა. */}
-            <div className="hidden lg:block">
+            <div className="hidden items-center gap-2 lg:flex">
               <Suspense>
                 <LanguageSwitch />
               </Suspense>
+              <ThemeToggle />
             </div>
           </div>
         </div>

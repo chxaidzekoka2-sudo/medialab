@@ -16,7 +16,7 @@ export function Cover({ image, badge, sizes, badgeSide = "left", preload, square
       {image && <Image src={image} alt="" fill sizes={sizes} preload={preload} unoptimized={image.startsWith("https://")} className="object-cover" />}
       {badge && (
         <span
-          className={`absolute flex items-center gap-1.5 rounded-base bg-navy px-2 py-1 text-eyebrow font-bold text-white ${
+          className={`absolute flex items-center gap-1.5 rounded-base bg-deep px-2 py-1 text-eyebrow font-bold text-on-deep ${
             badgeSide === "left" ? "bottom-3 left-3" : "right-1.5 bottom-1.5"
           }`}
         >

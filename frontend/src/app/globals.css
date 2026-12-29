@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* მუქი რეჟიმი: <html data-theme="dark">. dark: მხოლოდ იქ, სადაც ფერის შეცვლა საკმარისი არ არის (ლოგო). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* თემა. წყარო: ბრენდბუქი (გვ. 12, 14) და PUB-001 (1440px).
    კომპონენტში მხოლოდ ეს სახელები გამოიყენება, ფერის კოდი არ იწერება. */
 @theme {
@@ -19,6 +22,10 @@
   --color-line: #e2e3e7;
   --color-field: #c9ced2;
   --color-surface: #e7ecf2;
+
+  /* მუქი ბლოკი და მასზე ტექსტი (ნიშნები, მინიშნება, ზოლი მთავარზე, ფოტოების ფანჯარა) */
+  --color-deep: #042352;
+  --color-on-deep: #ffffff;
 
   /* შრიფტი */
   --font-sans: var(--font-firago), sans-serif;
@@ -48,6 +55,22 @@
   --radius-*: initial;
   --radius-base: 0.25rem;
   --container-page: 80rem;
+}
+
+/* მუქი რეჟიმი: შავი არ გამოიყენება, საფუძველი ბრენდის ლურჯია (navy, indigo).
+   სახელები იგივე რჩება, იცვლება მნიშვნელობა: ფონი (white) ლურჯი ხდება, სათაური (navy) თეთრი. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-white: #042352;
+  --color-navy: #ffffff;
+  --color-ink: #e7ecf2;
+  --color-muted: #a9b6ca;
+  --color-placeholder: #8a98b0;
+  --color-line: #1c3a6b;
+  --color-field: #3b5687;
+  --color-surface: #0c2d61;
+  --color-indigo: #6fcce0;
+  --color-deep: #2e368f;
 }
 
 body {

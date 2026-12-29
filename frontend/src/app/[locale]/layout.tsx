@@ -8,6 +8,7 @@ import { AudioPlayerProvider } from "@/components/audio/AudioPlayerProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { QueryProvider } from "@/components/layout/QueryProvider";
+import { ThemeScript } from "@/components/layout/ThemeScript";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -44,7 +45,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
 
   return (
     // lang="ka" ენის სტანდარტული კოდია ბრაუზერისთვის; მისამართში ენა არის /ge.
-    <html lang={locale === "ge" ? "ka" : locale} className={`${firago.variable} ${banner.variable} antialiased`}>
+    <html
+      lang={locale === "ge" ? "ka" : locale}
+      className={`${firago.variable} ${banner.variable} antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+    >
+      <head>
+        <ThemeScript />
+      </head>
       <body>
         {/* MUI ხატულების სტილები სერვერზე სწორად ჩაისვას */}
         <AppRouterCacheProvider>

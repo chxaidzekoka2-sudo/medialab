@@ -27,7 +27,7 @@ export function Modal({ open, title, closeLabel, onClose, children }: Props) {
       ref={ref}
       onClose={onClose}
       aria-labelledby={titleId}
-      className="m-auto w-full max-w-md rounded-base bg-white p-6 text-ink backdrop:bg-navy/60"
+      className="m-auto w-full max-w-md rounded-base bg-white p-6 text-ink backdrop:bg-deep/60"
     >
       <div className="mb-4 flex items-start justify-between gap-4">
         <h2 id={titleId} className="font-heading text-card text-navy">

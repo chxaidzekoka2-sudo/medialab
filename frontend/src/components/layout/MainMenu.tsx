@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useActiveSection } from "./activeSection";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 import type { SectionView } from "@/components/section/sectionInfo";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -73,8 +74,9 @@ export function MainMenu({ sections, stories }: { sections: SectionView[]; stori
             </Link>
           </li>
         ))}
-        <li className="pt-3 lg:hidden">
+        <li className="flex items-center justify-between pt-3 lg:hidden">
           <LanguageSwitch />
+          <ThemeToggle />
         </li>
       </ul>
     </nav>

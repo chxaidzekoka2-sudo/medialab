@@ -20,7 +20,7 @@ export function InfoTip({ label, text }: { label: string; text: string }) {
       <span
         id={id}
         role="tooltip"
-        className="invisible absolute top-full left-0 z-10 mt-1 w-64 rounded-base bg-navy p-3 text-meta text-white group-focus-within:visible group-hover:visible"
+        className="invisible absolute top-full left-0 z-10 mt-1 w-64 rounded-base bg-deep p-3 text-meta text-on-deep group-focus-within:visible group-hover:visible"
       >
         {text}
       </span>

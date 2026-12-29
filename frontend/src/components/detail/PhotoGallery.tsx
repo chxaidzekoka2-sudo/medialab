@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { StateMessage } from "@/components/ui/StateMessage";
 
-const control = "absolute flex size-12 cursor-pointer items-center justify-center rounded-base bg-navy text-white";
+const control = "absolute flex size-12 cursor-pointer items-center justify-center rounded-base bg-deep text-on-deep";
 
 export function PhotoGallery({ photos }: { photos: string[] }) {
   const t = useTranslations("photo");
@@ -54,7 +54,7 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
         onClose={() => setCurrent(null)}
         onKeyDown={onKeyDown}
         aria-label={t("viewer")}
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-navy"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-deep"
       >
         {current !== null && (
           <div className="relative size-full">
@@ -68,7 +68,7 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
             <button type="button" onClick={() => step(1)} aria-label={t("next")} className={`${control} top-1/2 right-3 -translate-y-1/2`}>
               <ChevronRightIcon />
             </button>
-            <p aria-live="polite" className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-base bg-navy px-3 py-1 text-meta text-white">
+            <p aria-live="polite" className="absolute bottom-3 left-1/2 -translate-x-1/2 rounded-base bg-deep px-3 py-1 text-meta text-on-deep">
               {current + 1} / {photos.length}
             </p>
           </div>

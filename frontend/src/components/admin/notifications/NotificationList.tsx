@@ -54,7 +54,7 @@ export function NotificationList({ firstPage }: { firstPage: NotificationPage })
         {data.items.map((n) => (
           <li key={n.id} className="flex flex-col gap-1 border-b border-line py-4">
             <p className="text-body font-bold text-ink">
-              {unread.has(n.id) && <span className="mr-2 rounded-base bg-gold px-2 py-0.5 text-eyebrow text-navy">{t("new")}</span>}
+              {unread.has(n.id) && <span className="mr-2 rounded-base bg-gold px-2 py-0.5 text-eyebrow text-deep">{t("new")}</span>}
               {t(`actions.${n.action}`)}
             </p>
             {hrefFor(n) ? (
