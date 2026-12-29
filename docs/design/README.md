@@ -28,7 +28,7 @@
 
 შრიფტები (`frontend/src/app/fonts/`): სათაურები BPG Banner Caps (`font-heading`), ტექსტი FiraGO (`font-sans`, ლიცენზია OFL). `№` BPG-ში არ არის და FiraGO-თი ჩანს. PUB-001-ზე სათაურებიც FiraGO-თია; გადაწყვეტილებით ბრენდბუქს მივყვებით.
 
-ლოგო: `frontend/public/seu-logo.png` დროებითია, ბრენდბუქის მე-2 გვერდიდან ამოჭრილი, თეთრი ფონით (მუქ ფონზე არ გამოდგება).
+ლოგო: `frontend/public/seu-logo.svg` (ღია ფონი) და `seu-logo-dark.svg` (მუქი ფონი, ლურჯი ასოები თეთრია). ოფიციალური სურათიდან გადახაზულია და დროებითია: უნივერსიტეტის ორიგინალი ვექტორი თუ მოვა, იგივე სახელით ჩაანაცვლე. ბრაუზერის ჩანართის იკონი: `frontend/src/app/icon.svg`, `favicon.ico`, `apple-icon.png`.
 
 ბრენდის ფერები ბრენდბუქიდანაა. ნეიტრალური ფერები და ზომები PUB-001-ის სურათიდან გაზომილია (±1px).
 
@@ -57,7 +57,7 @@
 | საიტის ქვედა ნაწილი (footer) | `frontend/src/components/layout/Footer.tsx` (დიზაინში არ არის: ზედა ზოლის ხაზი `border-line`, ტექსტი `text-meta`, ბმულები `text-navy`) |
 | განყოფილებების მართვა (TD-2.19, TD-8.17) | ადმინი: `frontend/src/app/[locale]/admin/sections/`; ლოგო: `frontend/src/components/section/SectionLogo.tsx` (ლოგოს გარეშე ძველი ხატულა ჩანს `bg-indigo text-sky`) |
 | Google-ით შესვლა (TD-2.7, TD-18.3) | ღილაკი: `frontend/src/components/auth/GoogleButton.tsx` (საერთო Button); დასრულება: `frontend/src/app/[locale]/register/google/` |
-| მუქი რეჟიმი | ფერები: `frontend/src/app/globals.css` (`[data-theme="dark"]`: იგივე სახელები, ბრენდის ლურჯზე; შავი არ გამოიყენება); ღილაკი: `frontend/src/components/layout/ThemeToggle.tsx`; ლოგო მუქი ფონისთვის: `frontend/public/seu-logo-dark.png`. ახალი სახელები: `deep`, `on-deep` (მუქი ბლოკი და მასზე ტექსტი) |
+| მუქი რეჟიმი | ფერები: `frontend/src/app/globals.css` (`[data-theme="dark"]`: იგივე სახელები, ბრენდის ლურჯზე; შავი არ გამოიყენება); ღილაკი: `frontend/src/components/layout/ThemeToggle.tsx`; ლოგო მუქი ფონისთვის: `frontend/public/seu-logo-dark.svg`. ახალი სახელები: `deep`, `on-deep` (მუქი ბლოკი და მასზე ტექსტი) |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |

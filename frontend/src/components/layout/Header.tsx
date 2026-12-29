@@ -15,9 +15,9 @@ export function Header() {
       <div className="relative mx-auto max-w-360 px-4 lg:px-20">
         <div className="flex flex-wrap items-center justify-between gap-4 py-5">
           <Link href="/" className="flex items-center gap-3 pr-12 lg:gap-5 lg:pr-0">
-            {/* მუქ რეჟიმში ლოგოს თეთრასოიანი ვერსია (უნივერსიტეტის ოფიციალური, მუქი ფონისთვის). */}
-            <Image src="/seu-logo.png" alt="SEU" width={74} height={50} preload className="dark:hidden" />
-            <Image src="/seu-logo-dark.png" alt="SEU" width={74} height={46} className="hidden dark:block" />
+            {/* ლოგო SVG-ია (ოფიციალური სურათიდან გადახაზული); მუქ რეჟიმში ლურჯი ასოები თეთრია. */}
+            <Image src="/seu-logo.svg" alt="SEU" width={72} height={44} preload className="dark:hidden" />
+            <Image src="/seu-logo-dark.svg" alt="SEU" width={72} height={44} className="hidden dark:block" />
             <span className="border-l border-line pl-3 lg:pl-5">
               <span className="block font-heading text-body text-navy">{t("name")}</span>
               <span className="block text-meta text-muted">{t("tagline")}</span>
