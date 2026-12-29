@@ -3,10 +3,11 @@
 import CloseIcon from '@mui/icons-material/Close';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useActiveSection } from "./activeSection";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
+import { slidingLineClass, useSlidingLine } from "./useSlidingLine";
 import type { SectionView } from "@/components/section/sectionInfo";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -32,34 +33,10 @@ export function MainMenu({ sections, stories }: { sections: SectionView[]; stori
     setPending(null);
   }
 
-  const ulRef = useRef<HTMLUListElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
-  const selectedKey = pending ?? `${pathname}|${activeSection ?? ""}`;
-
   // კომპიუტერზე ოქროსფერი ხაზი ერთია და მონიშნულ პუნქტზე გადაცურავს.
-  useLayoutEffect(() => {
-    const ul = ulRef.current;
-    const bar = barRef.current;
-    if (!ul || !bar) return;
-    const place = () => {
-      const link = ul.querySelector<HTMLElement>('[data-selected="true"]');
-      if (!link) {
-        bar.style.opacity = "0";
-        return;
-      }
-      if (link.offsetWidth === 0) return; // მენიუ ჯერ არ ჩანს
-      const left = link.getBoundingClientRect().left - ul.getBoundingClientRect().left;
-      bar.style.opacity = "1";
-      bar.style.width = `${link.offsetWidth}px`;
-      bar.style.transform = `translateX(${left}px)`;
-      // პირველად ადგილზე დგება გადაცურების გარეშე, შემდეგ კი გადაცურავს.
-      if (!bar.dataset.ready) requestAnimationFrame(() => (bar.dataset.ready = "true"));
-    };
-    place();
-    const observer = new ResizeObserver(place);
-    observer.observe(ul);
-    return () => observer.disconnect();
-  }, [selectedKey, sections]);
+  const { containerRef: ulRef, lineRef: barRef } = useSlidingLine<HTMLUListElement>(
+    pending ?? `${pathname}|${activeSection ?? ""}`,
+  );
 
   const item = (href: string, inside = false) => {
     const selected = pending !== null ? pending === href : pathname === href || inside;
@@ -127,7 +104,7 @@ export function MainMenu({ sections, stories }: { sections: SectionView[]; stori
         <span
           ref={barRef}
           aria-hidden
-          className="pointer-events-none absolute bottom-0 left-0 hidden h-0.5 bg-gold opacity-0 lg:block data-ready:transition-[transform,width,opacity] data-ready:duration-300 data-ready:ease-out motion-reduce:transition-none"
+          className={`${slidingLineClass} hidden lg:block`}
         />
       </ul>
     </nav>
