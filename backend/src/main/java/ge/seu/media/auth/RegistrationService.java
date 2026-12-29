@@ -1,5 +1,7 @@
 package ge.seu.media.auth;
 
+import ge.seu.media.audit.AuditAction;
+import ge.seu.media.audit.AuditService;
 import ge.seu.media.auth.dto.RegisterRequest;
 import ge.seu.media.error.EmailDomainException;
 import ge.seu.media.user.EmailDomain;
@@ -20,15 +22,17 @@ public class RegistrationService {
 	private final TokenService tokens;
 	private final LinkSender links;
 	private final RateLimiter limiter;
+	private final AuditService audit;
 
 	public RegistrationService(UserRepository users, EmailDomain domain, Passwords passwords, TokenService tokens,
-			LinkSender links, RateLimiter limiter) {
+			LinkSender links, RateLimiter limiter, AuditService audit) {
 		this.users = users;
 		this.domain = domain;
 		this.passwords = passwords;
 		this.tokens = tokens;
 		this.links = links;
 		this.limiter = limiter;
+		this.audit = audit;
 	}
 
 	// პასუხი ყოველთვის ერთნაირია: არ ვამხელთ, უკვე რეგისტრირებულია თუ არა მეილი.
@@ -63,6 +67,9 @@ public class RegistrationService {
 			throw new BadCredentialsException("wrong password");
 		}
 		found.use();
-		user.confirmEmail();
+		if (user.getRoleState() == RoleState.UNCONFIRMED) {
+			user.confirmEmail();
+			audit.record(user.getId(), AuditAction.REQUESTED, user);
+		}
 	}
 }

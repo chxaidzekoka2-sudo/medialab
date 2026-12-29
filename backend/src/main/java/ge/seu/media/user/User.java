@@ -79,9 +79,7 @@ public class User {
 
 	// მეილის დადასტურების შემდეგ მომხმარებელი ადმინის რიგში დგება.
 	public void confirmEmail() {
-		if (roleState == RoleState.UNCONFIRMED) {
-			roleState = RoleState.REQUESTED;
-		}
+		roleState = RoleState.REQUESTED;
 	}
 
 	public Long getId() {

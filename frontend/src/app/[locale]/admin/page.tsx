@@ -22,6 +22,7 @@ async function Home() {
         {[
           { href: "/admin/requests", label: t("requests.title") },
           { href: "/admin/users", label: t("users.title") },
+          { href: "/admin/history", label: t("history.title") },
           { href: "/admin/materials", label: t("materials.title") },
           { href: "/admin/news", label: t("news.title") },
           { href: "/admin/pages/about", label: nav("about") },

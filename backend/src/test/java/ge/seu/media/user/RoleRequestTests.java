@@ -9,6 +9,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import ge.seu.media.auth.SignedIn;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,6 +32,14 @@ class RoleRequestTests {
 	@Autowired
 	UserRepository users;
 
+	private User boss;
+
+	@BeforeEach
+	void saveBoss() {
+		boss = save("boss@seu.edu.ge", RoleState.ACTIVE);
+		boss.describe("მთავარი", "ადმინი", Role.ADMIN);
+	}
+
 	private User save(String email, RoleState state) {
 		var created = new User(email, state);
 		created.describe("ნინო", "ბერიძე", Role.EDITOR);
@@ -38,7 +48,7 @@ class RoleRequestTests {
 
 	private ResultActions decide(User target, String decision) throws Exception {
 		return mvc.perform(post("/admin/role-requests/" + target.getId() + "/" + decision)
-				.with(user("boss").roles("ADMIN")).with(csrf()));
+				.with(SignedIn.as(boss)).with(csrf()));
 	}
 
 	@Test
@@ -47,7 +57,7 @@ class RoleRequestTests {
 		save("unconfirmed@seu.edu.ge", RoleState.UNCONFIRMED);
 		save("active@seu.edu.ge", RoleState.ACTIVE);
 
-		mvc.perform(get("/admin/role-requests").with(user("boss").roles("ADMIN")))
+		mvc.perform(get("/admin/role-requests").with(SignedIn.as(boss)))
 				.andExpect(jsonPath("$.items[*].email", contains("waiting@seu.edu.ge")))
 				.andExpect(jsonPath("$.items[0].passwordHash").doesNotExist());
 	}
@@ -63,7 +73,7 @@ class RoleRequestTests {
 		decide(first, "reject").andExpect(status().isConflict());
 		decide(second, "approve").andExpect(status().isConflict());
 		decide(unconfirmed, "approve").andExpect(status().isConflict());
-		mvc.perform(post("/admin/role-requests/999999999/approve").with(user("boss").roles("ADMIN")).with(csrf()))
+		mvc.perform(post("/admin/role-requests/999999999/approve").with(SignedIn.as(boss)).with(csrf()))
 				.andExpect(status().isNotFound());
 
 		assertEquals(RoleState.ACTIVE, first.getRoleState());

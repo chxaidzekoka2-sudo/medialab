@@ -263,6 +263,23 @@
       },
       "empty": "There are no users yet",
       "error": "Could not load the users"
+    },
+    "history": {
+      "title": "Role history",
+      "user": "User",
+      "action": "Action",
+      "actor": "Done by",
+      "system": "System",
+      "actions": {
+        "REQUESTED": "Requested a role",
+        "APPROVED": "Request approved",
+        "REJECTED": "Request rejected",
+        "ADDED": "Added",
+        "REVOKED": "Rights revoked",
+        "RESTORED": "Rights restored"
+      },
+      "empty": "The history is empty",
+      "error": "Could not load the history"
     }
   },
   "auth": {
@@ -327,6 +344,8 @@
       "failed": "Something went wrong, please try again",
       "taken": "This email is already registered. Look in “Users” or “Requests”.",
       "lastAdmin": "The last administrator cannot be revoked"
-    }
+    },
+    "requestAgain": "Send request",
+    "requestAgainHint": "You can request a role again. An administrator will review it."
   }
 }

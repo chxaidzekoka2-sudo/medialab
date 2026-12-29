@@ -1,5 +1,7 @@
 package ge.seu.media.user;
 
+import ge.seu.media.audit.AuditAction;
+import ge.seu.media.audit.AuditService;
 import ge.seu.media.auth.LinkSender;
 import ge.seu.media.auth.TokenKind;
 import ge.seu.media.auth.TokenService;
@@ -28,12 +30,15 @@ public class AdminUserService {
 	private final EmailDomain domain;
 	private final TokenService tokens;
 	private final LinkSender links;
+	private final AuditService audit;
 
-	public AdminUserService(UserRepository users, EmailDomain domain, TokenService tokens, LinkSender links) {
+	public AdminUserService(UserRepository users, EmailDomain domain, TokenService tokens, LinkSender links,
+			AuditService audit) {
 		this.users = users;
 		this.domain = domain;
 		this.tokens = tokens;
 		this.links = links;
+		this.audit = audit;
 	}
 
 	@Transactional(readOnly = true)
@@ -48,7 +53,7 @@ public class AdminUserService {
 
 	// დამტკიცება არ სჭირდება; პაროლს მომხმარებელი მეილზე მიღებული ბმულით აყენებს.
 	@Transactional
-	public void add(AddUserRequest request) {
+	public void add(AddUserRequest request, long adminId) {
 		var email = EmailDomain.normalize(request.email());
 		if (!domain.allows(email)) {
 			throw new EmailDomainException();
@@ -62,11 +67,12 @@ public class AdminUserService {
 		user.changePassword(null);
 		user.changeState(RoleState.ACTIVE);
 		users.save(user);
+		audit.record(adminId, AuditAction.ADDED, user);
 		links.sendInvitation(user, tokens.issue(user, TokenKind.RESET));
 	}
 
 	@Transactional
-	public void revoke(long id) {
+	public void revoke(long id, long adminId) {
 		var admins = users.findActiveAdminsForUpdate();
 		var user = find(id);
 		if (user.getRoleState() != RoleState.ACTIVE) {
@@ -76,16 +82,18 @@ public class AdminUserService {
 			throw new LastAdminException();
 		}
 		user.changeState(RoleState.REVOKED);
+		audit.record(adminId, AuditAction.REVOKED, user);
 	}
 
 	// უარყოფილს ან გაუქმებულს თავისი როლი უბრუნდება.
 	@Transactional
-	public void restore(long id) {
+	public void restore(long id, long adminId) {
 		var user = find(id);
 		if (user.getRoleState() != RoleState.REJECTED && user.getRoleState() != RoleState.REVOKED) {
 			throw new ConflictException();
 		}
 		user.changeState(RoleState.ACTIVE);
+		audit.record(adminId, AuditAction.RESTORED, user);
 	}
 
 	private User find(long id) {

@@ -14,6 +14,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import ge.seu.media.auth.LinkSender;
+import ge.seu.media.auth.SignedIn;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +26,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
+import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.transaction.annotation.Transactional;
 
 @SpringBootTest
@@ -41,6 +44,13 @@ class AdminUserTests {
 	@MockitoBean
 	LinkSender links;
 
+	private User boss;
+
+	@BeforeEach
+	void saveBoss() {
+		boss = save("boss@seu.edu.ge", Role.ADMIN, RoleState.ACTIVE);
+	}
+
 	private User save(String email, Role role, RoleState state) {
 		var created = new User(email, state);
 		created.describe("ნინო", "ბერიძე", role);
@@ -50,11 +60,11 @@ class AdminUserTests {
 
 	private ResultActions act(User target, String action) throws Exception {
 		return mvc.perform(post("/admin/users/" + target.getId() + "/" + action)
-				.with(user("boss").roles("ADMIN")).with(csrf()));
+				.with(SignedIn.as(boss)).with(csrf()));
 	}
 
-	private ResultActions add(String email, String as) throws Exception {
-		return mvc.perform(post("/admin/users").with(user("boss").roles(as)).with(csrf())
+	private ResultActions add(String email, RequestPostProcessor as) throws Exception {
+		return mvc.perform(post("/admin/users").with(as).with(csrf())
 				.contentType(MediaType.APPLICATION_JSON).content("""
 						{"firstName":"გიო","lastName":"კაპანაძე","email":"%s","role":"EDITOR"}
 						""".formatted(email)));
@@ -62,7 +72,7 @@ class AdminUserTests {
 
 	@Test
 	void addedUserIsActiveAndSetsPasswordByLink() throws Exception {
-		add("New@seu.edu.ge", "ADMIN").andExpect(status().isCreated());
+		add("New@seu.edu.ge", SignedIn.as(boss)).andExpect(status().isCreated());
 
 		var added = users.findByEmail("new@seu.edu.ge").orElseThrow();
 		assertEquals(RoleState.ACTIVE, added.getRoleState());
@@ -81,9 +91,9 @@ class AdminUserTests {
 	void wrongDomainAndExistingAccountAreRefused() throws Exception {
 		var rejected = save("rejected@seu.edu.ge", Role.UPLOADER, RoleState.REJECTED);
 
-		add("a@gmail.com", "ADMIN").andExpect(status().isBadRequest())
+		add("a@gmail.com", SignedIn.as(boss)).andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.code").value("EMAIL_DOMAIN"));
-		add("rejected@seu.edu.ge", "ADMIN").andExpect(status().isConflict())
+		add("rejected@seu.edu.ge", SignedIn.as(boss)).andExpect(status().isConflict())
 				.andExpect(jsonPath("$.code").value("EMAIL_TAKEN"));
 
 		assertEquals(Role.UPLOADER, rejected.getRole());
@@ -94,7 +104,7 @@ class AdminUserTests {
 	void addingUnconfirmedAccountDropsItsPassword() throws Exception {
 		var unconfirmed = save("early@seu.edu.ge", Role.ADMIN, RoleState.UNCONFIRMED);
 
-		add("early@seu.edu.ge", "ADMIN").andExpect(status().isCreated());
+		add("early@seu.edu.ge", SignedIn.as(boss)).andExpect(status().isCreated());
 
 		assertNull(unconfirmed.getPasswordHash());
 		assertEquals(Role.EDITOR, unconfirmed.getRole());
@@ -106,8 +116,8 @@ class AdminUserTests {
 		var rejected = save("rejected@seu.edu.ge", Role.UPLOADER, RoleState.REJECTED);
 		var waiting = save("waiting@seu.edu.ge", Role.UPLOADER, RoleState.REQUESTED);
 
-		mvc.perform(get("/admin/users").with(user("boss").roles("ADMIN")))
-				.andExpect(jsonPath("$.items[*].email", containsInAnyOrder("active@seu.edu.ge", "rejected@seu.edu.ge")));
+		mvc.perform(get("/admin/users").with(SignedIn.as(boss)))
+				.andExpect(jsonPath("$.items[*].email", containsInAnyOrder("boss@seu.edu.ge", "active@seu.edu.ge", "rejected@seu.edu.ge")));
 
 		act(active, "restore").andExpect(status().isConflict());
 		act(active, "revoke").andExpect(status().isNoContent());
@@ -124,12 +134,11 @@ class AdminUserTests {
 
 	@Test
 	void lastAdminCannotBeRevoked() throws Exception {
-		var first = save("first@seu.edu.ge", Role.ADMIN, RoleState.ACTIVE);
 		var second = save("second@seu.edu.ge", Role.ADMIN, RoleState.ACTIVE);
 
-		act(first, "revoke").andExpect(status().isNoContent());
-		act(second, "revoke").andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("LAST_ADMIN"));
-		assertEquals(RoleState.ACTIVE, second.getRoleState());
+		act(second, "revoke").andExpect(status().isNoContent());
+		act(boss, "revoke").andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("LAST_ADMIN"));
+		assertEquals(RoleState.ACTIVE, boss.getRoleState());
 	}
 
 	@Test
@@ -138,7 +147,7 @@ class AdminUserTests {
 
 		for (var role : new String[] { "EDITOR", "UPLOADER" }) {
 			mvc.perform(get("/admin/users").with(user("someone").roles(role))).andExpect(status().isForbidden());
-			add("new@seu.edu.ge", role).andExpect(status().isForbidden());
+			add("new@seu.edu.ge", user("someone").roles(role)).andExpect(status().isForbidden());
 			mvc.perform(post("/admin/users/" + active.getId() + "/revoke").with(user("someone").roles(role)).with(csrf()))
 					.andExpect(status().isForbidden());
 		}

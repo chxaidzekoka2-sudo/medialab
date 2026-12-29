@@ -1,5 +1,7 @@
 package ge.seu.media.user;
 
+import ge.seu.media.audit.AuditAction;
+import ge.seu.media.audit.AuditService;
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.NotFoundException;
 import ge.seu.media.user.dto.RoleRequestPageResponse;
@@ -15,9 +17,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class RoleRequestService {
 
 	private final UserRepository users;
+	private final AuditService audit;
 
-	public RoleRequestService(UserRepository users) {
+	public RoleRequestService(UserRepository users, AuditService audit) {
 		this.users = users;
+		this.audit = audit;
 	}
 
 	// ძველი მოთხოვნა პირველია.
@@ -31,20 +35,33 @@ public class RoleRequestService {
 	}
 
 	@Transactional
-	public void approve(long id) {
-		decide(id, RoleState.ACTIVE);
+	public void approve(long id, long adminId) {
+		decide(id, RoleState.ACTIVE, AuditAction.APPROVED, adminId);
 	}
 
 	@Transactional
-	public void reject(long id) {
-		decide(id, RoleState.REJECTED);
+	public void reject(long id, long adminId) {
+		decide(id, RoleState.REJECTED, AuditAction.REJECTED, adminId);
 	}
 
-	private void decide(long id, RoleState decision) {
+	// როლი თავიდან აირჩევა და ისევ ადმინის დამტკიცებას ელოდება.
+	@Transactional
+	public void requestAgain(long userId, Role role) {
+		var user = users.findForUpdate(userId).orElseThrow(NotFoundException::new);
+		if (user.getRoleState() != RoleState.REJECTED && user.getRoleState() != RoleState.REVOKED) {
+			throw new ConflictException();
+		}
+		user.describe(user.getFirstName(), user.getLastName(), role);
+		user.changeState(RoleState.REQUESTED);
+		audit.record(userId, AuditAction.REQUESTED, user);
+	}
+
+	private void decide(long id, RoleState decision, AuditAction action, long adminId) {
 		var user = users.findForUpdate(id).orElseThrow(NotFoundException::new);
 		if (user.getRoleState() != RoleState.REQUESTED) {
 			throw new ConflictException();
 		}
 		user.changeState(decision);
+		audit.record(adminId, action, user);
 	}
 }

@@ -1,5 +1,7 @@
 package ge.seu.media.auth;
 
+import ge.seu.media.audit.AuditAction;
+import ge.seu.media.audit.AuditService;
 import ge.seu.media.user.EmailDomain;
 import ge.seu.media.user.Role;
 import ge.seu.media.user.RoleState;
@@ -24,17 +26,19 @@ public class FirstAdmin implements ApplicationRunner {
 	private final Passwords passwords;
 	private final TokenService tokens;
 	private final LinkSender links;
+	private final AuditService audit;
 	private final String email;
 	private final String password;
 
 	public FirstAdmin(UserRepository users, EmailDomain domain, Passwords passwords, TokenService tokens,
-			LinkSender links, @Value("${app.first-admin.email}") String email,
+			LinkSender links, AuditService audit, @Value("${app.first-admin.email}") String email,
 			@Value("${app.first-admin.password}") String password) {
 		this.users = users;
 		this.domain = domain;
 		this.passwords = passwords;
 		this.tokens = tokens;
 		this.links = links;
+		this.audit = audit;
 		this.email = EmailDomain.normalize(email);
 		this.password = password;
 	}
@@ -54,6 +58,7 @@ public class FirstAdmin implements ApplicationRunner {
 		// ADMIN_PASSWORD-ის გარეშე პაროლი ბმულით დაყენდება.
 		user.changePassword(password.isEmpty() ? null : passwords.hash(password));
 		users.save(user);
+		audit.recordSystem(AuditAction.ADDED, user);
 		if (password.isEmpty()) {
 			links.sendReset(user, tokens.issue(user, TokenKind.RESET));
 		}

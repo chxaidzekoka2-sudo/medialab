@@ -2,7 +2,10 @@ package ge.seu.media.auth;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
+import ge.seu.media.audit.AuditRepository;
+import ge.seu.media.audit.AuditService;
 import ge.seu.media.user.Role;
 import ge.seu.media.user.RoleState;
 import ge.seu.media.user.UserRepository;
@@ -33,6 +36,12 @@ class FirstAdminTests {
 	@Autowired
 	LinkSender links;
 
+	@Autowired
+	AuditService audit;
+
+	@Autowired
+	AuditRepository entries;
+
 	@BeforeTransaction
 	void emptyUsers() {
 		assertEquals(0, users.count());
@@ -40,14 +49,16 @@ class FirstAdminTests {
 
 	@Test
 	void createsActiveAdminOnce() {
-		var first = new FirstAdmin(users, domain, passwords, tokens, links, "Admin@seu.edu.ge", "first-password");
+		var first = new FirstAdmin(users, domain, passwords, tokens, links, audit, "Admin@seu.edu.ge", "first-password");
 		first.run(null);
-		new FirstAdmin(users, domain, passwords, tokens, links, "other@seu.edu.ge", "first-password").run(null);
+		new FirstAdmin(users, domain, passwords, tokens, links, audit, "other@seu.edu.ge", "first-password").run(null);
 
 		var admin = users.findByEmail("admin@seu.edu.ge").orElseThrow();
 		assertEquals(Role.ADMIN, admin.getRole());
 		assertEquals(RoleState.ACTIVE, admin.getRoleState());
 		assertNotNull(admin.getPasswordHash());
 		assertEquals(1, users.count());
+		// ისტორიაში სისტემის სახელით იწერება.
+		assertNull(entries.findAll().getFirst().getActor());
 	}
 }

@@ -11,6 +11,12 @@ export function formatDate(iso: string) {
   return dateFormat.format(new Date(iso)).replaceAll("/", ".");
 }
 
+const timeFormat = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tbilisi", hour: "2-digit", minute: "2-digit" });
+
+export function formatDateTime(iso: string) {
+  return `${formatDate(iso)}, ${timeFormat.format(new Date(iso))}`;
+}
+
 // „12 დეკემბერი 2026“. მხოლოდ სერვერზე გამოიყენება.
 export function formatLongDate(iso: string, locale: string) {
   return new Intl.DateTimeFormat(locale === "ge" ? "ka-GE" : "en-GB", {

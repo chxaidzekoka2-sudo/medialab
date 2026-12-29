@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { getMe } from "@/api/auth/me";
 import { AuthPanel } from "@/components/auth/AuthPanel";
 import { LogoutButton } from "@/components/auth/LogoutButton";
+import { RequestAgainForm } from "@/components/auth/RequestAgainForm";
 import { RoleRights } from "@/components/auth/RoleRights";
 import { StateMessage } from "@/components/ui/StateMessage";
 import { Link, redirect } from "@/i18n/navigation";
@@ -30,7 +31,11 @@ async function Account() {
         <p>{t(`roles.${me.role}`)}</p>
       </div>
       <p className="text-lead text-navy">{t(`states.${me.state}`)}</p>
-      {me.state !== "REJECTED" && me.state !== "REVOKED" && <RoleRights role={me.role} />}
+      {me.state === "REJECTED" || me.state === "REVOKED" ? (
+        <RequestAgainForm lastRole={me.role} />
+      ) : (
+        <RoleRights role={me.role} />
+      )}
       {me.role === "ADMIN" && me.state === "ACTIVE" && (
         <Link href="/admin" className="text-meta text-navy underline">
           {t("toPanel")}
