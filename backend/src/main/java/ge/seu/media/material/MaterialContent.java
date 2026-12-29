@@ -117,7 +117,7 @@ public abstract class MaterialContent {
 	private List<List<Object>> authorKeys() {
 		return getAuthors().stream()
 				.map(a -> List.<Object>of(a.getAuthor().getFirstName(), a.getAuthor().getLastName(),
-						a.getRole(), a.isSupervisor())).toList();
+						String.valueOf(a.getAuthor().getEmail()), a.getRole(), a.isSupervisor())).toList();
 	}
 
 	public String getTitle() {

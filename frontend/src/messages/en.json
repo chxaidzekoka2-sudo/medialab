@@ -83,7 +83,7 @@
   "search": {
     "title": "Search results: “{query}”",
     "heading": "Search",
-    "count": "{count} works from all four sections · search is by author name only",
+    "count": "{count} works from all sections · search is by author name only",
     "none": "No author found. Check the first and last name.",
     "prompt": "Type an author's first and last name in the field above."
   },
@@ -203,7 +203,9 @@
         "photos": "photos",
         "transcript": "transcript",
         "section": "section"
-      }
+      },
+      "authorEmail": "SEU email (optional): the work will also appear in the author’s profile",
+      "authorEmailInvalid": "The author’s email is not valid: an SEU email is required"
     },
     "materials": {
       "title": "Materials",
@@ -456,7 +458,8 @@
     "current": "Current version on the site",
     "deleteTitle": "Delete permanently",
     "deleteConfirm": "Do you really want to delete “{title}”? It will be deleted from the site and the panel and cannot be restored. Only the title stays in the history.",
-    "deleteButton": "Delete"
+    "deleteButton": "Delete",
+    "linked": "Will also appear in the profiles of:"
   },
   "notifications": {
     "title": "Notifications",
@@ -484,5 +487,13 @@
       "DELETE_APPROVED": "Your material “{title}” was deleted",
       "DELETE_RETURNED": "Deletion not approved: “{title}”"
     }
+  },
+  "profile": {
+    "mine": "My profile",
+    "subtitle": "Published work",
+    "count": "{count, plural, one {# work} other {# works}}",
+    "empty": "There is no published work yet",
+    "error": "Could not load the profile",
+    "ownerNote": "This is your public profile. Only you can see your unapproved materials and their status, in the panel."
   }
 }

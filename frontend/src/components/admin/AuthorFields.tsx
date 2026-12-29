@@ -3,11 +3,11 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/ui/TextField";
 
-export type AuthorRow = { key: number; firstName: string; lastName: string; role: string; supervisor?: boolean };
+export type AuthorRow = { key: number; firstName: string; lastName: string; role: string; supervisor?: boolean; email?: string | null };
 
-type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void; minRows?: number; withSupervisor?: boolean };
+type Props = { rows: AuthorRow[]; onChange: (rows: AuthorRow[]) => void; minRows?: number; forMaterial?: boolean };
 
-export function AuthorFields({ rows, onChange, minRows = 1, withSupervisor }: Props) {
+export function AuthorFields({ rows, onChange, minRows = 1, forMaterial }: Props) {
   const t = useTranslations("admin.form");
   const set = (key: number, patch: Partial<AuthorRow>) =>
     onChange(rows.map((row) => (row.key === key ? { ...row, ...patch } : row)));
@@ -29,7 +29,12 @@ export function AuthorFields({ rows, onChange, minRows = 1, withSupervisor }: Pr
           >
             <DeleteIcon />
           </button>
-          {withSupervisor && (
+          {forMaterial && (
+            <div className="sm:col-span-4">
+              <TextField type="email" label={t("authorEmail")} value={row.email ?? ""} onChange={(e) => set(row.key, { email: e.target.value })} maxLength={200} />
+            </div>
+          )}
+          {forMaterial && (
             <label className="flex items-center gap-2 text-meta text-ink sm:col-span-4">
               <input
                 type="checkbox"

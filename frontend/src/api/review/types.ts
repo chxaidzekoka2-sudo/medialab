@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { materialDetailSchema } from "@/api/materials/types";
+import { formAuthorSchema, materialDetailSchema } from "@/api/materials/types";
 
 // რა ელოდება გადაწყვეტილებას; მოხსნასა და წაშლას მხოლოდ ადმინი იღებს.
 export const reviewKinds = ["MATERIAL", "EDIT", "DEACTIVATE", "DELETE"] as const;
@@ -43,6 +43,8 @@ export const reviewSchema = z.object({
       "photos",
     ]),
   ),
+  // ავტორები, რომელთა პროფილშიც ნამუშევარი გამოჩნდება.
+  linkedAuthors: z.array(formAuthorSchema),
 });
 
 export const commentSchema = z.string().trim().min(1).max(2000);

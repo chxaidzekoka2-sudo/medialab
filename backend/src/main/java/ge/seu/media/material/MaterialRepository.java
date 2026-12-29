@@ -14,22 +14,28 @@ import org.springframework.data.repository.Repository;
 public interface MaterialRepository extends Repository<Material, Long> {
 
 	// საჯარო სია: მხოლოდ გამოქვეყნებული მასალა. საერთო ნაკადში (მთავარი გვერდი) SEU Stories არ ერევა,
-	// ავტორის ძებნაში კი ჩანს.
+	// ავტორის ძებნასა და პროფილში კი ჩანს. პროფილშია, რაც მომხმარებელმა ატვირთა ან რაშიც მისი მეილია მითითებული.
 	@EntityGraph(attributePaths = "section")
 	@Query("""
 			select m from Material m
 			where m.status = ge.seu.media.material.MaterialStatus.PUBLISHED
 			  and (m.section.code = :section or (:section is null
-			    and (:author <> '' or m.section.code <> ge.seu.media.material.SectionCode.STORIES)))
+			    and (:author <> '' or :profile <> '' or m.section.code <> ge.seu.media.material.SectionCode.STORIES)))
 			  and (:year is null or m.academicYear = :year)
 			  and (:semester is null or m.semester = :semester)
+			  and (:profile = '' or exists (
+			        select 1 from User u
+			        where u.profileCode = :profile and u.roleState <> ge.seu.media.user.RoleState.UNCONFIRMED
+			          and (m.createdBy = u or exists (
+			                select 1 from Material y join y.authors b where y = m and b.author.email = u.email))))
 			  and (:author = '' or exists (
 			        select 1 from Material x join x.authors a
 			        where x = m
 			          and (locate(:author, lower(concat(a.author.firstName, ' ', a.author.lastName))) > 0
 			            or locate(:author, lower(concat(a.author.lastName, ' ', a.author.firstName))) > 0)))
 			""")
-	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, String author, Pageable pageable);
+	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, String author, String profile,
+			Pageable pageable);
 
 	@EntityGraph(attributePaths = "section")
 	Optional<Material> findByPublicIdAndStatus(String publicId, MaterialStatus status);

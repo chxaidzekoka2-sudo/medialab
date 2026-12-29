@@ -16,6 +16,7 @@ export const metadata: Metadata = { robots: { index: false, follow: false } };
 async function Account() {
   await connection();
   const t = await getTranslations("auth");
+  const profile = await getTranslations("profile");
   const me = await getMe().catch(() => "error" as const);
 
   if (me === "error") return <StateMessage state="error" text={t("errors.failed")} />;
@@ -35,6 +36,11 @@ async function Account() {
         <RequestAgainForm lastRole={me.role} />
       ) : (
         <RoleRights role={me.role} />
+      )}
+      {me.state === "ACTIVE" && (
+        <Link href={`/u/${me.profileCode}`} className="text-meta text-navy underline">
+          {profile("mine")}
+        </Link>
       )}
       {me.state === "ACTIVE" && (
         <Link href={me.role === "ADMIN" ? "/admin" : "/panel"} className="text-meta text-navy underline">

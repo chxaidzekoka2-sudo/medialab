@@ -44,6 +44,18 @@ async function Content({ params }: { params: Props["params"] }) {
               )}
             </div>
           )}
+          {review.linkedAuthors.length > 0 && (
+            <div className="text-body text-ink">
+              <p className="font-bold">{t("review.linked")}</p>
+              <ul>
+                {review.linkedAuthors.map((author) => (
+                  <li key={`${author.email}-${author.role}`} className="break-words">
+                    {author.firstName} {author.lastName} · {author.email}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <DecisionPanel
             key={`${publicId}-${review.kind}`}
             publicId={publicId}

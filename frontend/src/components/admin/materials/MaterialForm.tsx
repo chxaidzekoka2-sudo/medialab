@@ -54,7 +54,7 @@ export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Pr
     event.preventDefault();
     const fields = Object.fromEntries(new FormData(event.currentTarget));
     // სრულიად ცარიელი ავტორის ხაზი მონახაზში არ ითვლება.
-    const authors = rows.filter((row) => row.firstName || row.lastName || row.role);
+    const authors = rows.filter((row) => row.firstName || row.lastName || row.role || row.email).map((row) => ({ ...row, email: row.email ?? "" }));
     const input = materialInputSchema.safeParse({ ...workDefaults, ...fields, section, authors });
     setInvalid(input.success ? [] : [...new Set(input.error.issues.map((issue) => String(issue.path[0])))]);
     if (input.success) save.mutate(input.data, { onSuccess: done });
@@ -63,6 +63,7 @@ export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Pr
   function errorText() {
     if (!save.error) return null;
     if (save.error.message === apiErrors.conflict) return t("admin.conflict");
+    if (save.error.message === apiErrors.emailDomain) return t("admin.form.authorEmailInvalid");
     return t(save.error.message === apiErrors.incomplete ? "admin.actions.incomplete" : "admin.failed");
   }
   const error = errorText();
@@ -91,7 +92,7 @@ export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Pr
           />
         </div>
         <WorkFields key={section} section={section} item={item} />
-        <AuthorFields rows={rows} onChange={setRows} withSupervisor />
+        <AuthorFields rows={rows} onChange={setRows} forMaterial />
         {(invalid.length > 0 || error) && (
           <p role="alert" className="text-meta font-bold text-ink">
             {invalid.length > 0

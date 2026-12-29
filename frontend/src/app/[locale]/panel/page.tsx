@@ -30,6 +30,11 @@ async function Content() {
             {summary && <SummaryCount of="reviews" initial={summary} />}
           </Link>
         )}
+        {me && (
+          <Link href={`/u/${me.profileCode}`} className="text-body font-bold text-navy underline">
+            {t("profile.mine")}
+          </Link>
+        )}
         <Link href="/panel/notifications" className="text-body font-bold text-navy underline">
           {t("notifications.title")}
           {summary && <SummaryCount of="unread" initial={summary} />}

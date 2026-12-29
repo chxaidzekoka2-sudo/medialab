@@ -27,11 +27,17 @@ public class MaterialService {
 
 	@Transactional(readOnly = true)
 	public MaterialPageResponse published(SectionCode section, Integer year, Semester semester, String author,
-			Pageable pageable) {
+			String profile, Pageable pageable) {
 		var request = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), NEWEST_FIRST);
-		Page<Material> page = repository.findPublished(section, year, semester, normalize(author), request);
+		Page<Material> page = repository.findPublished(section, year, semester, normalize(author),
+				profile == null ? "" : profile, request);
 		return new MaterialPageResponse(page.map(MaterialResponse::of).getContent(), page.getNumber(), page.getSize(),
 				page.getTotalElements(), page.getTotalPages());
+	}
+
+	@Transactional(readOnly = true)
+	public boolean hasPublished(String profile) {
+		return repository.findPublished(null, null, null, "", profile, PageRequest.of(0, 1)).hasContent();
 	}
 
 	@Transactional(readOnly = true)

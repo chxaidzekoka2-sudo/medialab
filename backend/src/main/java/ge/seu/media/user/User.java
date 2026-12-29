@@ -98,6 +98,10 @@ public class User {
 		return email;
 	}
 
+	public String getProfileCode() {
+		return profileCode;
+	}
+
 	public String getPasswordHash() {
 		return passwordHash;
 	}

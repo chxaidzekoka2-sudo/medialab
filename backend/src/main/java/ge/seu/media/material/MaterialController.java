@@ -25,8 +25,9 @@ public class MaterialController {
 			@RequestParam(required = false) Integer year,
 			@RequestParam(required = false) Semester semester,
 			@RequestParam(required = false) String author,
+			@RequestParam(required = false) String profile,
 			@PageableDefault(size = 12) Pageable pageable) {
-		return service.published(section, year, semester, author, pageable);
+		return service.published(section, year, semester, author, profile, pageable);
 	}
 
 	@GetMapping("/materials/{publicId}")
