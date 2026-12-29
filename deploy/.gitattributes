@@ -1,0 +1,3 @@
+# Linux-ის კონტეინერში სკრიპტს Windows-ის ხაზის დაბოლოება აფუჭებს.
+*.sh text eol=lf
+*.template text eol=lf

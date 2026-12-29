@@ -1,0 +1,96 @@
+# მთელი საიტი ერთ სერვერზე: ბაზა, ბექი, ფრონტი, Nginx (HTTPS) და სარეზერვო ასლი.
+name: seu-media
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 20m
+      max-file: "10"
+
+services:
+  db:
+    <<: *common
+    image: postgres:18
+    environment:
+      POSTGRES_DB: seu_media
+      POSTGRES_USER: seu_media
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?შეავსეთ .env}
+    volumes:
+      - db:/var/lib/postgresql
+    healthcheck:
+      # -h: საწყისი მომზადების დროს ბაზა მხოლოდ შიდა socket-ზე პასუხობს და ჯერ მზად არ არის.
+      test: pg_isready -h 127.0.0.1 -U seu_media -d seu_media
+      interval: 5s
+      retries: 20
+
+  backend:
+    <<: *common
+    build: ../backend
+    # დანარჩენი პარამეტრები (ადმინისტრატორი, SMTP) .env-დან.
+    env_file: ${ENV_FILE:-.env}
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/seu_media
+      DB_USER: seu_media
+      APP_URL: https://${DOMAIN:?შეავსეთ .env}
+      STORAGE_DIR: /uploads
+      COOKIE_SECURE: "true"
+      MAIL_LOG_LINKS: "false"
+      DEMO_DATA: "false"
+      TZ: Asia/Tbilisi
+    volumes:
+      - uploads:/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    <<: *common
+    build: ../frontend
+    environment:
+      BACKEND_URL: http://backend:3001
+      SITE_URL: https://${DOMAIN}
+      TZ: Asia/Tbilisi
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # გარედან მხოლოდ ეს ჩანს.
+  nginx:
+    <<: *common
+    image: nginx:stable
+    environment:
+      DOMAIN: ${DOMAIN}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/site.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ${CERT_DIR:-./certs}:/etc/nginx/certs:ro
+    depends_on:
+      frontend:
+        condition: service_healthy
+
+  backup:
+    <<: *common
+    build: ./backup
+    init: true
+    environment:
+      PGHOST: db
+      PGDATABASE: seu_media
+      PGUSER: seu_media
+      PGPASSWORD: ${DB_PASSWORD}
+      RESTIC_REPOSITORY: /backups/restic
+      RESTIC_PASSWORD: ${BACKUP_PASSWORD:?შეავსეთ .env}
+      TZ: Asia/Tbilisi
+    volumes:
+      - uploads:/uploads
+      - ${BACKUP_DIR:-./backups}:/backups
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:
+  uploads:

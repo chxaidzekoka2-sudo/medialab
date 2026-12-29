@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Docker-ში მხოლოდ საჭირო ფაილები ხვდება (server.js).
+  output: process.env.STANDALONE ? "standalone" : undefined,
   experimental: {
     // /api-ზე გადამისამართებისას 50 MB-იანი PDF არ უნდა მოიჭრას (ნაგულისხმევი ზღვარი 10 MB-ია).
     proxyClientMaxBodySize: "51mb",

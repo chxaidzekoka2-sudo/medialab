@@ -1,0 +1,25 @@
+# მთელ საიტს Docker-ში უშვებს და ამოწმებს შესვლას, ატვირთვას, სარეზერვო ასლსა და აღდგენას.
+name: Docker-ის შემოწმება
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: შემოწმება
+        shell: bash
+        run: |
+          set -o pipefail
+          result=error
+          if bash deploy/smoke-test.sh 2>&1 | tee smoke.log; then result=notice; fi
+          # შედეგი გაშვების გვერდზევე ჩანს, ლოგის გახსნის გარეშე.
+          lines=$(grep -E '^(ok|FAIL|ყველაფერი)' smoke.log || true)
+          if [ $result = error ]; then lines="$lines"$'\n'"$(tail -c 2500 smoke.log)"; fi
+          lines=${lines//'%'/%25}; lines=${lines//$'\r'/}; echo "::$result::${lines//$'\n'/%0A}"
+          [ $result = notice ]
