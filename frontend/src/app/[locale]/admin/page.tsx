@@ -21,6 +21,7 @@ async function Home() {
     { href: "/panel/review", label: review("title"), count: "reviews" },
     { href: "/admin/requests", label: t("requests.title"), count: "roleRequests" },
     { href: "/admin/users", label: t("users.title") },
+    { href: "/admin/analytics", label: t("analytics.title") },
     { href: "/admin/history", label: t("history.title") },
     { href: "/admin/materials", label: t("materials.title") },
     { href: "/admin/news", label: t("news.title") },

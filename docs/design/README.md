@@ -53,6 +53,7 @@
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |
 | ადმინის პანელი: მასალები, სიახლეები, ტექსტის გვერდები (სქემა არ არის) | `frontend/src/app/[locale]/admin/`, `components/admin/` |
+| ადმინის ანალიტიკა (სქემა არ არის) | `frontend/src/app/[locale]/admin/analytics/page.tsx`, `components/admin/analytics/` |
 | ძებნის შედეგები (PUB-013) | `frontend/src/app/[locale]/search/page.tsx`, `components/search/` |
 | SEU Stories: სია და სტატია (სქემა არ არის) | `frontend/src/app/[locale]/stories/page.tsx`, `components/detail/StoryDetail.tsx` |
 | სტუდენტის პროფილი (სქემა არ არის) | `frontend/src/app/[locale]/u/[profileCode]/page.tsx`, `components/profile/` |

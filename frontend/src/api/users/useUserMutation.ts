@@ -7,6 +7,6 @@ export function useUserMutation<Input>(mutationFn: (input: Input) => Promise<voi
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn,
-    onSettled: () => Promise.all(["users", "audit"].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
+    onSettled: () => Promise.all(["users", "audit", "analytics"].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
   });
 }

@@ -308,7 +308,16 @@
       "error": "Could not load the history",
       "material": "Material"
     },
-    "conflict": "Not done: a request for this material is already waiting for a decision, or the record has changed in the meantime"
+    "conflict": "Not done: a request for this material is already waiting for a decision, or the record has changed in the meantime",
+    "analytics": {
+      "title": "Analytics",
+      "note": "Approved and rejected materials of each uploader. Deleted materials are counted too; returned materials and edits are not.",
+      "uploader": "Uploader",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "empty": "No uploaders yet",
+      "error": "Could not load analytics"
+    }
   },
   "auth": {
     "loginTitle": "Sign in",
