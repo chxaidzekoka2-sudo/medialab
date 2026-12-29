@@ -16,6 +16,7 @@ import ge.seu.media.user.Role;
 import ge.seu.media.user.RoleState;
 import ge.seu.media.user.User;
 import ge.seu.media.user.UserRepository;
+import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -41,6 +42,9 @@ class MaterialChangeTests {
 
 	@Autowired
 	UserRepository users;
+
+	@Autowired
+	EntityManager entities;
 
 	private User uploader;
 	private User editor;
@@ -142,6 +146,53 @@ class MaterialChangeTests {
 		inReview(editor);
 		send(uploader, get("/my/materials")).andExpect(jsonPath("$.items[0].change.editStatus").value(nullValue()));
 		send(uploader, get("/notifications")).andExpect(jsonPath("$.items[0].kind").value("EDIT_APPROVED"));
+	}
+
+	@Test
+	void replacedVersionsAreKeptForAdminOnly() throws Exception {
+		var id = published(uploader);
+		var versions = "/admin/materials/" + id + "/versions";
+		send(boss, get(versions)).andExpect(status().isOk()).andExpect(jsonPath("$.items").isEmpty());
+
+		submitEdit(id, "მეორე");
+		send(boss, get(versions)).andExpect(jsonPath("$.items").isEmpty());
+		decide(editor, id, "approve", "EDIT").andExpect(status().isNoContent());
+		// ადმინის პირდაპირი ცვლილებაც ვერსიაა, უცვლელი შენახვა კი არა.
+		for (int i = 0; i < 2; i++) {
+			send(boss, put("/admin/materials/" + id).content(body("მესამე", "/new.jpg"))).andExpect(status().isOk());
+		}
+
+		publicTitleIs(id, "მესამე");
+		send(boss, get(versions)).andExpect(jsonPath("$.items[*].number", contains(2, 1)))
+				.andExpect(jsonPath("$.items[*].title", contains("მეორე", "სათაური")))
+				.andExpect(jsonPath("$.items[*].replacedByName", contains("ანა ბერიძე", "გიო ბერიძე")));
+		// ჩანაწერები ბაზიდან თავიდან იკითხება, როგორც ნამდვილ მოთხოვნაზე.
+		entities.flush();
+		entities.clear();
+		send(boss, get(versions + "/1")).andExpect(jsonPath("$.detail.material.title").value("სათაური"))
+				.andExpect(jsonPath("$.detail.material.coverUrl").value("/c.jpg"))
+				.andExpect(jsonPath("$.detail.material.authors[0].firstName").value("ნინო"))
+				.andExpect(jsonPath("$.changed", contains("title", "coverUrl")));
+		send(boss, get(versions + "/3")).andExpect(status().isNotFound());
+		send(boss, get("/admin/materials/unknown/versions")).andExpect(status().isNotFound());
+
+		for (var other : new User[] { uploader, editor }) {
+			send(other, get(versions)).andExpect(status().isForbidden());
+			send(other, get(versions + "/1")).andExpect(status().isForbidden());
+		}
+		mvc.perform(get(versions)).andExpect(status().isUnauthorized());
+
+		requestRemoval(uploader, id, "DELETE").andExpect(status().isNoContent());
+		decide(boss, id, "approve", "DELETE").andExpect(status().isNoContent());
+		send(boss, get(versions)).andExpect(status().isNotFound());
+	}
+
+	@Test
+	void unpublishedMaterialHasNoVersions() throws Exception {
+		var id = create(uploader, "/c.jpg");
+		edit(uploader, id, "ახალი");
+		send(boss, put("/admin/materials/" + id).content(body("სხვა", "/c.jpg"))).andExpect(status().isOk());
+		send(boss, get("/admin/materials/" + id + "/versions")).andExpect(jsonPath("$.items").isEmpty());
 	}
 
 	@Test

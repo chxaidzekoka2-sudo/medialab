@@ -27,10 +27,11 @@ public class AdminMaterialService {
 	private final MaterialChanges changes;
 	private final MaterialEditService edits;
 	private final MaterialRemovalService removals;
+	private final MaterialVersionService versions;
 
 	public AdminMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit,
 			NotificationService notifications, MaterialChanges changes, MaterialEditService edits,
-			MaterialRemovalService removals) {
+			MaterialRemovalService removals, MaterialVersionService versions) {
 		this.materials = materials;
 		this.writer = writer;
 		this.audit = audit;
@@ -38,6 +39,7 @@ public class AdminMaterialService {
 		this.changes = changes;
 		this.edits = edits;
 		this.removals = removals;
+		this.versions = versions;
 	}
 
 	@Transactional(readOnly = true)
@@ -66,7 +68,7 @@ public class AdminMaterialService {
 		if (edits.isPending(material)) {
 			throw new ConflictException();
 		}
-		writer.update(material, request);
+		versions.replace(material, adminId, () -> writer.update(material, request));
 		// გამოქვეყნებული მასალა არასრული ვერ გახდება; გამონაკლისი ცვლილებას აუქმებს.
 		if (material.getStatus() == MaterialStatus.PUBLISHED && !material.isComplete()) {
 			throw new IncompleteException();

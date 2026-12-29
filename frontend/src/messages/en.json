@@ -331,6 +331,20 @@
       "open": "View file",
       "saved": "The document has been uploaded",
       "error": "Could not load documents"
+    },
+    "versions": {
+      "title": "Previous versions",
+      "one": "Version {number}",
+      "hint": "This shows how the material looked on the site before each change. Only administrators can see versions.",
+      "material": "Title",
+      "replacedAt": "Replaced on",
+      "replacedBy": "Approved or changed by",
+      "replaced": "Replaced: {date} · {name}",
+      "changed": "Differs from the current one in: {fields}",
+      "unchanged": "Identical to the current one",
+      "back": "Edit material",
+      "empty": "The material has not changed since it was published",
+      "error": "Could not load versions"
     }
   },
   "auth": {

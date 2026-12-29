@@ -26,6 +26,38 @@ export const materialDetailSchema = z.object({
   body: z.string().nullable(),
 });
 
+// რომელი ველები განსხვავდება ორ ვერსიას შორის.
+export const changedFieldsSchema = z.array(
+  z.enum([
+    "title",
+    "description",
+    "coverUrl",
+    "academicYear",
+    "semester",
+    "authors",
+    "pdfUrl",
+    "audioUrl",
+    "transcript",
+    "body",
+    "videoUrl",
+    "durationSeconds",
+    "photos",
+  ]),
+);
+
+const versionRowSchema = z.object({
+  number: z.number(),
+  title: z.string(),
+  replacedAt: z.string(),
+  replacedByName: z.string(),
+});
+
+export const versionPageSchema = z.object({ items: z.array(versionRowSchema), page: z.number(), totalPages: z.number() });
+
+export const versionSchema = z.object({ version: versionRowSchema, detail: materialDetailSchema, changed: changedFieldsSchema });
+
+export type VersionPage = z.infer<typeof versionPageSchema>;
+export type Version = z.infer<typeof versionSchema>;
 export type MaterialDetail = z.infer<typeof materialDetailSchema>;
 
 export const materialPageSchema = z.object({

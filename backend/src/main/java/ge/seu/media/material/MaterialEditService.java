@@ -20,13 +20,15 @@ class MaterialEditService {
 
 	private final MaterialEditRepository edits;
 	private final MaterialWriter writer;
+	private final MaterialVersionService versions;
 	private final AuditService audit;
 	private final NotificationService notifications;
 
-	MaterialEditService(MaterialEditRepository edits, MaterialWriter writer, AuditService audit,
-			NotificationService notifications) {
+	MaterialEditService(MaterialEditRepository edits, MaterialWriter writer, MaterialVersionService versions,
+			AuditService audit, NotificationService notifications) {
 		this.edits = edits;
 		this.writer = writer;
+		this.versions = versions;
 		this.audit = audit;
 		this.notifications = notifications;
 	}
@@ -52,11 +54,11 @@ class MaterialEditService {
 		notifications.decisionNeeded(material, NotificationKind.EDIT_SUBMITTED);
 	}
 
-	// ბმული და გამოქვეყნების თარიღი არ იცვლება.
+	// ბმული და გამოქვეყნების თარიღი არ იცვლება, ძველი ვერსია ინახება.
 	public void approve(Material material, long reviewerId) {
 		var edit = pending(material);
 		requireComplete(edit);
-		material.copyFrom(edit);
+		versions.replace(material, reviewerId, () -> material.copyFrom(edit));
 		edits.delete(edit);
 		audit.recordMaterial(reviewerId, AuditAction.EDIT_APPROVED, material);
 		notifications.materialDecided(material, NotificationKind.EDIT_APPROVED, reviewerId);

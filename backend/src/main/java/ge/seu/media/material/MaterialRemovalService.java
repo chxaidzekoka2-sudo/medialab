@@ -19,16 +19,18 @@ class MaterialRemovalService {
 	private final MaterialRemovalRepository removals;
 	private final MaterialRepository materials;
 	private final MaterialEditRepository editRows;
+	private final MaterialVersionRepository versions;
 	private final MaterialEditService edits;
 	private final AuditService audit;
 	private final NotificationService notifications;
 
 	MaterialRemovalService(MaterialRemovalRepository removals, MaterialRepository materials,
-			MaterialEditRepository editRows, MaterialEditService edits, AuditService audit,
-			NotificationService notifications) {
+			MaterialEditRepository editRows, MaterialVersionRepository versions, MaterialEditService edits,
+			AuditService audit, NotificationService notifications) {
 		this.removals = removals;
 		this.materials = materials;
 		this.editRows = editRows;
+		this.versions = versions;
 		this.edits = edits;
 		this.audit = audit;
 		this.notifications = notifications;
@@ -79,11 +81,12 @@ class MaterialRemovalService {
 		});
 	}
 
-	// იშლება მასალა, შესწორება და მოთხოვნა. ისტორიასა და შეტყობინებებში სათაური რჩება.
+	// იშლება მასალა, შესწორება, წინა ვერსიები და მოთხოვნა. ისტორიასა და შეტყობინებებში სათაური რჩება.
 	private void delete(Material material, long adminId) {
 		audit.recordMaterial(adminId, AuditAction.MATERIAL_DELETED, material);
 		notifications.materialDecided(material, NotificationKind.DELETE_APPROVED, adminId);
 		editRows.findByMaterial(material).ifPresent(editRows::delete);
+		versions.deleteByMaterial(material);
 		removals.delete(pending(material));
 		materials.delete(material);
 	}

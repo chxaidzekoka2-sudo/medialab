@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { getReview } from "@/api/review/detail";
 import { AdminHeading } from "@/components/admin/AdminHeading";
 import { RoleGuard } from "@/components/admin/RoleGuard";
+import { asUnpublished } from "@/components/detail/asUnpublished";
 import { MaterialView } from "@/components/detail/MaterialView";
 import { formatDateTime } from "@/components/material/format";
 import { DecisionPanel } from "@/components/review/DecisionPanel";
@@ -63,7 +64,7 @@ async function Content({ params }: { params: Props["params"] }) {
             title={review.detail.material.title}
           />
           <div className="border-t border-line pt-8">
-            <MaterialView detail={review.detail} />
+            <MaterialView detail={asUnpublished(review.detail)} />
           </div>
           {/* ყდა მასალის გვერდზე ყველა განყოფილებას არ უჩანს, რედაქტორმა კი უნდა ნახოს. */}
           <section className="max-w-md">

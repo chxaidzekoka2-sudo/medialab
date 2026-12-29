@@ -8,6 +8,6 @@ export function useMaterialsMutation<Input>(mutationFn: (input: Input) => Promis
   return useMutation({
     mutationFn,
     onSuccess: () =>
-      Promise.all(["admin-materials", "my-materials", "materials", "review", "audit", "analytics", "summary"].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
+      Promise.all(["admin-materials", "material-versions", "my-materials", "materials", "review", "audit", "analytics", "summary"].map((key) => queryClient.invalidateQueries({ queryKey: [key] }))),
   });
 }

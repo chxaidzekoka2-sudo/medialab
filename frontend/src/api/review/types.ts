@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { formAuthorSchema, materialDetailSchema } from "@/api/materials/types";
+import { changedFieldsSchema, formAuthorSchema, materialDetailSchema } from "@/api/materials/types";
 
 // რა ელოდება გადაწყვეტილებას; მოხსნასა და წაშლას მხოლოდ ადმინი იღებს.
 export const reviewKinds = ["MATERIAL", "EDIT", "DEACTIVATE", "DELETE"] as const;
@@ -26,23 +26,7 @@ export const reviewSchema = z.object({
   submittedAt: z.string(),
   kind: z.enum(reviewKinds),
   // შესწორების ველები, რომლებიც საიტის ვერსიისგან განსხვავდება.
-  changed: z.array(
-    z.enum([
-      "title",
-      "description",
-      "coverUrl",
-      "academicYear",
-      "semester",
-      "authors",
-      "pdfUrl",
-      "audioUrl",
-      "transcript",
-      "body",
-      "videoUrl",
-      "durationSeconds",
-      "photos",
-    ]),
-  ),
+  changed: changedFieldsSchema,
   // ავტორები, რომელთა პროფილშიც ნამუშევარი გამოჩნდება.
   linkedAuthors: z.array(formAuthorSchema),
 });

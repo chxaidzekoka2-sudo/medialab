@@ -83,27 +83,28 @@ public abstract class MaterialContent {
 	}
 
 	void copyFrom(MaterialContent other) {
-		describe(other.title, other.description, other.academicYear, other.semester, other.coverUrl,
+		describe(other.getTitle(), other.getDescription(), other.getAcademicYear(), other.getSemester(), other.getCoverUrl(),
 				List.copyOf(other.getAuthors()));
-		attachWork(other.pdfUrl, other.audioUrl, other.transcript, other.videoUrl, other.durationSeconds,
-				List.copyOf(other.getPhotos()), other.body);
+		attachWork(other.getPdfUrl(), other.getAudioUrl(), other.getTranscript(), other.getVideoUrl(), other.getDurationSeconds(),
+				List.copyOf(other.getPhotos()), other.getBody());
 	}
 
 	// რომელი ველები განსხვავდება; სახელები ფორმის ველებს ემთხვევა.
+	// other მეთოდებით იკითხება: ბაზიდან ჯერ ჩაუტვირთავ ჩანაწერს ველები ცარიელი აქვს.
 	public List<String> changedFrom(MaterialContent other) {
 		var changed = new ArrayList<String>();
-		check(changed, "title", title, other.title);
-		check(changed, "description", description, other.description);
-		check(changed, "coverUrl", coverUrl, other.coverUrl);
-		check(changed, "academicYear", academicYear, other.academicYear);
-		check(changed, "semester", semester, other.semester);
+		check(changed, "title", title, other.getTitle());
+		check(changed, "description", description, other.getDescription());
+		check(changed, "coverUrl", coverUrl, other.getCoverUrl());
+		check(changed, "academicYear", academicYear, other.getAcademicYear());
+		check(changed, "semester", semester, other.getSemester());
 		check(changed, "authors", authorKeys(), other.authorKeys());
-		check(changed, "pdfUrl", pdfUrl, other.pdfUrl);
-		check(changed, "audioUrl", audioUrl, other.audioUrl);
-		check(changed, "transcript", transcript, other.transcript);
-		check(changed, "videoUrl", videoUrl, other.videoUrl);
-		check(changed, "durationSeconds", durationSeconds, other.durationSeconds);
-		check(changed, "body", body, other.body);
+		check(changed, "pdfUrl", pdfUrl, other.getPdfUrl());
+		check(changed, "audioUrl", audioUrl, other.getAudioUrl());
+		check(changed, "transcript", transcript, other.getTranscript());
+		check(changed, "videoUrl", videoUrl, other.getVideoUrl());
+		check(changed, "durationSeconds", durationSeconds, other.getDurationSeconds());
+		check(changed, "body", body, other.getBody());
 		check(changed, "photos", List.copyOf(getPhotos()), List.copyOf(other.getPhotos()));
 		return changed;
 	}
