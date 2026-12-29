@@ -11,7 +11,7 @@ export function Header() {
   const t = useTranslations("header");
 
   return (
-    <header className="border-b border-line">
+    <header className="border-b border-line" style={{ viewTransitionName: "site-header" }}>
       <div className="relative mx-auto max-w-360 px-4 lg:px-20">
         <div className="flex flex-wrap items-center justify-between gap-4 py-5">
           <Link href="/" className="flex items-center gap-3 pr-12 lg:gap-5 lg:pr-0">

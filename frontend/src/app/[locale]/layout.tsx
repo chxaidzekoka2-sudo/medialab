@@ -4,9 +4,11 @@ import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { Suspense, ViewTransition } from "react";
 import { AudioPlayerProvider } from "@/components/audio/AudioPlayerProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { NavigationProgress } from "@/components/layout/NavigationProgress";
 import { QueryProvider } from "@/components/layout/QueryProvider";
 import { ThemeScript } from "@/components/layout/ThemeScript";
 import { routing } from "@/i18n/routing";
@@ -60,8 +62,14 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <NextIntlClientProvider>
             <QueryProvider>
               <AudioPlayerProvider>
+                <Suspense>
+                  <NavigationProgress />
+                </Suspense>
                 <Header />
-                {children}
+                {/* ბმულზე გადასვლისას შიგთავსი რბილად იცვლება (globals.css: .page; ტიპს ამატებს i18n/navigation-ის Link). */}
+                <ViewTransition update={{ page: "page", default: "none" }} default="none">
+                  {children}
+                </ViewTransition>
                 <Footer />
               </AudioPlayerProvider>
             </QueryProvider>

@@ -16,7 +16,7 @@ export function MiniPlayer() {
   if (!track) return null;
 
   return (
-    <section aria-label={t("player")} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white">
+    <section aria-label={t("player")} style={{ viewTransitionName: "mini-player" }} className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white">
       <div className="mx-auto flex max-w-360 flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 lg:flex-nowrap lg:gap-6 lg:px-20">
         <Link href={materialHref(track)} className="flex min-w-0 flex-1 items-center gap-3 lg:w-80 lg:flex-none">
           <span className="relative size-12 shrink-0 overflow-hidden rounded-base bg-surface">

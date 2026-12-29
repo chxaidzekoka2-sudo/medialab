@@ -78,3 +78,52 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
 }
+
+/* გვერდებს შორის გადასვლა: შიგთავსი რბილად ქრება და ჩნდება (React <ViewTransition>, მხოლოდ ბმულზე დაჭერისას).
+   ზედა ზოლი, ხმის ფლეერი და ჩატვირთვის ხაზი ადგილზე რჩება. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(.page) {
+  animation: none;
+}
+::view-transition-old(.page) {
+  animation: 120ms ease-out both page-fade reverse;
+}
+::view-transition-new(.page) {
+  animation: 180ms ease-in 120ms both page-fade;
+}
+::view-transition-group(site-header),
+::view-transition-group(mini-player),
+::view-transition-group(nav-progress) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header),
+::view-transition-old(mini-player),
+::view-transition-old(nav-progress) {
+  display: none;
+}
+::view-transition-new(site-header),
+::view-transition-new(mini-player),
+::view-transition-new(nav-progress) {
+  animation: none;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* „მოძრაობის შემცირება“ ჩართულია: გადასვლა ანიმაციის გარეშე. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
