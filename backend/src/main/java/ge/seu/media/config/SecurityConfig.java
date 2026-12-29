@@ -37,7 +37,7 @@ public class SecurityConfig {
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*", "/files/*",
-								"/profiles/*").permitAll()
+								"/profiles/*", "/documents").permitAll()
 						.requestMatchers("/health", "/docs", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
 						.requestMatchers("/auth/csrf", "/auth/login", "/auth/register", "/auth/confirm", "/auth/forgot",
 								"/auth/reset").permitAll()

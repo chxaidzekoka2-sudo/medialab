@@ -34,7 +34,7 @@ public class FileService {
 		try {
 			var bytes = file.getBytes();
 			String extension;
-			if (kind == FileKind.PDF) {
+			if (kind.isPdf()) {
 				pdf.check(bytes);
 				extension = "pdf";
 			}

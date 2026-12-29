@@ -317,6 +317,16 @@
       "rejected": "Rejected",
       "empty": "No uploaders yet",
       "error": "Could not load analytics"
+    },
+    "documents": {
+      "title": "Documents",
+      "hint": "An uploaded PDF appears on the site at once: at the bottom of every page and during registration. A new file replaces the previous one.",
+      "fileHint": "PDF · up to 10 MB",
+      "missing": "Not uploaded yet, no link is shown on the site",
+      "uploadedAt": "Uploaded: {date}",
+      "open": "View file",
+      "saved": "The document has been uploaded",
+      "error": "Could not load documents"
     }
   },
   "auth": {
@@ -504,5 +514,12 @@
     "empty": "There is no published work yet",
     "error": "Could not load the profile",
     "ownerNote": "This is your public profile. Only you can see your unapproved materials and their status, in the panel."
+  },
+  "documents": {
+    "label": "Documents",
+    "kinds": {
+      "RULES": "Rules and rights",
+      "EDITORIAL_POLICY": "Editorial policy and journalistic ethics"
+    }
   }
 }

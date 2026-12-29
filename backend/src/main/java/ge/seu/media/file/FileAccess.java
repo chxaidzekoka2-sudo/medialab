@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
 // ვის შეუძლია ფაილის ნახვა: გამოქვეყნებულის ყველას, განსახილველის რედაქტორსაც, დანარჩენის მხოლოდ დამმატებელს.
+// დოკუმენტის (წესები, პოლიტიკა) საჯარო მხოლოდ ბოლო ვერსიაა.
 @Repository
 class FileAccess {
 
@@ -26,6 +27,8 @@ class FileAccess {
 				                 and (e.cover_url = :url or e.pdf_url = :url
 				                   or exists (select 1 from material_edit_photo p where p.edit_id = e.id and p.url = :url)))
 				    or exists (select 1 from news where status = 'PUBLISHED' and image_url = :url)
+				    or exists (select 1 from document d where d.url = :url
+				                 and d.id = (select max(x.id) from document x where x.kind = d.kind))
 				""").param("url", url).param("user", userId).param("editor", editor).query(Boolean.class).single();
 	}
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useRegister } from "@/api/auth/register";
 import { registerSchema, roles, type Role } from "@/api/auth/types";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +13,8 @@ import { FormAlert } from "./FormAlert";
 import { RoleRights } from "./RoleRights";
 import { useAuthError } from "./useAuthError";
 
-export function RegisterForm() {
+// documents: წესებისა და პოლიტიკის ბმულები, სერვერზე იტვირთება.
+export function RegisterForm({ documents }: { documents: ReactNode }) {
   const t = useTranslations("auth");
   const errorText = useAuthError();
   const [role, setRole] = useState<Role>("UPLOADER");
@@ -47,6 +48,7 @@ export function RegisterForm() {
           {t("registered")}
         </p>
         <RoleRights role={role} />
+        {documents}
         <Link href="/login" onClick={() => reset()} className="text-meta text-navy underline">
           {t("toLogin")}
         </Link>
@@ -73,6 +75,7 @@ export function RegisterForm() {
         options={roles.map((value) => ({ value, label: t(`roles.${value}`) }))}
       />
       <RoleRights role={role} />
+      {documents}
       <label className="flex items-start gap-2 text-meta text-ink">
         <input type="checkbox" name="acceptRules" className="mt-1 size-4 accent-navy" />
         {t("acceptRules")}
