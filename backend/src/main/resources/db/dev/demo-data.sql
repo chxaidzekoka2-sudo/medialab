@@ -318,3 +318,23 @@ ON CONFLICT (public_id) DO NOTHING;
 INSERT INTO news_author (news_id, author_id, role, position)
 SELECT n.id, a.id, 'ჟურნალისტი', 1 FROM news n, author a WHERE n.public_id IN ('info000015', 'info000016') AND a.first_name = 'ანა' AND a.last_name = 'ხუციშვილი'
 ON CONFLICT DO NOTHING;
+
+-- გამოგონილი სატესტო სტატიები SEU Stories-ისთვის.
+INSERT INTO material (public_id, section_code, title, description, body, academic_year, semester, status, published_at, cover_url)
+VALUES ('story00001', 'STORIES', 'პირველი კვირა რედაქციაში', 'როგორ იწყება სტუდენტური რეპორტაჟი: იდეიდან პირველ აბზაცამდე.', E'ეს გამოგონილი სატესტო სტატიაა.\n\nმეორე აბზაცი აჩვენებს, როგორ იკითხება გრძელი ტექსტი: სტრიქონის სიგრძე, დაშორება და აბზაცებს შორის ინტერვალი.\n\nმესამე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', 2026, 'FALL', 'PUBLISHED', '2026-12-18T12:00:00+04:00', '/demo/photo-2.jpg')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ჟურნალისტი', 1 FROM material m, author a WHERE m.public_id = 'story00001' AND a.first_name = 'ნინო' AND a.last_name = 'ბერიძე'
+ON CONFLICT DO NOTHING;
+INSERT INTO material (public_id, section_code, title, description, body, academic_year, semester, status, published_at, cover_url)
+VALUES ('story00002', 'STORIES', 'ინტერვიუ: ერთი დღე ბიბლიოთეკართან', 'რას კითხულობენ სტუდენტები და რატომ არის ბიბლიოთეკა საღამოს სავსე.', E'ეს გამოგონილი სატესტო სტატიაა.\n\nმეორე აბზაცი აჩვენებს, როგორ იკითხება გრძელი ტექსტი: სტრიქონის სიგრძე, დაშორება და აბზაცებს შორის ინტერვალი.\n\nმესამე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', 2026, 'FALL', 'PUBLISHED', '2026-12-11T12:00:00+04:00', '/demo/photo-4.jpg')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.public_id = 'story00002' AND a.first_name = 'თამარ' AND a.last_name = 'ქავთარაძე'
+ON CONFLICT DO NOTHING;
+INSERT INTO material (public_id, section_code, title, description, body, academic_year, semester, status, published_at, cover_url)
+VALUES ('story00003', 'STORIES', 'ანალიტიკა: როგორ დადიან სტუდენტები უნივერსიტეტში', 'ავტობუსი, მეტრო თუ ფეხით: რას ირჩევენ კურსელები და რატომ.', E'ეს გამოგონილი სატესტო სტატიაა.\n\nმეორე აბზაცი აჩვენებს, როგორ იკითხება გრძელი ტექსტი: სტრიქონის სიგრძე, დაშორება და აბზაცებს შორის ინტერვალი.\n\nმესამე აბზაცი მხოლოდ გვერდის შესამოწმებლად წერია.', 2026, 'FALL', 'PUBLISHED', '2026-11-30T12:00:00+04:00', '/demo/photo-6.jpg')
+ON CONFLICT (public_id) DO NOTHING;
+INSERT INTO material_author (material_id, author_id, role, position)
+SELECT m.id, a.id, 'ავტორი', 1 FROM material m, author a WHERE m.public_id = 'story00003' AND a.first_name = 'ლუკა' AND a.last_name = 'მამალაძე'
+ON CONFLICT DO NOTHING;

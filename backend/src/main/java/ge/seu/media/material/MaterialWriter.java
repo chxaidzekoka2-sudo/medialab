@@ -41,7 +41,7 @@ class MaterialWriter {
 		material.describe(r.title().strip(), r.description().strip(), r.academicYear(), r.semester(),
 				blankToNull(r.coverUrl()), authors.resolve(r.authors()));
 		material.attachWork(blankToNull(r.pdfUrl()), blankToNull(r.audioUrl()), blankToNull(r.transcript()),
-				blankToNull(r.videoUrl()), r.durationSeconds(), r.photos());
+				blankToNull(r.videoUrl()), r.durationSeconds(), r.photos(), blankToNull(r.body()));
 	}
 
 	private static String blankToNull(String value) {

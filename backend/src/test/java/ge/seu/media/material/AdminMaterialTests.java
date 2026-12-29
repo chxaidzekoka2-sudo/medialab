@@ -56,7 +56,7 @@ class AdminMaterialTests {
 	private static String body(String section, String cover, String authors, String video, String photos) {
 		return """
 				{"section":"%s","title":"სათაური","description":"აღწერა","academicYear":2026,"semester":"FALL",
-				"coverUrl":"%s","authors":%s,"pdfUrl":"","audioUrl":"","transcript":"","videoUrl":"%s",
+				"coverUrl":"%s","authors":%s,"pdfUrl":"","audioUrl":"","transcript":"","body":"","videoUrl":"%s",
 				"durationSeconds":null,"photos":%s}
 				""".formatted(section, cover, authors, video, photos);
 	}
@@ -122,5 +122,21 @@ class AdminMaterialTests {
 		}
 		mvc.perform(get("/admin/materials")).andExpect(status().isUnauthorized());
 		mvc.perform(get("/admin/materials").with(user("u").roles("UPLOADER"))).andExpect(status().isForbidden());
+	}
+
+	@Test
+	void storyNeedsTextAndOtherSectionsDoNotKeepIt() throws Exception {
+		var story = body("STORIES", "/c.jpg", AUTHOR, "", "[]");
+		var id = create(story);
+		mvc.perform(asAdmin(post("/admin/materials/" + id + "/publish"))).andExpect(status().is(422));
+
+		mvc.perform(asAdmin(put("/admin/materials/" + id)).content(story.replace("\"body\":\"\"", "\"body\":\"ტექსტი\"")))
+				.andExpect(status().isOk());
+		mvc.perform(asAdmin(post("/admin/materials/" + id + "/publish"))).andExpect(status().isNoContent());
+		mvc.perform(get("/materials/" + id)).andExpect(jsonPath("$.body").value("ტექსტი"))
+				.andExpect(jsonPath("$.material.section.nameGe").value("წაიკითხე"));
+
+		var video = create(body("TV", "/c.jpg", AUTHOR, "", "[]").replace("\"body\":\"\"", "\"body\":\"ტექსტი\""));
+		mvc.perform(asAdmin(get("/admin/materials/" + video))).andExpect(jsonPath("$.body").isEmpty());
 	}
 }

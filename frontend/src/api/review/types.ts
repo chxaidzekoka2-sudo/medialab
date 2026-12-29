@@ -37,6 +37,7 @@ export const reviewSchema = z.object({
       "pdfUrl",
       "audioUrl",
       "transcript",
+      "body",
       "videoUrl",
       "durationSeconds",
       "photos",

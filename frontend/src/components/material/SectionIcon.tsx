@@ -1,3 +1,4 @@
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 import HeadphonesOutlinedIcon from '@mui/icons-material/HeadphonesOutlined';
 import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
@@ -9,6 +10,7 @@ const icons = {
   ON_AIR: HeadphonesOutlinedIcon,
   TV: TvOutlinedIcon,
   FRAME: PhotoCameraOutlinedIcon,
+  STORIES: ArticleOutlinedIcon,
 };
 
 export function SectionIcon({ code, fontSize }: { code: SectionCode; fontSize?: "inherit" | "medium" }) {

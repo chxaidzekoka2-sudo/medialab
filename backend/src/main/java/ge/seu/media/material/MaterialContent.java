@@ -34,6 +34,9 @@ public abstract class MaterialContent {
 
 	private String pdfUrl;
 
+	// SEU Stories-ის სტატიის ტექსტი.
+	private String body;
+
 	public abstract Section getSection();
 
 	public abstract List<String> getPhotos();
@@ -53,13 +56,14 @@ public abstract class MaterialContent {
 
 	// ინახება მხოლოდ განყოფილების შესაბამისი ნამუშევარი.
 	public void attachWork(String pdfUrl, String audioUrl, String transcript, String videoUrl, Integer durationSeconds,
-			List<String> newPhotos) {
+			List<String> newPhotos, String body) {
 		var code = getSection().getCode();
 		this.pdfUrl = code == SectionCode.PRINT_MEDIA ? pdfUrl : null;
 		this.audioUrl = code == SectionCode.ON_AIR ? audioUrl : null;
 		this.transcript = code == SectionCode.ON_AIR ? transcript : null;
 		this.videoUrl = code == SectionCode.TV ? videoUrl : null;
 		this.durationSeconds = code == SectionCode.ON_AIR || code == SectionCode.TV ? durationSeconds : null;
+		this.body = code == SectionCode.STORIES ? body : null;
 		getPhotos().clear();
 		if (code == SectionCode.FRAME) {
 			getPhotos().addAll(newPhotos);
@@ -73,6 +77,7 @@ public abstract class MaterialContent {
 			case ON_AIR -> audioUrl != null;
 			case TV -> videoUrl != null;
 			case FRAME -> !getPhotos().isEmpty();
+			case STORIES -> body != null;
 		};
 		return work && !title.isBlank() && !description.isBlank() && coverUrl != null && !getAuthors().isEmpty();
 	}
@@ -81,7 +86,7 @@ public abstract class MaterialContent {
 		describe(other.title, other.description, other.academicYear, other.semester, other.coverUrl,
 				List.copyOf(other.getAuthors()));
 		attachWork(other.pdfUrl, other.audioUrl, other.transcript, other.videoUrl, other.durationSeconds,
-				List.copyOf(other.getPhotos()));
+				List.copyOf(other.getPhotos()), other.body);
 	}
 
 	// რომელი ველები განსხვავდება; სახელები ფორმის ველებს ემთხვევა.
@@ -98,6 +103,7 @@ public abstract class MaterialContent {
 		check(changed, "transcript", transcript, other.transcript);
 		check(changed, "videoUrl", videoUrl, other.videoUrl);
 		check(changed, "durationSeconds", durationSeconds, other.durationSeconds);
+		check(changed, "body", body, other.body);
 		check(changed, "photos", List.copyOf(getPhotos()), List.copyOf(other.getPhotos()));
 		return changed;
 	}
@@ -156,5 +162,9 @@ public abstract class MaterialContent {
 
 	public String getPdfUrl() {
 		return pdfUrl;
+	}
+
+	public String getBody() {
+		return body;
 	}
 }

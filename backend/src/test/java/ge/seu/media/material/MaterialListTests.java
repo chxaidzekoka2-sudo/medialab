@@ -137,4 +137,20 @@ class MaterialListTests {
 				.andExpect(status().isBadRequest())
 				.andExpect(jsonPath("$.code").value("BAD_REQUEST"));
 	}
+
+	@Test
+	void storiesStayOutOfCommonFeedButAreFoundBySectionAndAuthor() throws Exception {
+		insert("story00001", "STORIES", 2024, "PUBLISHED", "2026-12-01T10:00:00Z");
+		jdbc.sql("""
+				insert into material_author (material_id, author_id, role, position)
+				select m.id, a.id, 'ჟურნალისტი', 1 from material m, author a
+				where m.public_id = 'story00001' and a.first_name = 'ნინო'
+				""").update();
+
+		mvc.perform(get("/materials")).andExpect(jsonPath("$.items[*].publicId").value(contains("newer00001", "older00001")));
+		mvc.perform(get("/materials?section=STORIES")).andExpect(jsonPath("$.items[*].publicId").value(contains("story00001")));
+		mvc.perform(get("/materials").param("author", "ნინო"))
+				.andExpect(jsonPath("$.items[*].publicId").value(contains("story00001", "newer00001")));
+		mvc.perform(get("/materials/years?section=STORIES")).andExpect(jsonPath("$").value(contains(2024)));
+	}
 }

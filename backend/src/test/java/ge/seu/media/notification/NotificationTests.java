@@ -50,7 +50,7 @@ class NotificationTests {
 	private static final String BODY = """
 			{"section":"TV","title":"სიუჟეტი","description":"აღწერა","academicYear":2026,"semester":"FALL","coverUrl":"/c.jpg",
 			"authors":[{"firstName":"ნინო","lastName":"ბერიძე","role":"ოპერატორი"}],"pdfUrl":"","audioUrl":"",
-			"transcript":"","videoUrl":"https://youtu.be/abcdefghijk","durationSeconds":null,"photos":[]}
+			"transcript":"","body":"","videoUrl":"https://youtu.be/abcdefghijk","durationSeconds":null,"photos":[]}
 			""";
 
 	@Autowired

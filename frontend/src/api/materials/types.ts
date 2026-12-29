@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const sectionCodes = ["PRINT_MEDIA", "ON_AIR", "TV", "FRAME"] as const;
+export const sectionCodes = ["PRINT_MEDIA", "ON_AIR", "TV", "FRAME", "STORIES"] as const;
 export type SectionCode = (typeof sectionCodes)[number];
 
 export const materialSchema = z.object({
@@ -23,6 +23,7 @@ export const materialDetailSchema = z.object({
   videoUrl: z.string().nullable(),
   photos: z.array(z.string()),
   pdfUrl: z.string().nullable(),
+  body: z.string().nullable(),
 });
 
 export type MaterialDetail = z.infer<typeof materialDetailSchema>;
@@ -98,6 +99,7 @@ export const materialInputSchema = z.object({
   pdfUrl: file,
   audioUrl: z.string().trim().max(500).regex(/^(|https:\/\/\S+)$/),
   transcript: z.string().max(100000),
+  body: z.string().max(100000),
   videoUrl: z.string().trim().max(500).regex(youtube),
   // „წთ:წმ“ წამებად; ცარიელი ნიშნავს, რომ ხანგრძლივობა უცნობია.
   durationSeconds: z
@@ -132,6 +134,7 @@ export const adminMaterialSchema = z.object({
   videoUrl: z.string().nullable(),
   durationSeconds: z.number().nullable(),
   photos: z.array(z.string()),
+  body: z.string().nullable(),
   decisionComment: z.string().nullable(),
   change: changeSchema,
 });

@@ -54,6 +54,7 @@
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |
 | ადმინის პანელი: მასალები, სიახლეები, ტექსტის გვერდები (სქემა არ არის) | `frontend/src/app/[locale]/admin/`, `components/admin/` |
 | ძებნის შედეგები (PUB-013) | `frontend/src/app/[locale]/search/page.tsx`, `components/search/` |
+| SEU Stories: სია და სტატია (სქემა არ არის) | `frontend/src/app/[locale]/stories/page.tsx`, `components/detail/StoryDetail.tsx` |
 | Print Media, TV, Frame (სქემა არ არის) | `frontend/src/components/section/SectionPage.tsx`, `CardList.tsx` |
 | SEU On Air (PUB-005) | `frontend/src/app/[locale]/on-air/page.tsx`, `components/section/` |
 

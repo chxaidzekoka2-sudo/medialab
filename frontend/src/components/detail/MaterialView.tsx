@@ -3,6 +3,7 @@ import { AudioDetail } from "./AudioDetail";
 import { DetailLayout } from "./DetailLayout";
 import { MagazineDetail } from "./MagazineDetail";
 import { PhotoGallery } from "./PhotoGallery";
+import { StoryDetail } from "./StoryDetail";
 import { VideoDetail } from "./VideoDetail";
 
 // მასალის გვერდი განყოფილების მიხედვით: საჯაროდაც და რედაქტორის განხილვაშიც.
@@ -21,5 +22,7 @@ export function MaterialView({ detail }: { detail: MaterialDetail }) {
       );
     case "PRINT_MEDIA":
       return <MagazineDetail detail={detail} />;
+    case "STORIES":
+      return <StoryDetail detail={detail} />;
   }
 }

@@ -14,7 +14,7 @@ import { apiErrors } from "@/lib/api-client";
 import { WorkFields } from "./WorkFields";
 
 const emptyRows: AuthorRow[] = [{ key: 0, firstName: "", lastName: "", role: "" }];
-const workDefaults = { pdfUrl: "", audioUrl: "", transcript: "", videoUrl: "", durationSeconds: "", photos: "" };
+const workDefaults = { pdfUrl: "", audioUrl: "", transcript: "", videoUrl: "", durationSeconds: "", photos: "", body: "" };
 
 type Props = {
   item?: AdminMaterial;

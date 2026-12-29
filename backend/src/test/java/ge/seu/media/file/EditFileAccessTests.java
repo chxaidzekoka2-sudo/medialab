@@ -67,7 +67,7 @@ class EditFileAccessTests {
 		return """
 				{"section":"TV","title":"%s","description":"აღწერა","academicYear":2026,"semester":"FALL","coverUrl":"%s",
 				"authors":[{"firstName":"ნინო","lastName":"ბერიძე","role":"ოპერატორი"}],"pdfUrl":"","audioUrl":"",
-				"transcript":"","videoUrl":"https://youtu.be/abcdefghijk","durationSeconds":null,"photos":[]}
+				"transcript":"","body":"","videoUrl":"https://youtu.be/abcdefghijk","durationSeconds":null,"photos":[]}
 				""".formatted(title, cover);
 	}
 

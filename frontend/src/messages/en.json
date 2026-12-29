@@ -22,7 +22,7 @@
   },
   "sections": {
     "PRINT_MEDIA": {
-      "name": "Read",
+      "name": "Flip through",
       "text": "Student magazines and newspapers, page by page on screen",
       "subtitle": "Magazines and newspapers"
     },
@@ -40,6 +40,10 @@
       "name": "Frame",
       "text": "Photo reports and photo stories",
       "subtitle": "Photo reports and photo stories"
+    },
+    "STORIES": {
+      "name": "Read",
+      "subtitle": "Articles, interviews, reports and analysis"
     }
   },
   "home": {
@@ -214,7 +218,8 @@
       "videoUrl": "YouTube video link",
       "duration": "Duration, mm:ss (optional)",
       "transcript": "Transcript (optional)",
-      "photos": "Photo links, one per line (up to 60)"
+      "photos": "Photo links, one per line (up to 60)",
+      "body": "Article text (leave an empty line between paragraphs)"
     },
     "upload": {
       "choose": "Upload a file",

@@ -7,20 +7,17 @@ import { useState } from "react";
 import { useActiveSection } from "./activeSection";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { sectionCodes } from "@/api/materials/types";
+import { sectionLinks } from "@/components/material/sectionLinks";
 import { Link, usePathname } from "@/i18n/navigation";
-
-const sectionLinks = {
-  PRINT_MEDIA: { href: "/print-media", brand: "SEU Print Media" },
-  ON_AIR: { href: "/on-air", brand: "SEU On Air" },
-  TV: { href: "/tv", brand: "SEU TV" },
-  FRAME: { href: "/frame", brand: "SEU Frame" },
-} as const;
 
 const pageLinks = [
   { href: "/news", key: "news" },
   { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
 ] as const;
+
+// ხაზი პუნქტის მარცხნივ.
+const divided = "lg:relative lg:pl-4 xl:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line";
 
 export function MainMenu() {
   const t = useTranslations();
@@ -50,14 +47,15 @@ export function MainMenu() {
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
-      <ul className={`${open ? "flex" : "hidden"} flex-col pb-3 lg:flex lg:flex-row lg:items-center lg:gap-7 lg:pb-0`}>
-        <li className="lg:relative lg:pr-7 lg:after:absolute lg:after:inset-y-3.5 lg:after:right-0 lg:after:w-px lg:after:bg-line">
+      <ul className={`${open ? "flex" : "hidden"} flex-col pb-3 lg:flex lg:flex-row lg:flex-wrap lg:items-center lg:gap-x-4 lg:pb-0 xl:gap-x-7`}>
+        <li className="lg:relative lg:pr-4 xl:pr-7 lg:after:absolute lg:after:inset-y-3.5 lg:after:right-0 lg:after:w-px lg:after:bg-line">
           <Link {...item("/")}>
             <span className="text-body font-bold">{t("nav.home")}</span>
           </Link>
         </li>
         {sectionCodes.map((code) => (
-          <li key={code}>
+          // SEU Stories დანარჩენი ოთხისგან ხაზით არის გამიჯნული.
+          <li key={code} className={code === "STORIES" ? divided : undefined}>
             <Link {...item(sectionLinks[code].href, activeSection === code)}>
               <span className="text-body leading-5 font-semibold">{sectionLinks[code].brand}</span>
               <span className="text-eyebrow text-muted">{t(`sections.${code}.name`)}</span>
@@ -65,7 +63,7 @@ export function MainMenu() {
           </li>
         ))}
         {pageLinks.map((page, index) => (
-          <li key={page.href} className={index === 0 ? "lg:relative lg:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line" : undefined}>
+          <li key={page.href} className={index === 0 ? divided : undefined}>
             <Link {...item(page.href)}>
               <span className="text-body font-semibold">{t(`nav.${page.key}`)}</span>
             </Link>

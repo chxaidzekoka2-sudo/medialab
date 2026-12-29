@@ -13,12 +13,14 @@ import org.springframework.data.repository.Repository;
 
 public interface MaterialRepository extends Repository<Material, Long> {
 
-	// საჯარო სია: მხოლოდ გამოქვეყნებული მასალა.
+	// საჯარო სია: მხოლოდ გამოქვეყნებული მასალა. საერთო ნაკადში (მთავარი გვერდი) SEU Stories არ ერევა,
+	// ავტორის ძებნაში კი ჩანს.
 	@EntityGraph(attributePaths = "section")
 	@Query("""
 			select m from Material m
 			where m.status = ge.seu.media.material.MaterialStatus.PUBLISHED
-			  and (:section is null or m.section.code = :section)
+			  and (m.section.code = :section or (:section is null
+			    and (:author <> '' or m.section.code <> ge.seu.media.material.SectionCode.STORIES)))
 			  and (:year is null or m.academicYear = :year)
 			  and (:semester is null or m.semester = :semester)
 			  and (:author = '' or exists (

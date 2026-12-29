@@ -3,16 +3,15 @@ import { useLocale, useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 import type { MaterialDetail } from "@/api/materials/types";
 import { formatDuration, formatLongDate } from "@/components/material/format";
+import { sectionLinks } from "@/components/material/sectionLinks";
 import { useMaterialText } from "@/components/material/useMaterialText";
 import { ActiveSection } from "@/components/layout/activeSection";
 import { Link } from "@/i18n/navigation";
 import { AuthorsAndShare } from "./AuthorsAndShare";
 
-const sectionPaths = { PRINT_MEDIA: "/print-media", ON_AIR: "/on-air", TV: "/tv", FRAME: "/frame" } as const;
-
 type Props = {
   material: MaterialDetail["material"];
-  media: ReactNode; // ფლეერი ან ფოტოები, აღწერის ზემოთ
+  media: ReactNode; // ფლეერი, ფოტოები ან ყდა, აღწერის ზემოთ
   children?: ReactNode; // აღწერის ქვემოთ
   aside?: ReactNode; // ავტორების ზემოთ
 };
@@ -32,7 +31,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
   return (
     <article>
       <ActiveSection code={material.section.code} />
-      <Link href={sectionPaths[material.section.code]} className="inline-flex items-center gap-2 text-meta text-navy underline">
+      <Link href={sectionLinks[material.section.code].href} className="inline-flex items-center gap-2 text-meta text-navy underline">
         <ArrowBackIcon fontSize="small" />
         {material.section.brand}
       </Link>
