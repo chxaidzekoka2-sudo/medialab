@@ -16,6 +16,16 @@ export const auditActions = [
   "MATERIAL_REJECTED",
   "MATERIAL_PUBLISHED",
   "MATERIAL_DEACTIVATED",
+  "MATERIAL_DELETED",
+  "EDIT_SAVED",
+  "EDIT_SUBMITTED",
+  "EDIT_APPROVED",
+  "EDIT_RETURNED",
+  "EDIT_REJECTED",
+  "DEACTIVATE_REQUESTED",
+  "DEACTIVATE_RETURNED",
+  "DELETE_REQUESTED",
+  "DELETE_RETURNED",
 ] as const;
 
 export const auditPageSchema = z.object({

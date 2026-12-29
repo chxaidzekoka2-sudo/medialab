@@ -60,7 +60,12 @@ export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Pr
     if (input.success) save.mutate(input.data, { onSuccess: done });
   }
 
-  const error = save.error && t(save.error.message === apiErrors.incomplete ? "admin.actions.incomplete" : "admin.failed");
+  function errorText() {
+    if (!save.error) return null;
+    if (save.error.message === apiErrors.conflict) return t("admin.conflict");
+    return t(save.error.message === apiErrors.incomplete ? "admin.actions.incomplete" : "admin.failed");
+  }
+  const error = errorText();
 
   return (
     <form ref={form} onSubmit={onSubmit} noValidate>

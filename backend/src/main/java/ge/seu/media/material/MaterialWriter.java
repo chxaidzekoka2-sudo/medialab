@@ -30,14 +30,14 @@ class MaterialWriter {
 		return materials.save(material);
 	}
 
-	void update(Material material, MaterialRequest request) {
+	void update(MaterialContent material, MaterialRequest request) {
 		if (material.getSection().getCode() != request.section()) {
 			throw new ConflictException();
 		}
 		fill(material, request);
 	}
 
-	private void fill(Material material, MaterialRequest r) {
+	private void fill(MaterialContent material, MaterialRequest r) {
 		material.describe(r.title().strip(), r.description().strip(), r.academicYear(), r.semester(),
 				blankToNull(r.coverUrl()), authors.resolve(r.authors()));
 		material.attachWork(blankToNull(r.pdfUrl()), blankToNull(r.audioUrl()), blankToNull(r.transcript()),

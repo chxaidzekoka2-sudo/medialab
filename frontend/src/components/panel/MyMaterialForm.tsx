@@ -15,7 +15,7 @@ export function MyMaterialForm({ item, defaultYear }: { item?: AdminMaterial; de
       defaultYear={defaultYear}
       save={item ? update : create}
       listPath="/panel"
-      readOnly={item && !canEdit(item.status)}
+      readOnly={item && !canEdit(item)}
     />
   );
 }

@@ -53,6 +53,19 @@ export const yearsSchema = z.array(z.number());
 export const materialStatuses = ["DRAFT", "PENDING", "RETURNED", "REJECTED", "PUBLISHED", "DEACTIVATED"] as const;
 export type MaterialStatus = (typeof materialStatuses)[number];
 
+export const removalKinds = ["DEACTIVATE", "DELETE"] as const;
+export type RemovalKind = (typeof removalKinds)[number];
+export type RemovalInput = { publicId: string; kind: RemovalKind };
+
+// შესწორება და მოხსნის ან წაშლის მოთხოვნა. removal removalComment-ის გარეშე: მოთხოვნა ელოდება.
+const changeSchema = z.object({
+  editStatus: z.enum(["DRAFT", "PENDING", "RETURNED", "REJECTED"]).nullable(),
+  editComment: z.string().nullable(),
+  removal: z.enum(removalKinds).nullable(),
+  removalComment: z.string().nullable(),
+});
+export type MaterialChange = z.infer<typeof changeSchema>;
+
 export const adminMaterialPageSchema = z.object({
   items: z.array(
     z.object({
@@ -61,6 +74,7 @@ export const adminMaterialPageSchema = z.object({
       sectionBrand: z.string(),
       status: z.enum(materialStatuses),
       publishedAt: z.string().nullable(),
+      change: changeSchema,
     }),
   ),
   page: z.number(),
@@ -119,6 +133,7 @@ export const adminMaterialSchema = z.object({
   durationSeconds: z.number().nullable(),
   photos: z.array(z.string()),
   decisionComment: z.string().nullable(),
+  change: changeSchema,
 });
 
 export type AdminMaterialPage = z.infer<typeof adminMaterialPageSchema>;

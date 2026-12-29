@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,6 +22,8 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/review/materials")
 public class MaterialReviewController {
+
+	// kind: რას ხედავდა გადამწყვეტი. თუ მოთხოვნა ამასობაში სხვით შეიცვალა, პასუხი 409-ია.
 
 	private final MaterialReviewService service;
 
@@ -41,21 +44,22 @@ public class MaterialReviewController {
 
 	@PostMapping("/{publicId}/approve")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void approve(@AuthenticationPrincipal AccountPrincipal me, @PathVariable String publicId) {
-		service.approve(me.userId(), publicId);
+	public void approve(@AuthenticationPrincipal AccountPrincipal me, @PathVariable String publicId,
+			@RequestParam(defaultValue = "MATERIAL") ReviewKind kind) {
+		service.approve(me.userId(), publicId, kind);
 	}
 
 	@PostMapping("/{publicId}/return")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void returnToCreator(@AuthenticationPrincipal AccountPrincipal me, @PathVariable String publicId,
-			@Valid @RequestBody DecisionRequest request) {
-		service.returnToCreator(me.userId(), publicId, request.comment());
+			@RequestParam(defaultValue = "MATERIAL") ReviewKind kind, @Valid @RequestBody DecisionRequest request) {
+		service.returnToCreator(me.userId(), publicId, kind, request.comment());
 	}
 
 	@PostMapping("/{publicId}/reject")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void reject(@AuthenticationPrincipal AccountPrincipal me, @PathVariable String publicId,
-			@Valid @RequestBody DecisionRequest request) {
-		service.reject(me.userId(), publicId, request.comment());
+			@RequestParam(defaultValue = "MATERIAL") ReviewKind kind, @Valid @RequestBody DecisionRequest request) {
+		service.reject(me.userId(), publicId, kind, request.comment());
 	}
 }

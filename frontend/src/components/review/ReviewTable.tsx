@@ -35,7 +35,9 @@ export function ReviewTable({ firstPage }: { firstPage: ReviewPage }) {
                 <Link href={`/panel/review/${row.publicId}`} className="font-bold text-navy underline">
                   {row.title}
                 </Link>
-                <p className="text-meta text-muted">{row.sectionBrand}</p>
+                <p className="text-meta text-muted">
+                  {row.sectionBrand} · {t(`review.kinds.${row.kind}`)}
+                </p>
                 {/* ტელეფონზე დანარჩენი სათაურის ქვეშაა. */}
                 <p className="mt-2 text-meta text-muted sm:hidden">
                   {[row.creatorName, formatDateTime(row.submittedAt)].filter(Boolean).join(" · ")}

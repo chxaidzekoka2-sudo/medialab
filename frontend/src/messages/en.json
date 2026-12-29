@@ -285,12 +285,23 @@
         "MATERIAL_RETURNED": "Material returned",
         "MATERIAL_REJECTED": "Material rejected",
         "MATERIAL_PUBLISHED": "Published directly",
-        "MATERIAL_DEACTIVATED": "Material turned off"
+        "MATERIAL_DEACTIVATED": "Material turned off",
+        "MATERIAL_DELETED": "Material deleted",
+        "EDIT_SAVED": "Changes saved",
+        "EDIT_SUBMITTED": "Changes submitted",
+        "EDIT_APPROVED": "Changes approved",
+        "EDIT_RETURNED": "Changes returned",
+        "EDIT_REJECTED": "Changes rejected",
+        "DEACTIVATE_REQUESTED": "Requested removal from the site",
+        "DEACTIVATE_RETURNED": "Removal not approved",
+        "DELETE_REQUESTED": "Requested deletion",
+        "DELETE_RETURNED": "Deletion not approved"
       },
       "empty": "The history is empty",
       "error": "Could not load the history",
       "material": "Material"
-    }
+    },
+    "conflict": "Not done: a request for this material is already waiting for a decision, or the record has changed in the meantime"
   },
   "auth": {
     "loginTitle": "Sign in",
@@ -369,7 +380,35 @@
     "locked": "You cannot change this material now: it has been submitted or already decided on.",
     "note": {
       "RETURNED": "Note: make the changes and submit again",
-      "REJECTED": "Reason for rejection. The decision is final"
+      "REJECTED": "Reason for rejection. The decision is final",
+      "EDIT_RETURNED": "Note on your changes: fix them and submit again",
+      "EDIT_REJECTED": "Reason the changes were rejected. The old version stays on the site",
+      "DEACTIVATE": "Removal from the site was not approved",
+      "DELETE": "Deletion was not approved"
+    },
+    "editHint": "The site shows the current version until your changes are approved. Save them, then press “Submit” in “My materials”.",
+    "change": {
+      "EDIT_DRAFT": "Changes saved, not submitted yet",
+      "EDIT_PENDING": "Changes waiting for approval",
+      "EDIT_RETURNED": "Changes returned",
+      "EDIT_REJECTED": "Changes rejected",
+      "DEACTIVATE_PENDING": "Removal from the site requested",
+      "DELETE_PENDING": "Deletion requested",
+      "DEACTIVATE_RETURNED": "Removal from the site not approved",
+      "DELETE_RETURNED": "Deletion not approved"
+    },
+    "removal": {
+      "title": "Remove or delete",
+      "hint": "The administrator reviews the request. Nothing changes until then.",
+      "send": "Send request",
+      "DEACTIVATE": {
+        "button": "Request removal from the site",
+        "confirm": "If the administrator approves, “{title}” will be removed from the site but kept in the panel."
+      },
+      "DELETE": {
+        "button": "Request deletion",
+        "confirm": "If the administrator approves, “{title}” will be deleted permanently and cannot be restored."
+      }
     }
   },
   "review": {
@@ -382,12 +421,37 @@
     "approve": "Approve",
     "return": "Return",
     "reject": "Reject",
-    "returnHint": "The material goes back to the uploader, who can fix it and submit it again.",
-    "rejectHint": "Rejection is final: this material will not be published.",
+    "returnHint": {
+      "MATERIAL": "The material goes back to the uploader, who can fix it and submit it again.",
+      "EDIT": "The changes go back to the uploader. The old version stays on the site.",
+      "DEACTIVATE": "The material stays on the site and the uploader sees your note.",
+      "DELETE": "The material is not deleted and the uploader sees your note."
+    },
+    "rejectHint": {
+      "MATERIAL": "Rejection is final: this material will not be published.",
+      "EDIT": "The changes will not appear on the site. The published version stays as it is."
+    },
     "returnComment": "What needs to be fixed",
     "rejectComment": "Reason for rejection",
     "commentRequired": "This text is required",
-    "decided": "This material is no longer waiting for review"
+    "decided": "This material is no longer waiting for review",
+    "kinds": {
+      "MATERIAL": "New material",
+      "EDIT": "Changes",
+      "DEACTIVATE": "Removal request",
+      "DELETE": "Deletion request"
+    },
+    "about": {
+      "EDIT": "The new version is below. It appears on the site after approval, at the same link.",
+      "DEACTIVATE": "After approval the material is removed from the site but kept in the panel.",
+      "DELETE": "After approval the material is deleted permanently."
+    },
+    "changed": "Changed: {fields}",
+    "unchanged": "Nothing differs from the version on the site",
+    "current": "Current version on the site",
+    "deleteTitle": "Delete permanently",
+    "deleteConfirm": "Do you really want to delete “{title}”? It will be deleted from the site and the panel and cannot be restored. Only the title stays in the history.",
+    "deleteButton": "Delete"
   },
   "notifications": {
     "title": "Notifications",
@@ -403,7 +467,17 @@
       "MATERIAL_REJECTED": "Your material “{title}” was rejected",
       "ROLE_REQUESTED": "{name} is waiting for registration approval",
       "ROLE_APPROVED": "Your registration was approved",
-      "ROLE_REJECTED": "Your registration was rejected"
+      "ROLE_REJECTED": "Your registration was rejected",
+      "EDIT_SUBMITTED": "{name} submitted changes to the published material “{title}”",
+      "EDIT_APPROVED": "Your changes were approved: “{title}”",
+      "EDIT_RETURNED": "Your changes were returned: “{title}”",
+      "EDIT_REJECTED": "Your changes were rejected: “{title}”",
+      "DEACTIVATE_REQUESTED": "{name} asks to remove “{title}” from the site",
+      "DEACTIVATE_APPROVED": "Your material “{title}” was removed from the site",
+      "DEACTIVATE_RETURNED": "Removal not approved: “{title}” stays on the site",
+      "DELETE_REQUESTED": "{name} asks to delete “{title}”",
+      "DELETE_APPROVED": "Your material “{title}” was deleted",
+      "DELETE_RETURNED": "Deletion not approved: “{title}”"
     }
   }
 }

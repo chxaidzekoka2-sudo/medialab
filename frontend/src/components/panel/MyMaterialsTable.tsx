@@ -6,7 +6,8 @@ import { useMyMaterials } from "@/api/materials/my-list";
 import type { AdminMaterialPage } from "@/api/materials/types";
 import { ContentTable } from "@/components/admin/ContentTable";
 import { StateMessage } from "@/components/ui/StateMessage";
-import { canEdit } from "./canEdit";
+import { ChangeLabel } from "./ChangeLabel";
+import { canSubmit } from "./canEdit";
 import { SubmitAction } from "./SubmitAction";
 
 export function MyMaterialsTable({ firstPage }: { firstPage: AdminMaterialPage }) {
@@ -20,9 +21,9 @@ export function MyMaterialsTable({ firstPage }: { firstPage: AdminMaterialPage }
 
   return (
     <ContentTable
-      rows={data.items.map((item) => ({ ...item, note: item.sectionBrand }))}
+      rows={data.items.map((item) => ({ ...item, note: item.sectionBrand, state: <ChangeLabel change={item.change} /> }))}
       editPath="/panel"
-      actions={(row) => canEdit(row.status) && <SubmitAction publicId={row.publicId} title={row.title} />}
+      actions={(row) => canSubmit(row) && <SubmitAction publicId={row.publicId} title={row.title} />}
       page={page}
       totalPages={data.totalPages}
       onPage={setPage}

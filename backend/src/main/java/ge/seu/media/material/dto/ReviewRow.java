@@ -1,12 +1,16 @@
 package ge.seu.media.material.dto;
 
-import ge.seu.media.material.Material;
+import ge.seu.media.material.RemovalKind;
+import ge.seu.media.material.ReviewKind;
 import java.time.Instant;
 
-public record ReviewRow(String publicId, String title, String sectionBrand, String creatorName, Instant submittedAt) {
+public record ReviewRow(String publicId, String title, String sectionBrand, String creatorName, Instant submittedAt,
+		ReviewKind kind) {
 
-	public static ReviewRow of(Material m) {
-		return new ReviewRow(m.getPublicId(), m.getTitle(), m.getSection().getBrand(), m.getCreatorName(),
-				m.getSubmittedAt());
+	// ბაზის მოთხოვნისთვის (MaterialRepository.findPending).
+	public ReviewRow(String publicId, String title, String sectionBrand, String firstName, String lastName,
+			Instant submittedAt, Long editId, RemovalKind removal) {
+		this(publicId, title, sectionBrand, firstName == null ? null : firstName + " " + lastName, submittedAt,
+				removal != null ? ReviewKind.valueOf(removal.name()) : editId != null ? ReviewKind.EDIT : ReviewKind.MATERIAL);
 	}
 }

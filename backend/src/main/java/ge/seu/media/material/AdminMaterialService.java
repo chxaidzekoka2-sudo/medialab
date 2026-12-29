@@ -7,7 +7,6 @@ import ge.seu.media.error.IncompleteException;
 import ge.seu.media.error.NotFoundException;
 import ge.seu.media.material.dto.AdminMaterialPageResponse;
 import ge.seu.media.material.dto.AdminMaterialResponse;
-import ge.seu.media.material.dto.AdminMaterialRow;
 import ge.seu.media.material.dto.MaterialRequest;
 import ge.seu.media.notification.NotificationKind;
 import ge.seu.media.notification.NotificationService;
@@ -25,44 +24,55 @@ public class AdminMaterialService {
 	private final MaterialWriter writer;
 	private final AuditService audit;
 	private final NotificationService notifications;
+	private final MaterialChanges changes;
+	private final MaterialEditService edits;
+	private final MaterialRemovalService removals;
 
 	public AdminMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit,
-			NotificationService notifications) {
+			NotificationService notifications, MaterialChanges changes, MaterialEditService edits,
+			MaterialRemovalService removals) {
 		this.materials = materials;
 		this.writer = writer;
 		this.audit = audit;
 		this.notifications = notifications;
+		this.changes = changes;
+		this.edits = edits;
+		this.removals = removals;
 	}
 
 	@Transactional(readOnly = true)
 	public AdminMaterialPageResponse list(Pageable pageable) {
 		var request = PageRequest.of(pageable.getPageNumber(), pageable.getPageSize(), Sort.by(Sort.Order.desc("id")));
 		var page = materials.findAll(request);
-		return new AdminMaterialPageResponse(page.map(AdminMaterialRow::of).getContent(), page.getNumber(), page.getTotalPages());
+		return changes.page(page);
 	}
 
 	@Transactional(readOnly = true)
 	public AdminMaterialResponse one(String publicId) {
-		return AdminMaterialResponse.of(materials.findByPublicId(publicId).orElseThrow(NotFoundException::new));
+		return changes.published(materials.findByPublicId(publicId).orElseThrow(NotFoundException::new));
 	}
 
 	@Transactional
 	public AdminMaterialResponse create(MaterialRequest request, long adminId) {
 		var material = writer.create(request, adminId);
 		audit.recordMaterial(adminId, AuditAction.MATERIAL_ADDED, material);
-		return AdminMaterialResponse.of(material);
+		return changes.published(material);
 	}
 
 	@Transactional
 	public AdminMaterialResponse update(String publicId, MaterialRequest request, long adminId) {
 		var material = find(publicId);
+		// გაგზავნილი შესწორება დამტკიცებისას ამ ცვლილებას გადაფარავდა: ჯერ ის უნდა გადაწყდეს.
+		if (edits.isPending(material)) {
+			throw new ConflictException();
+		}
 		writer.update(material, request);
 		// გამოქვეყნებული მასალა არასრული ვერ გახდება; გამონაკლისი ცვლილებას აუქმებს.
 		if (material.getStatus() == MaterialStatus.PUBLISHED && !material.isComplete()) {
 			throw new IncompleteException();
 		}
 		audit.recordMaterial(adminId, AuditAction.MATERIAL_EDITED, material);
-		return AdminMaterialResponse.of(material);
+		return changes.published(material);
 	}
 
 	@Transactional
@@ -90,8 +100,7 @@ public class AdminMaterialService {
 		if (material.getStatus() != MaterialStatus.PUBLISHED) {
 			throw new ConflictException();
 		}
-		material.deactivate();
-		audit.recordMaterial(adminId, AuditAction.MATERIAL_DEACTIVATED, material);
+		removals.deactivate(material, adminId);
 	}
 
 	private Material find(String publicId) {

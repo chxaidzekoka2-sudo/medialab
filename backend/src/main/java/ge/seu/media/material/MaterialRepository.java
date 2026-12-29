@@ -1,5 +1,6 @@
 package ge.seu.media.material;
 
+import ge.seu.media.material.dto.ReviewRow;
 import jakarta.persistence.LockModeType;
 import java.util.List;
 import java.util.Optional;
@@ -45,19 +46,36 @@ public interface MaterialRepository extends Repository<Material, Long> {
 	@EntityGraph(attributePaths = "section")
 	Optional<Material> findByPublicIdAndCreatedById(String publicId, Long userId);
 
-	// განსახილველი: რედაქტორს საკუთარი არ უჩანს.
-	@EntityGraph(attributePaths = { "section", "createdBy" })
-	@Query("""
-			select m from Material m
-			where m.status = ge.seu.media.material.MaterialStatus.PENDING
-			  and (:all = true or m.createdBy is null or m.createdBy.id <> :reviewerId)
+	// განსახილველი: ახალი მასალა, შესწორება, ადმინისთვის კი (all) მოხსნა და წაშლაც. რედაქტორს საკუთარი არ უჩანს.
+	@Query(value = """
+			select new ge.seu.media.material.dto.ReviewRow(m.publicId, coalesce(e.title, m.title), m.section.brand,
+			  c.firstName, c.lastName, coalesce(r.requestedAt, e.submittedAt, m.submittedAt), e.id, r.kind)
+			from Material m
+			left join m.createdBy c
+			left join MaterialEdit e on e.material = m and e.status = ge.seu.media.material.MaterialStatus.PENDING
+			left join MaterialRemoval r on r.material = m and r.decisionComment is null and :all = true
+			where (m.status = ge.seu.media.material.MaterialStatus.PENDING or e.id is not null or r.id is not null)
+			  and (:all = true or c.id is null or c.id <> :reviewerId)
+			order by coalesce(r.requestedAt, e.submittedAt, m.submittedAt), m.id
+			""", countQuery = """
+			select count(m)
+			from Material m
+			left join m.createdBy c
+			left join MaterialEdit e on e.material = m and e.status = ge.seu.media.material.MaterialStatus.PENDING
+			left join MaterialRemoval r on r.material = m and r.decisionComment is null and :all = true
+			where (m.status = ge.seu.media.material.MaterialStatus.PENDING or e.id is not null or r.id is not null)
+			  and (:all = true or c.id is null or c.id <> :reviewerId)
 			""")
-	Page<Material> findPending(long reviewerId, boolean all, Pageable pageable);
+	Page<ReviewRow> findPending(long reviewerId, boolean all, Pageable pageable);
 
 	@Query("""
-			select count(m) from Material m
-			where m.status = ge.seu.media.material.MaterialStatus.PENDING
-			  and (:all = true or m.createdBy is null or m.createdBy.id <> :reviewerId)
+			select count(m)
+			from Material m
+			left join m.createdBy c
+			left join MaterialEdit e on e.material = m and e.status = ge.seu.media.material.MaterialStatus.PENDING
+			left join MaterialRemoval r on r.material = m and r.decisionComment is null and :all = true
+			where (m.status = ge.seu.media.material.MaterialStatus.PENDING or e.id is not null or r.id is not null)
+			  and (:all = true or c.id is null or c.id <> :reviewerId)
 			""")
 	long countPending(long reviewerId, boolean all);
 
@@ -69,11 +87,17 @@ public interface MaterialRepository extends Repository<Material, Long> {
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("""
 			select m from Material m
-			where m.createdBy.id = :userId and m.status = ge.seu.media.material.MaterialStatus.PENDING
+			where m.createdBy.id = :userId
+			  and (m.status = ge.seu.media.material.MaterialStatus.PENDING
+			    or exists (select 1 from MaterialEdit e
+			               where e.material = m and e.status = ge.seu.media.material.MaterialStatus.PENDING)
+			    or exists (select 1 from MaterialRemoval r where r.material = m and r.decisionComment is null))
 			""")
 	List<Material> findPendingForUpdate(long userId);
 
 	Material save(Material material);
+
+	void delete(Material material);
 
 	@Query("""
 			select distinct m.academicYear from Material m

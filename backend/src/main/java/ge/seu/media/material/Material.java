@@ -23,7 +23,7 @@ import org.hibernate.annotations.ListIndexBase;
 
 @Entity
 @Table(name = "material")
-public class Material {
+public class Material extends MaterialContent {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,15 +40,6 @@ public class Material {
 	@JoinColumn(name = "created_by")
 	private User createdBy;
 
-	private String title;
-
-	private String description;
-
-	private Integer academicYear;
-
-	@Enumerated(EnumType.STRING)
-	private Semester semester;
-
 	@Enumerated(EnumType.STRING)
 	private MaterialStatus status;
 
@@ -63,20 +54,6 @@ public class Material {
 	private User decidedBy;
 
 	private Instant decidedAt;
-
-	private String coverUrl;
-
-	private Integer durationSeconds;
-
-	private Integer photoCount;
-
-	private String audioUrl;
-
-	private String transcript;
-
-	private String videoUrl;
-
-	private String pdfUrl;
 
 	@ElementCollection
 	@CollectionTable(name = "material_photo", joinColumns = @JoinColumn(name = "material_id"))
@@ -103,50 +80,13 @@ public class Material {
 		this.status = MaterialStatus.DRAFT;
 	}
 
-	public void describe(String title, String description, int academicYear, Semester semester, String coverUrl,
-			List<MaterialAuthor> newAuthors) {
-		this.title = title;
-		this.description = description;
-		this.academicYear = academicYear;
-		this.semester = semester;
-		this.coverUrl = coverUrl;
-		authors.clear();
-		authors.addAll(newAuthors);
-	}
-
-	// ინახება მხოლოდ განყოფილების შესაბამისი ნამუშევარი.
-	public void attachWork(String pdfUrl, String audioUrl, String transcript, String videoUrl, Integer durationSeconds,
-			List<String> newPhotos) {
-		var code = section.getCode();
-		this.pdfUrl = code == SectionCode.PRINT_MEDIA ? pdfUrl : null;
-		this.audioUrl = code == SectionCode.ON_AIR ? audioUrl : null;
-		this.transcript = code == SectionCode.ON_AIR ? transcript : null;
-		this.videoUrl = code == SectionCode.TV ? videoUrl : null;
-		this.durationSeconds = code == SectionCode.ON_AIR || code == SectionCode.TV ? durationSeconds : null;
-		photos.clear();
-		if (code == SectionCode.FRAME) {
-			photos.addAll(newPhotos);
-		}
-		photoCount = photos.isEmpty() ? null : photos.size();
-	}
-
-	public boolean isComplete() {
-		var work = switch (section.getCode()) {
-			case PRINT_MEDIA -> pdfUrl != null;
-			case ON_AIR -> audioUrl != null;
-			case TV -> videoUrl != null;
-			case FRAME -> !photos.isEmpty();
-		};
-		return work && !title.isBlank() && !description.isBlank() && coverUrl != null && !authors.isEmpty();
-	}
-
 	public boolean isCreatedBy(long userId) {
 		return createdBy != null && createdBy.getId() == userId;
 	}
 
-	// გაგზავნილს და გამოქვეყნებულს დამმატებელი პირდაპირ ვეღარ ცვლის.
+	// გამოქვეყნებულისას შესწორება ცალკე ინახება.
 	public boolean isEditableByCreator() {
-		return status == MaterialStatus.DRAFT || status == MaterialStatus.RETURNED;
+		return status == MaterialStatus.DRAFT || status == MaterialStatus.RETURNED || status == MaterialStatus.PUBLISHED;
 	}
 
 	public void submit(Instant now) {
@@ -193,24 +133,9 @@ public class Material {
 		return publicId;
 	}
 
+	@Override
 	public Section getSection() {
 		return section;
-	}
-
-	public String getTitle() {
-		return title;
-	}
-
-	public String getDescription() {
-		return description;
-	}
-
-	public Integer getAcademicYear() {
-		return academicYear;
-	}
-
-	public Semester getSemester() {
-		return semester;
 	}
 
 	public Instant getPublishedAt() {
@@ -233,38 +158,12 @@ public class Material {
 		return createdBy == null ? null : createdBy.getFirstName() + " " + createdBy.getLastName();
 	}
 
-	public String getCoverUrl() {
-		return coverUrl;
-	}
-
-	public Integer getDurationSeconds() {
-		return durationSeconds;
-	}
-
-	public Integer getPhotoCount() {
-		return photoCount;
-	}
-
-	public String getAudioUrl() {
-		return audioUrl;
-	}
-
-	public String getTranscript() {
-		return transcript;
-	}
-
-	public String getVideoUrl() {
-		return videoUrl;
-	}
-
-	public String getPdfUrl() {
-		return pdfUrl;
-	}
-
+	@Override
 	public List<String> getPhotos() {
 		return photos;
 	}
 
+	@Override
 	public List<MaterialAuthor> getAuthors() {
 		return authors;
 	}

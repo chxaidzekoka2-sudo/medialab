@@ -108,9 +108,9 @@ class MyMaterialTests {
 		send(nino, post("/my/materials/" + id + "/submit")).andExpect(status().isConflict());
 		mvc.perform(get("/materials/" + id)).andExpect(status().isNotFound());
 
-		// გამოქვეყნებულის პირდაპირ შეცვლაც არ შეიძლება.
+		// გამოქვეყნებულის ცვლილება მხოლოდ შესწორებად ინახება: საიტზე ძველი ვერსია რჩება.
 		send(boss, post("/admin/materials/" + id + "/publish")).andExpect(status().isNoContent());
-		send(nino, put("/my/materials/" + id).content(body("გვიან", "/c.jpg"))).andExpect(status().isConflict());
+		send(nino, put("/my/materials/" + id).content(body("გვიან", "/c.jpg"))).andExpect(status().isOk());
 		mvc.perform(get("/materials/" + id)).andExpect(jsonPath("$.material.title").value("სრული"));
 	}
 

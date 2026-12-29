@@ -1,6 +1,10 @@
 import { z } from "zod";
 import { materialDetailSchema } from "@/api/materials/types";
 
+// რა ელოდება გადაწყვეტილებას; მოხსნასა და წაშლას მხოლოდ ადმინი იღებს.
+export const reviewKinds = ["MATERIAL", "EDIT", "DEACTIVATE", "DELETE"] as const;
+export type ReviewKind = (typeof reviewKinds)[number];
+
 export const reviewPageSchema = z.object({
   items: z.array(
     z.object({
@@ -9,6 +13,7 @@ export const reviewPageSchema = z.object({
       sectionBrand: z.string(),
       creatorName: z.string().nullable(),
       submittedAt: z.string(),
+      kind: z.enum(reviewKinds),
     }),
   ),
   page: z.number(),
@@ -19,10 +24,30 @@ export const reviewSchema = z.object({
   detail: materialDetailSchema,
   creatorName: z.string().nullable(),
   submittedAt: z.string(),
+  kind: z.enum(reviewKinds),
+  // შესწორების ველები, რომლებიც საიტის ვერსიისგან განსხვავდება.
+  changed: z.array(
+    z.enum([
+      "title",
+      "description",
+      "coverUrl",
+      "academicYear",
+      "semester",
+      "authors",
+      "pdfUrl",
+      "audioUrl",
+      "transcript",
+      "videoUrl",
+      "durationSeconds",
+      "photos",
+    ]),
+  ),
 });
 
 export const commentSchema = z.string().trim().min(1).max(2000);
 
 export type ReviewPage = z.infer<typeof reviewPageSchema>;
 export type Review = z.infer<typeof reviewSchema>;
-export type RefusalInput = { publicId: string; comment: string };
+// kind: რას ხედავდა გადამწყვეტი; თუ მოთხოვნა ამასობაში შეიცვალა, ბექი უარს ამბობს.
+export type DecisionInput = { publicId: string; kind: ReviewKind };
+export type RefusalInput = DecisionInput & { comment: string };

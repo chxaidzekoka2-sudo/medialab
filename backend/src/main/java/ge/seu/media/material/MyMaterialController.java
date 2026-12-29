@@ -4,6 +4,7 @@ import ge.seu.media.auth.AccountPrincipal;
 import ge.seu.media.material.dto.AdminMaterialPageResponse;
 import ge.seu.media.material.dto.AdminMaterialResponse;
 import ge.seu.media.material.dto.MaterialRequest;
+import ge.seu.media.material.dto.RemovalRequest;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableDefault;
@@ -57,5 +58,12 @@ public class MyMaterialController {
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void submit(@AuthenticationPrincipal AccountPrincipal me, @PathVariable String publicId) {
 		service.submit(me.userId(), publicId);
+	}
+
+	@PostMapping("/{publicId}/removal")
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public void requestRemoval(@AuthenticationPrincipal AccountPrincipal me, @PathVariable String publicId,
+			@Valid @RequestBody RemovalRequest request) {
+		service.requestRemoval(me.userId(), publicId, request.kind());
 	}
 }

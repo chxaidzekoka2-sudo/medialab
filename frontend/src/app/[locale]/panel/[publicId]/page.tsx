@@ -5,6 +5,8 @@ import { RoleGuard } from "@/components/admin/RoleGuard";
 import { AdminHeading } from "@/components/admin/AdminHeading";
 import { DecisionNote } from "@/components/panel/DecisionNote";
 import { MyMaterialForm } from "@/components/panel/MyMaterialForm";
+import { RemovalActions } from "@/components/panel/RemovalActions";
+import { canEdit } from "@/components/panel/canEdit";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 type Props = PageProps<"/[locale]/panel/[publicId]">;
@@ -21,7 +23,10 @@ async function Content({ params }: { params: Props["params"] }) {
     <div className="flex flex-col gap-8">
       <AdminHeading title={item.title} backHref="/panel" backLabel={t("panel.title")} />
       <DecisionNote item={item} />
-      <MyMaterialForm key={item.publicId} item={item} defaultYear={item.academicYear} />
+      {item.status === "PUBLISHED" && canEdit(item) && <p className="max-w-3xl text-body text-ink">{t("panel.editHint")}</p>}
+      {/* გადაწყვეტილების შემდეგ ფორმა თავიდან ივსება. */}
+      <MyMaterialForm key={`${item.publicId}-${item.change.editStatus}`} item={item} defaultYear={item.academicYear} />
+      <RemovalActions item={item} />
     </div>
   );
 }

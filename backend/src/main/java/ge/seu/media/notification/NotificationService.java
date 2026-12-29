@@ -38,11 +38,11 @@ public class NotificationService {
 
 	// MANDATORY: შეტყობინება იმავე ტრანზაქციაში იწერება, რომელშიც თვითონ მოქმედება.
 	@Transactional(propagation = Propagation.MANDATORY)
-	public void materialSubmitted(Material material) {
-		users.findByRoleStateAndRoleIn(RoleState.ACTIVE, List.of(Role.EDITOR, Role.ADMIN)).stream()
+	public void decisionNeeded(Material material, NotificationKind kind) {
+		var deciders = kind.isForAdmin() ? List.of(Role.ADMIN) : List.of(Role.EDITOR, Role.ADMIN);
+		users.findByRoleStateAndRoleIn(RoleState.ACTIVE, deciders).stream()
 				.filter(reviewer -> !material.isCreatedBy(reviewer.getId()))
-				.forEach(reviewer -> notifications.save(
-						Notification.aboutMaterial(reviewer, NotificationKind.MATERIAL_SUBMITTED, material)));
+				.forEach(reviewer -> notifications.save(Notification.aboutMaterial(reviewer, kind, material)));
 	}
 
 	// საკუთარ გადაწყვეტილებაზე შეტყობინება არ იქმნება.

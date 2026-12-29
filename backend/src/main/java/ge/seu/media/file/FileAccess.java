@@ -21,6 +21,10 @@ class FileAccess {
 				                 or (m.status = 'PENDING' and :editor))
 				                 and (m.cover_url = :url or m.pdf_url = :url
 				                   or exists (select 1 from material_photo p where p.material_id = m.id and p.url = :url)))
+				    or exists (select 1 from material_edit e join material m on m.id = e.material_id
+				               where (m.created_by = cast(:user as bigint) or (e.status = 'PENDING' and :editor))
+				                 and (e.cover_url = :url or e.pdf_url = :url
+				                   or exists (select 1 from material_edit_photo p where p.edit_id = e.id and p.url = :url)))
 				    or exists (select 1 from news where status = 'PUBLISHED' and image_url = :url)
 				""").param("url", url).param("user", userId).param("editor", editor).query(Boolean.class).single();
 	}

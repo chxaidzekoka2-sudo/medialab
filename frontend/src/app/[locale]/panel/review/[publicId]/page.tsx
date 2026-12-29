@@ -7,6 +7,7 @@ import { formatDateTime } from "@/components/material/format";
 import { DecisionPanel } from "@/components/review/DecisionPanel";
 import { Cover } from "@/components/ui/Cover";
 import { StateMessage } from "@/components/ui/StateMessage";
+import { Link } from "@/i18n/navigation";
 
 type Props = PageProps<"/[locale]/panel/review/[publicId]">;
 
@@ -25,7 +26,30 @@ async function Content({ params }: { params: Props["params"] }) {
           <p className="text-body text-muted">
             {[review.creatorName, formatDateTime(review.submittedAt)].filter(Boolean).join(" · ")}
           </p>
-          <DecisionPanel key={publicId} publicId={publicId} />
+          {review.kind !== "MATERIAL" && (
+            <div className="max-w-3xl rounded-base bg-surface p-4 text-body text-ink">
+              <p className="font-bold">{t(`review.kinds.${review.kind}`)}</p>
+              <p>{t(`review.about.${review.kind}`)}</p>
+              {review.kind === "EDIT" && (
+                <>
+                  <p className="mt-2">
+                    {review.changed.length > 0
+                      ? t("review.changed", { fields: review.changed.map((field) => t(`admin.form.fields.${field}`)).join(", ") })
+                      : t("review.unchanged")}
+                  </p>
+                  <Link href={`/m/${publicId}`} className="mt-2 inline-block font-bold text-navy underline">
+                    {t("review.current")}
+                  </Link>
+                </>
+              )}
+            </div>
+          )}
+          <DecisionPanel
+            key={`${publicId}-${review.kind}`}
+            publicId={publicId}
+            kind={review.kind}
+            title={review.detail.material.title}
+          />
           <div className="border-t border-line pt-8">
             <MaterialView detail={review.detail} />
           </div>
