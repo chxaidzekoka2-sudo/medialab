@@ -1,12 +1,10 @@
 package ge.seu.media.auth;
 
+import ge.seu.media.mail.Mailer;
 import ge.seu.media.user.User;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.mail.SimpleMailMessage;
-import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
@@ -17,16 +15,14 @@ public class LinkSender {
 
 	private static final Logger log = LoggerFactory.getLogger(LinkSender.class);
 
-	private final ObjectProvider<JavaMailSender> mail;
+	private final Mailer mailer;
 	private final String appUrl;
-	private final String from;
 	private final boolean logLinks;
 
-	public LinkSender(ObjectProvider<JavaMailSender> mail, @Value("${app.url}") String appUrl,
-			@Value("${app.mail.from}") String from, @Value("${app.mail.log-links}") boolean logLinks) {
-		this.mail = mail;
+	public LinkSender(Mailer mailer, @Value("${app.url}") String appUrl,
+			@Value("${app.mail.log-links}") boolean logLinks) {
+		this.mailer = mailer;
 		this.appUrl = appUrl;
-		this.from = from;
 		this.logLinks = logLinks;
 	}
 
@@ -64,8 +60,7 @@ public class LinkSender {
 	}
 
 	private void deliver(String to, String subject, String body, String link) {
-		var sender = mail.getIfAvailable();
-		if (sender == null) {
+		if (!mailer.isConnected()) {
 			if (logLinks) {
 				log.info("მეილი არ არის მიერთებული. ბმული {}-სთვის: {}", to, link);
 			} else {
@@ -73,13 +68,8 @@ public class LinkSender {
 			}
 			return;
 		}
-		var message = new SimpleMailMessage();
-		message.setFrom(from);
-		message.setTo(to);
-		message.setSubject(subject);
-		message.setText(body);
 		try {
-			sender.send(message);
+			mailer.send(to, subject, body);
 		} catch (RuntimeException e) {
 			log.error("წერილი ვერ გაიგზავნა", e);
 		}

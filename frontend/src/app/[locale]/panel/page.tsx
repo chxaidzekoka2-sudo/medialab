@@ -1,15 +1,21 @@
 import { getTranslations } from "next-intl/server";
 import { getMe } from "@/api/auth/me";
 import { getMyMaterials } from "@/api/materials/my-list";
+import { getSummary } from "@/api/notifications/summary";
 import { AdminHeading } from "@/components/admin/AdminHeading";
 import { RoleGuard } from "@/components/admin/RoleGuard";
+import { SummaryCount } from "@/components/notifications/SummaryCount";
 import { MyMaterialsTable } from "@/components/panel/MyMaterialsTable";
 import { StateMessage } from "@/components/ui/StateMessage";
 import { Link } from "@/i18n/navigation";
 
 async function Content() {
   const t = await getTranslations();
-  const [me, firstPage] = await Promise.all([getMe().catch(() => null), getMyMaterials().catch(() => null)]);
+  const [me, summary, firstPage] = await Promise.all([
+    getMe().catch(() => null),
+    getSummary().catch(() => null),
+    getMyMaterials().catch(() => null),
+  ]);
 
   return (
     <div className="flex flex-col gap-8">
@@ -21,8 +27,13 @@ async function Content() {
         {me && me.role !== "UPLOADER" && (
           <Link href="/panel/review" className="text-body font-bold text-navy underline">
             {t("review.title")}
+            {summary && <SummaryCount of="reviews" initial={summary} />}
           </Link>
         )}
+        <Link href="/panel/notifications" className="text-body font-bold text-navy underline">
+          {t("notifications.title")}
+          {summary && <SummaryCount of="unread" initial={summary} />}
+        </Link>
       </div>
       {firstPage ? <MyMaterialsTable firstPage={firstPage} /> : <StateMessage state="error" text={t("states.error")} />}
     </div>

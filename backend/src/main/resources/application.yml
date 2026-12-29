@@ -19,6 +19,12 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+  mail:
+    # გათიშულ მეილის სერვერს 15 წამზე მეტხანს არ ველოდებით.
+    properties:
+      mail.smtp.connectiontimeout: 15000
+      mail.smtp.timeout: 15000
+      mail.smtp.writetimeout: 15000
 
 server:
   port: 3001
@@ -60,3 +66,5 @@ app:
   mail:
     from: ${MAIL_FROM:no-reply@seu.edu.ge}
     log-links: ${MAIL_LOG_LINKS:false}
+    # რამდენ ხანში ერთხელ მოწმდება გასაგზავნი შეტყობინებები.
+    interval: 15s

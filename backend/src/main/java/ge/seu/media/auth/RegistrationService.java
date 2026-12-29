@@ -4,6 +4,7 @@ import ge.seu.media.audit.AuditAction;
 import ge.seu.media.audit.AuditService;
 import ge.seu.media.auth.dto.RegisterRequest;
 import ge.seu.media.error.EmailDomainException;
+import ge.seu.media.notification.NotificationService;
 import ge.seu.media.user.EmailDomain;
 import ge.seu.media.user.RoleState;
 import ge.seu.media.user.User;
@@ -23,9 +24,10 @@ public class RegistrationService {
 	private final LinkSender links;
 	private final RateLimiter limiter;
 	private final AuditService audit;
+	private final NotificationService notifications;
 
 	public RegistrationService(UserRepository users, EmailDomain domain, Passwords passwords, TokenService tokens,
-			LinkSender links, RateLimiter limiter, AuditService audit) {
+			LinkSender links, RateLimiter limiter, AuditService audit, NotificationService notifications) {
 		this.users = users;
 		this.domain = domain;
 		this.passwords = passwords;
@@ -33,6 +35,7 @@ public class RegistrationService {
 		this.links = links;
 		this.limiter = limiter;
 		this.audit = audit;
+		this.notifications = notifications;
 	}
 
 	// პასუხი ყოველთვის ერთნაირია: არ ვამხელთ, უკვე რეგისტრირებულია თუ არა მეილი.
@@ -70,6 +73,7 @@ public class RegistrationService {
 		if (user.getRoleState() == RoleState.UNCONFIRMED) {
 			user.confirmEmail();
 			audit.record(user.getId(), AuditAction.REQUESTED, user);
+			notifications.roleRequested(user);
 		}
 	}
 }

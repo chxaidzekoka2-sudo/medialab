@@ -388,5 +388,22 @@
     "rejectComment": "Reason for rejection",
     "commentRequired": "This text is required",
     "decided": "This material is no longer waiting for review"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "text": "Notification",
+    "new": "New",
+    "readAll": "Mark all as read",
+    "empty": "There are no notifications yet",
+    "failedEmails": "Emails that could not be sent: {count}. Check the mail server.",
+    "kinds": {
+      "MATERIAL_SUBMITTED": "{name} submitted “{title}” for approval",
+      "MATERIAL_APPROVED": "Your material “{title}” was approved and published",
+      "MATERIAL_RETURNED": "Your material “{title}” was returned for changes",
+      "MATERIAL_REJECTED": "Your material “{title}” was rejected",
+      "ROLE_REQUESTED": "{name} is waiting for registration approval",
+      "ROLE_APPROVED": "Your registration was approved",
+      "ROLE_REJECTED": "Your registration was rejected"
+    }
   }
 }

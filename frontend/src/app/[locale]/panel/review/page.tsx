@@ -1,19 +1,17 @@
 import { getTranslations } from "next-intl/server";
-import { getMe } from "@/api/auth/me";
 import { getReviews } from "@/api/review/list";
-import { AdminHeading } from "@/components/admin/AdminHeading";
 import { RoleGuard } from "@/components/admin/RoleGuard";
+import { PanelHeading } from "@/components/panel/PanelHeading";
 import { ReviewTable } from "@/components/review/ReviewTable";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 async function Content() {
   const t = await getTranslations();
-  const [me, firstPage] = await Promise.all([getMe().catch(() => null), getReviews().catch(() => null)]);
-  const back = me?.role === "ADMIN" ? { href: "/admin", label: t("admin.title") } : { href: "/panel", label: t("panel.title") };
+  const firstPage = await getReviews().catch(() => null);
 
   return (
     <div className="flex flex-col gap-8">
-      <AdminHeading title={t("review.title")} backHref={back.href} backLabel={back.label} />
+      <PanelHeading title={t("review.title")} />
       {firstPage ? <ReviewTable firstPage={firstPage} /> : <StateMessage state="error" text={t("states.error")} />}
     </div>
   );

@@ -9,6 +9,8 @@ import ge.seu.media.material.dto.AdminMaterialPageResponse;
 import ge.seu.media.material.dto.AdminMaterialResponse;
 import ge.seu.media.material.dto.AdminMaterialRow;
 import ge.seu.media.material.dto.MaterialRequest;
+import ge.seu.media.notification.NotificationKind;
+import ge.seu.media.notification.NotificationService;
 import java.time.Instant;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,11 +24,14 @@ public class AdminMaterialService {
 	private final MaterialRepository materials;
 	private final MaterialWriter writer;
 	private final AuditService audit;
+	private final NotificationService notifications;
 
-	public AdminMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit) {
+	public AdminMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit,
+			NotificationService notifications) {
 		this.materials = materials;
 		this.writer = writer;
 		this.audit = audit;
+		this.notifications = notifications;
 	}
 
 	@Transactional(readOnly = true)
@@ -70,8 +75,13 @@ public class AdminMaterialService {
 		if (!material.isComplete()) {
 			throw new IncompleteException();
 		}
+		// გაგზავნილის პირდაპირ გამოქვეყნებაც დამტკიცებაა: დამმატებელი ამას იგებს.
+		var submitted = material.getStatus() == MaterialStatus.PENDING;
 		material.publish(Instant.now());
 		audit.recordMaterial(adminId, AuditAction.MATERIAL_PUBLISHED, material);
+		if (submitted) {
+			notifications.materialDecided(material, NotificationKind.MATERIAL_APPROVED, adminId);
+		}
 	}
 
 	@Transactional

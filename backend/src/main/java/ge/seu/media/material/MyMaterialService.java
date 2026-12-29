@@ -9,6 +9,7 @@ import ge.seu.media.material.dto.AdminMaterialPageResponse;
 import ge.seu.media.material.dto.AdminMaterialResponse;
 import ge.seu.media.material.dto.AdminMaterialRow;
 import ge.seu.media.material.dto.MaterialRequest;
+import ge.seu.media.notification.NotificationService;
 import java.time.Instant;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -23,11 +24,14 @@ public class MyMaterialService {
 	private final MaterialRepository materials;
 	private final MaterialWriter writer;
 	private final AuditService audit;
+	private final NotificationService notifications;
 
-	public MyMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit) {
+	public MyMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit,
+			NotificationService notifications) {
 		this.materials = materials;
 		this.writer = writer;
 		this.audit = audit;
+		this.notifications = notifications;
 	}
 
 	@Transactional(readOnly = true)
@@ -67,6 +71,7 @@ public class MyMaterialService {
 		}
 		material.submit(Instant.now());
 		audit.recordMaterial(userId, AuditAction.MATERIAL_SUBMITTED, material);
+		notifications.materialSubmitted(material);
 	}
 
 	// როლის გაუქმებისას მოლოდინში მყოფი მასალები ისევ მონახაზი ხდება.

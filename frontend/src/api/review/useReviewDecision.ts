@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
-const lists = ["review", "admin-materials", "my-materials", "materials", "audit"];
+const lists = ["review", "admin-materials", "my-materials", "materials", "audit", "summary"];
 
 // სიები ახლდება შეცდომისასაც (მაგ. სხვამ უკვე გადაწყვიტა).
 export function useReviewDecision<Input>(mutationFn: (input: Input) => Promise<void>) {

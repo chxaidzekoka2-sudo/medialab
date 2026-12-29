@@ -17,6 +17,10 @@ public interface UserRepository extends JpaRepository<User, Long> {
 
 	boolean existsByRoleAndRoleState(Role role, RoleState roleState);
 
+	long countByRoleState(RoleState roleState);
+
+	List<User> findByRoleStateAndRoleIn(RoleState roleState, Collection<Role> roles);
+
 	Page<User> findByRoleState(RoleState roleState, Pageable pageable);
 
 	Page<User> findByRoleStateIn(Collection<RoleState> states, Pageable pageable);

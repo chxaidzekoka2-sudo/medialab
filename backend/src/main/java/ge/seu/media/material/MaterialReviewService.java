@@ -8,6 +8,8 @@ import ge.seu.media.error.NotFoundException;
 import ge.seu.media.material.dto.ReviewPageResponse;
 import ge.seu.media.material.dto.ReviewResponse;
 import ge.seu.media.material.dto.ReviewRow;
+import ge.seu.media.notification.NotificationKind;
+import ge.seu.media.notification.NotificationService;
 import ge.seu.media.user.Role;
 import ge.seu.media.user.User;
 import ge.seu.media.user.UserRepository;
@@ -25,11 +27,14 @@ public class MaterialReviewService {
 	private final MaterialRepository materials;
 	private final UserRepository users;
 	private final AuditService audit;
+	private final NotificationService notifications;
 
-	public MaterialReviewService(MaterialRepository materials, UserRepository users, AuditService audit) {
+	public MaterialReviewService(MaterialRepository materials, UserRepository users, AuditService audit,
+			NotificationService notifications) {
 		this.materials = materials;
 		this.users = users;
 		this.audit = audit;
+		this.notifications = notifications;
 	}
 
 	// ძველი მოთხოვნა პირველია.
@@ -58,6 +63,7 @@ public class MaterialReviewService {
 		}
 		material.approve(reviewer, Instant.now());
 		audit.recordMaterial(reviewerId, AuditAction.MATERIAL_APPROVED, material);
+		notifications.materialDecided(material, NotificationKind.MATERIAL_APPROVED, reviewerId);
 	}
 
 	@Transactional
@@ -66,6 +72,7 @@ public class MaterialReviewService {
 		var material = findPending(reviewer, publicId);
 		material.refuse(MaterialStatus.RETURNED, comment.strip(), reviewer, Instant.now());
 		audit.recordMaterial(reviewerId, AuditAction.MATERIAL_RETURNED, material);
+		notifications.materialDecided(material, NotificationKind.MATERIAL_RETURNED, reviewerId);
 	}
 
 	@Transactional
@@ -74,6 +81,7 @@ public class MaterialReviewService {
 		var material = findPending(reviewer, publicId);
 		material.refuse(MaterialStatus.REJECTED, comment.strip(), reviewer, Instant.now());
 		audit.recordMaterial(reviewerId, AuditAction.MATERIAL_REJECTED, material);
+		notifications.materialDecided(material, NotificationKind.MATERIAL_REJECTED, reviewerId);
 	}
 
 	// ჩაკეტვით: ერთ მასალაზე ორი სხვადასხვა გადაწყვეტილება ვერ ჩაიწერება.

@@ -4,6 +4,8 @@ import ge.seu.media.audit.AuditAction;
 import ge.seu.media.audit.AuditService;
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.NotFoundException;
+import ge.seu.media.notification.NotificationKind;
+import ge.seu.media.notification.NotificationService;
 import ge.seu.media.user.dto.RoleRequestPageResponse;
 import ge.seu.media.user.dto.RoleRequestResponse;
 import org.springframework.data.domain.PageRequest;
@@ -18,10 +20,12 @@ public class RoleRequestService {
 
 	private final UserRepository users;
 	private final AuditService audit;
+	private final NotificationService notifications;
 
-	public RoleRequestService(UserRepository users, AuditService audit) {
+	public RoleRequestService(UserRepository users, AuditService audit, NotificationService notifications) {
 		this.users = users;
 		this.audit = audit;
+		this.notifications = notifications;
 	}
 
 	// ძველი მოთხოვნა პირველია.
@@ -54,6 +58,7 @@ public class RoleRequestService {
 		user.describe(user.getFirstName(), user.getLastName(), role);
 		user.changeState(RoleState.REQUESTED);
 		audit.record(userId, AuditAction.REQUESTED, user);
+		notifications.roleRequested(user);
 	}
 
 	private void decide(long id, RoleState decision, AuditAction action, long adminId) {
@@ -63,5 +68,7 @@ public class RoleRequestService {
 		}
 		user.changeState(decision);
 		audit.record(adminId, action, user);
+		notifications.roleDecided(user,
+				decision == RoleState.ACTIVE ? NotificationKind.ROLE_APPROVED : NotificationKind.ROLE_REJECTED);
 	}
 }

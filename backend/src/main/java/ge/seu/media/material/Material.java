@@ -225,6 +225,10 @@ public class Material {
 		return decisionComment;
 	}
 
+	public User getCreatedBy() {
+		return createdBy;
+	}
+
 	public String getCreatorName() {
 		return createdBy == null ? null : createdBy.getFirstName() + " " + createdBy.getLastName();
 	}

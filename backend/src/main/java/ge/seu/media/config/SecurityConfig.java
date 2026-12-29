@@ -42,7 +42,7 @@ public class SecurityConfig {
 								"/auth/reset").permitAll()
 						.requestMatchers("/admin/**").hasRole("ADMIN")
 						.requestMatchers("/review/**").hasAnyRole("EDITOR", "ADMIN")
-						.requestMatchers("/my/**", "/files").hasAnyRole("UPLOADER", "EDITOR", "ADMIN")
+						.requestMatchers("/my/**", "/files", "/notifications/**").hasAnyRole("UPLOADER", "EDITOR", "ADMIN")
 						.anyRequest().authenticated())
 				.exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
 				.build();

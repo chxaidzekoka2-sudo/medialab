@@ -54,6 +54,13 @@ public interface MaterialRepository extends Repository<Material, Long> {
 			""")
 	Page<Material> findPending(long reviewerId, boolean all, Pageable pageable);
 
+	@Query("""
+			select count(m) from Material m
+			where m.status = ge.seu.media.material.MaterialStatus.PENDING
+			  and (:all = true or m.createdBy is null or m.createdBy.id <> :reviewerId)
+			""")
+	long countPending(long reviewerId, boolean all);
+
 	// ჩაკეტვა: ამტვირთავის შესწორება და ადმინის გამოქვეყნება ერთმანეთს ვერ გადაფარავს.
 	@Lock(LockModeType.PESSIMISTIC_WRITE)
 	@Query("select m from Material m where m.publicId = :publicId")
