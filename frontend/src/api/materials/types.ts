@@ -86,6 +86,9 @@ export const adminMaterialPageSchema = z.object({
 const file = z.string().trim().max(500).regex(/^(|https:\/\/\S+|\/(?!\/)\S*)$/);
 const youtube = /^(|https:\/\/(www\.|m\.)?(youtube\.com\/(watch\?(\S*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)[\w-]{11}([?&#]\S*)?)$/;
 
+// ერთი ჩანაწერის ბმული; ფლეილისტი და მოკლე on.soundcloud.com ფლეერში არ ირთვება.
+const soundcloud = /^(|https:\/\/(www\.|m\.)?soundcloud\.com\/[\w-]+\/(?!(sets|tracks|albums|likes|reposts)([\/?#]|$))[\w-]+(\/s-\w+)?\/?([?#]\S*)?)$/;
+
 // ფორმის შემოწმება; იგივე წესები ბექშიც მოწმდება.
 export const materialInputSchema = z.object({
   section: z.enum(sectionCodes),
@@ -98,7 +101,7 @@ export const materialInputSchema = z.object({
     .array(z.object({ firstName: z.string().trim().min(1).max(100), lastName: z.string().trim().min(1).max(100), role: z.string().trim().min(1).max(100), supervisor: z.boolean().default(false), email: z.string().trim().max(200).default("") }))
     .max(10),
   pdfUrl: file,
-  audioUrl: z.string().trim().max(500).regex(/^(|https:\/\/\S+)$/),
+  audioUrl: z.string().trim().max(500).regex(soundcloud),
   transcript: z.string().max(100000),
   body: z.string().max(100000),
   videoUrl: z.string().trim().max(500).regex(youtube),

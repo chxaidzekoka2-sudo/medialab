@@ -1,8 +1,10 @@
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import { useTranslations } from "next-intl";
 import type { MaterialDetail } from "@/api/materials/types";
+import { listAuthors } from "@/components/material/format";
+import { soundcloudTrack } from "@/components/player/soundcloud";
 import { Cover } from "@/components/ui/Cover";
 import { StateMessage } from "@/components/ui/StateMessage";
+import { AudioPlayer } from "./AudioPlayer";
 import { DetailLayout } from "./DetailLayout";
 import { Transcript } from "./Transcript";
 
@@ -10,21 +12,19 @@ import { Transcript } from "./Transcript";
 export function AudioDetail({ detail }: { detail: MaterialDetail }) {
   const t = useTranslations("audio");
   const { material, audioUrl, transcript } = detail;
+  const url = soundcloudTrack(audioUrl);
 
-  // აუდიოსერვისის ფლეერი სერვისის შერჩევის შემდეგ ჩაიდგმება.
-  const player = audioUrl ? (
-    <div className="rounded-base bg-surface p-6">
-      <a
-        href={audioUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-body font-bold text-navy underline"
-      >
-        {t("listen")}
-        <OpenInNewIcon fontSize="small" />
-      </a>
-      <p className="mt-1 text-meta text-muted">{t("newTab")}</p>
-    </div>
+  const player = url ? (
+    <AudioPlayer
+      track={{
+        id: material.publicId,
+        title: material.title,
+        authors: listAuthors(material),
+        coverUrl: material.coverUrl,
+        url,
+        durationMs: (material.durationSeconds ?? 0) * 1000,
+      }}
+    />
   ) : (
     <StateMessage state="error" text={t("unavailable")} />
   );

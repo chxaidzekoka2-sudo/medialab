@@ -32,7 +32,7 @@ export function formatDuration(seconds: number) {
 }
 
 // სიებსა და ბარათებში ხელმძღვანელი არ ჩანს (PUB-001, PUB-005).
-export function listAuthors(material: Material) {
+export function listAuthors(material: Pick<Material, "authors">) {
   return material.authors
     .filter((a) => !a.supervisor)
     .map((a) => `${a.firstName} ${a.lastName}`)

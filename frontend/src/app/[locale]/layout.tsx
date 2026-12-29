@@ -7,6 +7,7 @@ import { getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { QueryProvider } from "@/components/layout/QueryProvider";
+import { PlayerHost } from "@/components/player/PlayerHost";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 
@@ -52,6 +53,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
               <Header />
               {children}
               <Footer />
+              <PlayerHost />
             </QueryProvider>
           </NextIntlClientProvider>
         </AppRouterCacheProvider>

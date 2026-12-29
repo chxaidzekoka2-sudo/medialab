@@ -115,6 +115,22 @@ class AdminMaterialTests {
 	}
 
 	@Test
+	void audioLinkMustBeSoundCloudTrack() throws Exception {
+		var body = body("ON_AIR", "", "[]", "", "[]");
+		for (String link : new String[] { "https://soundcloud.com/seu-media/episode-1", "https://m.soundcloud.com/seu/ep_1?si=abc",
+				"https://soundcloud.com/seu/closed/s-AbC123" }) {
+			var id = create(body.replace("\"audioUrl\":\"\"", "\"audioUrl\":\"" + link + "\""));
+			mvc.perform(asAdmin(get("/admin/materials/" + id))).andExpect(jsonPath("$.audioUrl").value(link));
+		}
+		for (String link : new String[] { "https://example.com/audio", "https://soundcloud.com.example.com/a/b",
+				"https://example.com/https://soundcloud.com/a/b", "http://soundcloud.com/a/b", "https://soundcloud.com/seu",
+				"https://soundcloud.com/seu/sets/all", "https://on.soundcloud.com/AbC12" }) {
+			mvc.perform(asAdmin(post("/admin/materials")).content(body.replace("\"audioUrl\":\"\"", "\"audioUrl\":\"" + link + "\"")))
+					.andExpect(status().isBadRequest());
+		}
+	}
+
+	@Test
 	void rejectsBadLinksAndOtherRoles() throws Exception {
 		for (String content : new String[] { body("TV", "", "[]", "https://example.com/video", "[]"),
 				body("TV", "javascript:alert(1)", "[]", "", "[]"), body("FRAME", "", "[]", "", "[\"//evil/a.jpg\"]") }) {

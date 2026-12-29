@@ -88,8 +88,12 @@
     "prompt": "Type an author's first and last name in the field above."
   },
   "audio": {
-    "listen": "Listen on the audio service",
-    "newTab": "Opens in a new tab",
+    "player": "Audio player",
+    "play": "Play",
+    "pause": "Pause",
+    "seek": "Playback position",
+    "close": "Close player",
+    "failed": "The recording could not be loaded",
     "unavailable": "Audio is unavailable right now",
     "transcript": "Transcript",
     "noTranscript": "No transcript"
@@ -197,7 +201,7 @@
         "description": "description",
         "coverUrl": "cover link",
         "pdfUrl": "PDF link",
-        "audioUrl": "audio link",
+        "audioUrl": "audio link (SoundCloud)",
         "videoUrl": "video link (YouTube)",
         "durationSeconds": "duration (mm:ss)",
         "photos": "photos",
@@ -216,7 +220,7 @@
       "description": "Description",
       "coverUrl": "Cover image link",
       "pdfUrl": "PDF link",
-      "audioUrl": "Audio link (https)",
+      "audioUrl": "SoundCloud track link",
       "videoUrl": "YouTube video link",
       "duration": "Duration, mm:ss (optional)",
       "transcript": "Transcript (optional)",
