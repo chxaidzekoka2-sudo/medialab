@@ -58,6 +58,7 @@
 | განყოფილებების მართვა (TD-2.19, TD-8.17) | ადმინი: `frontend/src/app/[locale]/admin/sections/`; ლოგო: `frontend/src/components/section/SectionLogo.tsx` (ლოგოს გარეშე ძველი ხატულა ჩანს `bg-indigo text-sky`) |
 | Google-ით შესვლა (TD-2.7, TD-18.3) | ღილაკი: `frontend/src/components/auth/GoogleButton.tsx` (საერთო Button); დასრულება: `frontend/src/app/[locale]/register/google/` |
 | მუქი რეჟიმი | ფერები: `frontend/src/app/globals.css` (`[data-theme="dark"]`: იგივე სახელები, ბრენდის ლურჯზე; შავი არ გამოიყენება); ღილაკი: `frontend/src/components/layout/ThemeToggle.tsx`; ლოგო მუქი ფონისთვის: `frontend/public/seu-logo-dark.svg`. ახალი სახელები: `deep`, `on-deep` (მუქი ბლოკი და მასზე ტექსტი) |
+| მენიუ და გადასვლა | მონიშნული პუნქტი: `selected` (navy-ზე ოდნავ მუქი, მომხმარებლის თხოვნით, ბრენდბუქში არ არის; მუქ რეჟიმში თეთრი). ოქროსფერი ხაზი მონიშნულ პუნქტზე გადაცურავს (`MainMenu.tsx`). გვერდებს შორის რბილი გადასვლა და ჩატვირთვის ხაზი: `globals.css` (`.page`), `NavigationProgress.tsx` |
 | ვიდეო და ფოტორეპორტაჟი (სქემა არ არის) | `frontend/src/components/detail/` |
 | ჟურნალი, გადასაფურცლი (სქემა არ არის) | `frontend/src/components/detail/magazine/` |
 | სიახლეები, ჩვენ შესახებ, კონტაქტი (სქემა არ არის) | `frontend/src/components/news/`, `components/info/` |

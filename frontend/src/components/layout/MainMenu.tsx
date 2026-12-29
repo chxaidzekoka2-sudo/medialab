@@ -3,7 +3,7 @@
 import CloseIcon from '@mui/icons-material/Close';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useActiveSection } from "./activeSection";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ThemeToggle } from "./ThemeToggle";
@@ -24,15 +24,58 @@ export function MainMenu({ sections, stories }: { sections: SectionView[]; stori
   const [open, setOpen] = useState(false);
 
   const activeSection = useActiveSection();
+  // დაჭერისთანავე მონიშნული პუნქტი იცვლება, გვერდის ჩატვირთვას არ ელოდება.
+  const [pending, setPending] = useState<string | null>(null);
+  const [seenPath, setSeenPath] = useState(pathname);
+  if (seenPath !== pathname) {
+    setSeenPath(pathname);
+    setPending(null);
+  }
 
-  const item = (href: string, inside = false) => ({
-    href,
-    onClick: () => setOpen(false),
-    "aria-current": pathname === href ? ("page" as const) : inside ? true : undefined,
-    className: `flex flex-col justify-center border-b-2 py-2 lg:h-14 lg:py-0 ${
-      pathname === href || inside ? "border-gold text-navy" : "border-transparent hover:text-navy"
-    }`,
-  });
+  const ulRef = useRef<HTMLUListElement>(null);
+  const barRef = useRef<HTMLSpanElement>(null);
+  const selectedKey = pending ?? `${pathname}|${activeSection ?? ""}`;
+
+  // კომპიუტერზე ოქროსფერი ხაზი ერთია და მონიშნულ პუნქტზე გადაცურავს.
+  useLayoutEffect(() => {
+    const ul = ulRef.current;
+    const bar = barRef.current;
+    if (!ul || !bar) return;
+    const place = () => {
+      const link = ul.querySelector<HTMLElement>('[data-selected="true"]');
+      if (!link) {
+        bar.style.opacity = "0";
+        return;
+      }
+      if (link.offsetWidth === 0) return; // მენიუ ჯერ არ ჩანს
+      const left = link.getBoundingClientRect().left - ul.getBoundingClientRect().left;
+      bar.style.opacity = "1";
+      bar.style.width = `${link.offsetWidth}px`;
+      bar.style.transform = `translateX(${left}px)`;
+      // პირველად ადგილზე დგება გადაცურების გარეშე, შემდეგ კი გადაცურავს.
+      if (!bar.dataset.ready) requestAnimationFrame(() => (bar.dataset.ready = "true"));
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(ul);
+    return () => observer.disconnect();
+  }, [selectedKey, sections]);
+
+  const item = (href: string, inside = false) => {
+    const selected = pending !== null ? pending === href : pathname === href || inside;
+    return {
+      href,
+      onClick: () => {
+        setOpen(false);
+        setPending(href);
+      },
+      "data-selected": selected,
+      "aria-current": pathname === href ? ("page" as const) : inside ? true : undefined,
+      className: `flex flex-col justify-center border-b-2 py-2 transition-colors duration-300 lg:h-14 lg:border-transparent lg:py-0 ${
+        selected ? "border-gold text-selected" : "border-transparent hover:text-navy"
+      }`,
+    };
+  };
 
   // ტელეფონის მენიუ დიზაინში არ არის: ერთი ღილაკით იხსნება (BRD).
   return (
@@ -46,7 +89,10 @@ export function MainMenu({ sections, stories }: { sections: SectionView[]; stori
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
-      <ul className={`${open ? "flex" : "hidden"} flex-col pb-3 lg:flex lg:flex-row lg:items-center lg:gap-7 lg:pb-0`}>
+      <ul
+        ref={ulRef}
+        className={`${open ? "flex" : "hidden"} flex-col pb-3 lg:relative lg:flex lg:flex-row lg:items-center lg:gap-7 lg:pb-0`}
+      >
         <li className="lg:relative lg:pr-7 lg:after:absolute lg:after:inset-y-3.5 lg:after:right-0 lg:after:w-px lg:after:bg-line">
           <Link {...item("/")}>
             <span className="text-body font-bold">{t("nav.home")}</span>
@@ -78,6 +124,11 @@ export function MainMenu({ sections, stories }: { sections: SectionView[]; stori
           <LanguageSwitch />
           <ThemeToggle />
         </li>
+        <span
+          ref={barRef}
+          aria-hidden
+          className="pointer-events-none absolute bottom-0 left-0 hidden h-0.5 bg-gold opacity-0 lg:block data-ready:transition-[transform,width,opacity] data-ready:duration-300 data-ready:ease-out motion-reduce:transition-none"
+        />
       </ul>
     </nav>
   );

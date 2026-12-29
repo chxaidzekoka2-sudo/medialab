@@ -23,6 +23,9 @@
   --color-field: #c9ced2;
   --color-surface: #e7ecf2;
 
+  /* მენიუს მონიშნული პუნქტი: navy-ზე ოდნავ მუქი (მომხმარებლის თხოვნით, ბრენდბუქში არ არის) */
+  --color-selected: #021638;
+
   /* მუქი ბლოკი და მასზე ტექსტი (ნიშნები, მინიშნება, ზოლი მთავარზე, ფოტოების ფანჯარა) */
   --color-deep: #042352;
   --color-on-deep: #ffffff;
@@ -71,6 +74,7 @@
   --color-surface: #0c2d61;
   --color-indigo: #6fcce0;
   --color-deep: #2e368f;
+  --color-selected: #ffffff;
 }
 
 /* გადახვევის ზოლის ადგილი ყოველთვის დაცულია: მოკლე და გრძელ გვერდებს შორის მენიუ გვერდზე არ იწევს. */
@@ -92,11 +96,12 @@ body {
 ::view-transition-group(.page) {
   animation: none;
 }
+/* ძველი და ახალი გვერდი ერთდროულად გადადის ერთმანეთში, ცარიელი მომენტის გარეშე. */
 ::view-transition-old(.page) {
-  animation: 120ms ease-out both page-fade reverse;
+  animation: 350ms ease-in-out both page-fade reverse;
 }
 ::view-transition-new(.page) {
-  animation: 180ms ease-in 120ms both page-fade;
+  animation: 350ms ease-in-out both page-fade;
 }
 ::view-transition-group(site-header),
 ::view-transition-group(mini-player),
