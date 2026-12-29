@@ -51,8 +51,11 @@ public class LoginService {
 		limiter.forget("login", normalized);
 
 		// შესვლის შემდეგ სესიის და CSRF-ის ძველი ნიშნები აღარ გამოდგება.
-		request.getSession(true);
-		request.changeSessionId();
+		// სესია თავიდან იქმნება, რომ მისი მაქსიმალური ვადაც ამ შესვლიდან ითვლებოდეს.
+		var old = request.getSession(false);
+		if (old != null) {
+			old.invalidate();
+		}
 		var context = SecurityContextHolder.createEmptyContext();
 		context.setAuthentication(AccountPrincipal.authentication(user.get()));
 		SecurityContextHolder.setContext(context);

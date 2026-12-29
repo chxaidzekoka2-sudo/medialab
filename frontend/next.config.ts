@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
+import { securityHeaders } from "./security-headers";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  poweredByHeader: false,
   experimental: {
     // /api-ზე გადამისამართებისას 50 MB-იანი PDF არ უნდა მოიჭრას (ნაგულისხმევი ზღვარი 10 MB-ია).
     proxyClientMaxBodySize: "51mb",
@@ -18,6 +20,9 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
   },
   // ბრაუზერი ბექს /api-ით მიმართავს, Next.js კი მოთხოვნას ბექზე გადაამისამართებს.
   async rewrites() {

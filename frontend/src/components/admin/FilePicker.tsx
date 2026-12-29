@@ -16,11 +16,12 @@ type Props = {
   onFiles: (files: File[]) => void;
 };
 
-const errorKeys: Record<string, "tooLarge" | "unsupported" | "tooSmall" | "damaged"> = {
+const errorKeys: Record<string, "tooLarge" | "unsupported" | "tooSmall" | "damaged" | "tooMany"> = {
   [apiErrors.tooLarge]: "tooLarge",
   [apiErrors.unsupported]: "unsupported",
   [apiErrors.tooSmall]: "tooSmall",
   [apiErrors.damaged]: "damaged",
+  [apiErrors.tooMany]: "tooMany",
 };
 
 // ფაილის არჩევის ღილაკი, მინიშნება და შეცდომა. თვითონ არაფერს ტვირთავს.

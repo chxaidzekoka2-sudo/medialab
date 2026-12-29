@@ -14,6 +14,8 @@ public class RateLimiter {
 	private static final Duration WINDOW = Duration.ofMinutes(15);
 	private static final int PER_EMAIL = 10;
 	private static final int PER_ADDRESS = 100;
+	// სამი სრული ფოტორეპორტაჟი (60 ფოტო და ყდა) ეტევა.
+	private static final int UPLOADS_PER_USER = 200;
 
 	private record Attempts(Instant since, int count) {
 	}
@@ -21,9 +23,13 @@ public class RateLimiter {
 	private final Map<String, Attempts> attempts = new ConcurrentHashMap<>();
 
 	public void check(String action, String email, String address) {
-		var expired = Instant.now().minus(WINDOW);
-		attempts.values().removeIf(entry -> entry.since().isBefore(expired));
 		if (count(action + ":email:" + email) > PER_EMAIL || count(action + ":address:" + address) > PER_ADDRESS) {
+			throw new TooManyRequestsException();
+		}
+	}
+
+	public void checkUpload(long userId) {
+		if (count("upload:user:" + userId) > UPLOADS_PER_USER) {
 			throw new TooManyRequestsException();
 		}
 	}
@@ -34,6 +40,8 @@ public class RateLimiter {
 	}
 
 	private int count(String key) {
+		var expired = Instant.now().minus(WINDOW);
+		attempts.values().removeIf(entry -> entry.since().isBefore(expired));
 		return attempts.merge(key, new Attempts(Instant.now(), 1),
 				(old, one) -> new Attempts(old.since(), old.count() + 1)).count();
 	}

@@ -93,6 +93,7 @@ const uploadErrors: Record<number, string> = {
   401: apiErrors.unauthorized,
   413: apiErrors.tooLarge,
   415: apiErrors.unsupported,
+  429: apiErrors.tooMany,
 };
 
 export async function apiUpload<T>(path: string, form: FormData, schema: z.ZodType<T>): Promise<T> {

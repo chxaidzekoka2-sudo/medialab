@@ -1,10 +1,13 @@
 package ge.seu.media.auth;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.verify;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.user;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -14,6 +17,8 @@ import ge.seu.media.user.Role;
 import ge.seu.media.user.RoleState;
 import ge.seu.media.user.User;
 import ge.seu.media.user.UserRepository;
+import java.time.Duration;
+import java.time.Instant;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -140,6 +145,47 @@ class RegistrationTests {
 		mvc.perform(get("/auth/me").session(session)).andExpect(status().isUnauthorized());
 		login("reset@seu.edu.ge", PASSWORD).andExpect(status().isUnauthorized());
 		login("reset@seu.edu.ge", "new-password").andExpect(status().isOk());
+	}
+
+	// იგივე სესია, თითქოს ადრე შექმნილი.
+	private static MockHttpSession aged(MockHttpSession session, Duration age) {
+		var created = Instant.now().minus(age).toEpochMilli();
+		var old = new MockHttpSession() {
+			@Override
+			public long getCreationTime() {
+				return created;
+			}
+		};
+		session.getAttributeNames().asIterator().forEachRemaining(name -> old.setAttribute(name, session.getAttribute(name)));
+		return old;
+	}
+
+	@Test
+	void sessionEndsAfterSevenDaysAndNewLoginStartsAnew() throws Exception {
+		register("week@seu.edu.ge", PASSWORD, "UPLOADER").andExpect(status().isAccepted());
+		withToken("/auth/confirm", confirmationToken("week@seu.edu.ge"), PASSWORD).andExpect(status().isNoContent());
+		var session = (MockHttpSession) login("week@seu.edu.ge", PASSWORD).andReturn().getRequest().getSession(false);
+
+		var sixDays = aged(session, Duration.ofDays(6));
+		mvc.perform(get("/auth/me").session(sixDays)).andExpect(status().isOk());
+		var expired = aged(session, Duration.ofDays(7).plusMinutes(1));
+		mvc.perform(get("/auth/me").session(expired)).andExpect(status().isUnauthorized());
+		assertTrue(expired.isInvalid());
+
+		var renewed = mvc.perform(post("/auth/login").session(sixDays).with(csrf()).contentType(MediaType.APPLICATION_JSON)
+				.content("{\"email\":\"week@seu.edu.ge\",\"password\":\"" + PASSWORD + "\"}"))
+				.andExpect(status().isOk()).andReturn().getRequest().getSession(false);
+		assertTrue(sixDays.isInvalid());
+		assertNotSame(sixDays, renewed);
+	}
+
+	@Test
+	void apiDescriptionIsOnlyForAdministrator() throws Exception {
+		for (var path : new String[] { "/docs", "/v3/api-docs", "/swagger-ui/index.html" }) {
+			mvc.perform(get(path)).andExpect(status().isUnauthorized());
+			mvc.perform(get(path).with(user("u").roles("EDITOR"))).andExpect(status().isForbidden());
+			mvc.perform(get(path).with(user("boss").roles("ADMIN"))).andExpect(status().is(path.equals("/docs") ? 302 : 200));
+		}
 	}
 
 	@Test

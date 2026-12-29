@@ -243,6 +243,7 @@
         "unsupported": "This file format is not allowed",
         "tooSmall": "The image is too small",
         "damaged": "The file is damaged or password protected",
+        "tooMany": "Too many uploads, try again in 15 minutes",
         "failed": "Upload failed"
       }
     },

@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,8 +30,9 @@ public class FileController {
 	// ატვირთვა მხოლოდ დამტკიცებული როლის მქონეს შეუძლია (SecurityConfig).
 	@PostMapping("/files")
 	@ResponseStatus(HttpStatus.CREATED)
-	public UploadResponse upload(@RequestParam MultipartFile file, @RequestParam FileKind kind) {
-		return new UploadResponse(service.upload(file, kind));
+	public UploadResponse upload(@RequestParam MultipartFile file, @RequestParam FileKind kind,
+			@AuthenticationPrincipal AccountPrincipal me) {
+		return new UploadResponse(service.upload(file, kind, me.userId()));
 	}
 
 	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf)}")

@@ -30,7 +30,7 @@ public class DocumentService {
 	// წინა ვერსია ბაზაში რჩება, საიტზე კი აღარ იხსნება (FileAccess).
 	@Transactional
 	public DocumentResponse upload(MultipartFile file, DocumentKind kind, long adminId) {
-		var url = files.upload(file, FileKind.DOCUMENT);
+		var url = files.upload(file, FileKind.DOCUMENT, adminId);
 		return DocumentResponse.of(documents.save(new Document(kind, url, users.getReferenceById(adminId))));
 	}
 }

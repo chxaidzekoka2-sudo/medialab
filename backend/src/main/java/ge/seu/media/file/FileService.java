@@ -1,5 +1,6 @@
 package ge.seu.media.file;
 
+import ge.seu.media.auth.RateLimiter;
 import ge.seu.media.error.NotFoundException;
 import ge.seu.media.error.UploadException;
 import java.io.ByteArrayInputStream;
@@ -19,15 +20,19 @@ public class FileService {
 	private final ImageProcessor images;
 	private final PdfCheck pdf;
 	private final FileAccess access;
+	private final RateLimiter limiter;
 
-	public FileService(FileStorage storage, ImageProcessor images, PdfCheck pdf, FileAccess access) {
+	public FileService(FileStorage storage, ImageProcessor images, PdfCheck pdf, FileAccess access,
+			RateLimiter limiter) {
 		this.storage = storage;
 		this.images = images;
 		this.pdf = pdf;
 		this.access = access;
+		this.limiter = limiter;
 	}
 
-	public String upload(MultipartFile file, FileKind kind) {
+	public String upload(MultipartFile file, FileKind kind, long userId) {
+		limiter.checkUpload(userId);
 		if (file.getSize() > kind.maxBytes()) {
 			throw UploadException.tooLarge();
 		}
