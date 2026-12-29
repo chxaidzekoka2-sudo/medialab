@@ -28,7 +28,6 @@ public interface MaterialRepository extends Repository<Material, Long> {
 			""")
 	Page<Material> findPublished(SectionCode section, Integer year, Semester semester, String author, Pageable pageable);
 
-	// მხოლოდ გამოქვეყნებული: სხვა სტატუსის მასალა საჯაროდ არ არსებობს.
 	@EntityGraph(attributePaths = "section")
 	Optional<Material> findByPublicIdAndStatus(String publicId, MaterialStatus status);
 
@@ -45,6 +44,15 @@ public interface MaterialRepository extends Repository<Material, Long> {
 
 	@EntityGraph(attributePaths = "section")
 	Optional<Material> findByPublicIdAndCreatedById(String publicId, Long userId);
+
+	// განსახილველი: რედაქტორს საკუთარი არ უჩანს.
+	@EntityGraph(attributePaths = { "section", "createdBy" })
+	@Query("""
+			select m from Material m
+			where m.status = ge.seu.media.material.MaterialStatus.PENDING
+			  and (:all = true or m.createdBy is null or m.createdBy.id <> :reviewerId)
+			""")
+	Page<Material> findPending(long reviewerId, boolean all, Pageable pageable);
 
 	// ჩაკეტვა: ამტვირთავის შესწორება და ადმინის გამოქვეყნება ერთმანეთს ვერ გადაფარავს.
 	@Lock(LockModeType.PESSIMISTIC_WRITE)

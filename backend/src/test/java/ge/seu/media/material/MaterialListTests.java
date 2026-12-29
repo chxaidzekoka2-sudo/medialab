@@ -31,7 +31,7 @@ class MaterialListTests {
 	void data() {
 		insert("older00001", "TV", 2025, "PUBLISHED", "2026-05-01T10:00:00Z");
 		insert("newer00001", "ON_AIR", 2026, "PUBLISHED", "2026-11-01T10:00:00Z");
-		for (String status : new String[] { "DRAFT", "PENDING", "RETURNED", "DEACTIVATED" }) {
+		for (String status : new String[] { "DRAFT", "PENDING", "RETURNED", "REJECTED", "DEACTIVATED" }) {
 			insert(status.substring(0, 5) + "00001", "ON_AIR", 2026, status, "2026-12-01T10:00:00Z");
 		}
 		jdbc.sql("insert into author (first_name, last_name) values ('ნინო', 'ბერიძე'), ('ლუკა', 'მამალაძე')").update();
@@ -44,8 +44,8 @@ class MaterialListTests {
 
 	private void insert(String publicId, String section, int year, String status, String publishedAt) {
 		jdbc.sql("""
-				insert into material (public_id, section_code, title, description, academic_year, semester, status, published_at)
-				values (?, ?, 'სათაური', 'აღწერა', ?, 'FALL', ?, ?::timestamptz)
+				insert into material (public_id, section_code, title, description, academic_year, semester, status, published_at, decision_comment)
+				values (?, ?, 'სათაური', 'აღწერა', ?, 'FALL', ?, ?::timestamptz, 'შენიშვნა')
 				""").params(publicId, section, year, status, publishedAt).update();
 	}
 

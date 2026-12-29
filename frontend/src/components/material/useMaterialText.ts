@@ -6,7 +6,7 @@ import { formatDuration } from "./format";
 export function useMaterialText() {
   const t = useTranslations();
   return {
-    eyebrow: (m: Material) => `${m.section.brand.toUpperCase()} · ${t(`sections.${m.section.code}.name`)}`,
+    eyebrow: (m: Pick<Material, "section">) => `${m.section.brand.toUpperCase()} · ${t(`sections.${m.section.code}.name`)}`,
     badge: (m: Material) => {
       if (m.durationSeconds) return formatDuration(m.durationSeconds);
       if (m.photoCount) return t("material.photos", { count: m.photoCount });

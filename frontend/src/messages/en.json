@@ -159,7 +159,8 @@
       "PENDING": "Waiting for approval",
       "RETURNED": "Returned",
       "PUBLISHED": "Published",
-      "DEACTIVATED": "Turned off"
+      "DEACTIVATED": "Turned off",
+      "REJECTED": "Rejected"
     },
     "actions": {
       "status": "Status",
@@ -265,8 +266,8 @@
       "error": "Could not load the users"
     },
     "history": {
-      "title": "Role history",
-      "user": "User",
+      "title": "History",
+      "user": "User or material",
       "action": "Action",
       "actor": "Done by",
       "system": "System",
@@ -276,10 +277,19 @@
         "REJECTED": "Request rejected",
         "ADDED": "Added",
         "REVOKED": "Rights revoked",
-        "RESTORED": "Rights restored"
+        "RESTORED": "Rights restored",
+        "MATERIAL_ADDED": "Material added",
+        "MATERIAL_EDITED": "Material edited",
+        "MATERIAL_SUBMITTED": "Submitted for approval",
+        "MATERIAL_APPROVED": "Material approved",
+        "MATERIAL_RETURNED": "Material returned",
+        "MATERIAL_REJECTED": "Material rejected",
+        "MATERIAL_PUBLISHED": "Published directly",
+        "MATERIAL_DEACTIVATED": "Material turned off"
       },
       "empty": "The history is empty",
-      "error": "Could not load the history"
+      "error": "Could not load the history",
+      "material": "Material"
     }
   },
   "auth": {
@@ -356,6 +366,27 @@
     "submitTitle": "Submit for approval",
     "confirmSubmit": "“{title}” will be submitted for approval. You will not be able to change it unless it is returned to you.",
     "incomplete": "Cannot submit: fill in the description, cover, author and the work itself",
-    "locked": "You cannot change this material now: it has been submitted or already decided on."
+    "locked": "You cannot change this material now: it has been submitted or already decided on.",
+    "note": {
+      "RETURNED": "Note: make the changes and submit again",
+      "REJECTED": "Reason for rejection. The decision is final"
+    }
+  },
+  "review": {
+    "title": "Materials to review",
+    "one": "Material review",
+    "creator": "Submitted by",
+    "submittedAt": "Submitted at",
+    "cover": "Cover image",
+    "empty": "There are no materials to review",
+    "approve": "Approve",
+    "return": "Return",
+    "reject": "Reject",
+    "returnHint": "The material goes back to the uploader, who can fix it and submit it again.",
+    "rejectHint": "Rejection is final: this material will not be published.",
+    "returnComment": "What needs to be fixed",
+    "rejectComment": "Reason for rejection",
+    "commentRequired": "This text is required",
+    "decided": "This material is no longer waiting for review"
   }
 }

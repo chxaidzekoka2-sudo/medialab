@@ -8,12 +8,14 @@ type Props = {
   badgeSide?: "left" | "right";
   preload?: boolean;
   squareOnDesktop?: boolean; // PUB-006
+  unpublished?: boolean;
 };
 
-export function Cover({ image, badge, sizes, badgeSide = "left", preload, squareOnDesktop }: Props) {
+// unpublished: Next-ის სურათის დამმუშავებელს სესია არ აქვს და გამოუქვეყნებელ ფაილს ვერ ხედავს.
+export function Cover({ image, badge, sizes, badgeSide = "left", preload, squareOnDesktop, unpublished = false }: Props) {
   return (
     <div className={`relative aspect-video overflow-hidden rounded-base bg-surface ${squareOnDesktop ? "lg:aspect-square" : ""}`}>
-      {image && <Image src={image} alt="" fill sizes={sizes} preload={preload} unoptimized={image.startsWith("https://")} className="object-cover" />}
+      {image && <Image src={image} alt="" fill sizes={sizes} preload={preload} unoptimized={unpublished || image.startsWith("https://")} className="object-cover" />}
       {badge && (
         <span
           className={`absolute flex items-center gap-1.5 rounded-base bg-navy px-2 py-1 text-eyebrow font-bold text-white ${

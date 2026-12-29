@@ -16,7 +16,8 @@ export const materialSchema = z.object({
 });
 
 export const materialDetailSchema = z.object({
-  material: materialSchema.extend({ academicYear: z.number(), semester: z.enum(["FALL", "SPRING"]) }),
+  // publishedAt ცარიელია რედაქტორის განხილვაში, გამოქვეყნებამდე.
+  material: materialSchema.extend({ publishedAt: z.string().nullable(), academicYear: z.number(), semester: z.enum(["FALL", "SPRING"]) }),
   audioUrl: z.string().startsWith("https://").nullable(),
   transcript: z.string().nullable(),
   videoUrl: z.string().nullable(),
@@ -49,7 +50,7 @@ export type MaterialsParams = {
 
 export const yearsSchema = z.array(z.number());
 
-export const materialStatuses = ["DRAFT", "PENDING", "RETURNED", "PUBLISHED", "DEACTIVATED"] as const;
+export const materialStatuses = ["DRAFT", "PENDING", "RETURNED", "REJECTED", "PUBLISHED", "DEACTIVATED"] as const;
 export type MaterialStatus = (typeof materialStatuses)[number];
 
 export const adminMaterialPageSchema = z.object({
@@ -117,6 +118,7 @@ export const adminMaterialSchema = z.object({
   videoUrl: z.string().nullable(),
   durationSeconds: z.number().nullable(),
   photos: z.array(z.string()),
+  decisionComment: z.string().nullable(),
 });
 
 export type AdminMaterialPage = z.infer<typeof adminMaterialPageSchema>;

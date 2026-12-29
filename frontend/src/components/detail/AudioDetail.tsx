@@ -33,7 +33,7 @@ export function AudioDetail({ detail }: { detail: MaterialDetail }) {
     <DetailLayout
       material={material}
       media={player}
-      aside={material.coverUrl && <Cover image={material.coverUrl} sizes="(min-width: 1024px) 730px, 100vw" squareOnDesktop />}
+      aside={material.coverUrl && <Cover image={material.coverUrl} sizes="(min-width: 1024px) 730px, 100vw" squareOnDesktop unpublished={!material.publishedAt} />}
     >
       <Transcript text={transcript} />
     </DetailLayout>

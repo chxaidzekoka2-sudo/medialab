@@ -1,5 +1,7 @@
 package ge.seu.media.material;
 
+import ge.seu.media.audit.AuditAction;
+import ge.seu.media.audit.AuditService;
 import ge.seu.media.error.ConflictException;
 import ge.seu.media.error.IncompleteException;
 import ge.seu.media.error.NotFoundException;
@@ -7,6 +9,7 @@ import ge.seu.media.material.dto.AdminMaterialPageResponse;
 import ge.seu.media.material.dto.AdminMaterialResponse;
 import ge.seu.media.material.dto.AdminMaterialRow;
 import ge.seu.media.material.dto.MaterialRequest;
+import java.time.Instant;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -19,10 +22,12 @@ public class MyMaterialService {
 
 	private final MaterialRepository materials;
 	private final MaterialWriter writer;
+	private final AuditService audit;
 
-	public MyMaterialService(MaterialRepository materials, MaterialWriter writer) {
+	public MyMaterialService(MaterialRepository materials, MaterialWriter writer, AuditService audit) {
 		this.materials = materials;
 		this.writer = writer;
+		this.audit = audit;
 	}
 
 	@Transactional(readOnly = true)
@@ -41,13 +46,16 @@ public class MyMaterialService {
 
 	@Transactional
 	public AdminMaterialResponse create(long userId, MaterialRequest request) {
-		return AdminMaterialResponse.of(writer.create(request, userId));
+		var material = writer.create(request, userId);
+		audit.recordMaterial(userId, AuditAction.MATERIAL_ADDED, material);
+		return AdminMaterialResponse.of(material);
 	}
 
 	@Transactional
 	public AdminMaterialResponse update(long userId, String publicId, MaterialRequest request) {
 		var material = findEditable(userId, publicId);
 		writer.update(material, request);
+		audit.recordMaterial(userId, AuditAction.MATERIAL_EDITED, material);
 		return AdminMaterialResponse.of(material);
 	}
 
@@ -57,7 +65,8 @@ public class MyMaterialService {
 		if (!material.isComplete()) {
 			throw new IncompleteException();
 		}
-		material.submit();
+		material.submit(Instant.now());
+		audit.recordMaterial(userId, AuditAction.MATERIAL_SUBMITTED, material);
 	}
 
 	// როლის გაუქმებისას მოლოდინში მყოფი მასალები ისევ მონახაზი ხდება.

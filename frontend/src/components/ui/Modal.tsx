@@ -18,14 +18,16 @@ export function Modal({ open, title, closeLabel, onClose, children }: Props) {
 
   useEffect(() => {
     const dialog = ref.current;
-    if (open && !dialog?.open) dialog?.showModal();
-    if (!open && dialog?.open) dialog.close();
+    if (open) dialog?.showModal();
+    // გვერდის დატოვებისას იხურება: Next გვერდს მალავს და ღია ფანჯარა სხვა გვერდსაც დაბლოკავდა.
+    return () => dialog?.close();
   }, [open]);
 
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      // თავიდან გახსნილ ფანჯარას წინა დახურვის დაგვიანებული შეტყობინება არ ხურავს.
+      onClose={() => !ref.current?.open && onClose()}
       aria-labelledby={titleId}
       className="m-auto w-full max-w-md rounded-base bg-white p-6 text-ink backdrop:bg-navy/60"
     >

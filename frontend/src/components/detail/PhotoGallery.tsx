@@ -10,7 +10,8 @@ import { StateMessage } from "@/components/ui/StateMessage";
 
 const control = "absolute flex size-12 cursor-pointer items-center justify-center rounded-base bg-navy text-white";
 
-export function PhotoGallery({ photos }: { photos: string[] }) {
+// unpublished: Next-ის სურათის დამმუშავებელს სესია არ აქვს და გამოუქვეყნებელ ფაილს ვერ ხედავს.
+export function PhotoGallery({ photos, unpublished = false }: { photos: string[]; unpublished?: boolean }) {
   const t = useTranslations("photo");
   const ref = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<number | null>(null);
@@ -18,8 +19,9 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
 
   useEffect(() => {
     const dialog = ref.current;
-    if (open && !dialog?.open) dialog?.showModal();
-    if (!open && dialog?.open) dialog.close();
+    if (open) dialog?.showModal();
+    // გვერდის დატოვებისას იხურება: Next გვერდს მალავს და ღია ფანჯარა სხვა გვერდსაც დაბლოკავდა.
+    return () => dialog?.close();
   }, [open]);
 
   if (photos.length === 0) return <StateMessage state="empty" text={t("empty")} />;
@@ -43,7 +45,7 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
               aria-label={t("open", { number: index + 1 })}
               className="relative block aspect-video w-full cursor-pointer overflow-hidden rounded-base bg-surface focus-visible:outline-2 focus-visible:outline-navy"
             >
-              <Image src={photo} unoptimized={photo.startsWith("https://")} alt="" fill sizes="(min-width: 1024px) 270px, 50vw" className="object-cover" />
+              <Image src={photo} unoptimized={unpublished || photo.startsWith("https://")} alt="" fill sizes="(min-width: 1024px) 270px, 50vw" className="object-cover" />
             </button>
           </li>
         ))}
@@ -51,14 +53,14 @@ export function PhotoGallery({ photos }: { photos: string[] }) {
 
       <dialog
         ref={ref}
-        onClose={() => setCurrent(null)}
+        onClose={() => !ref.current?.open && setCurrent(null)}
         onKeyDown={onKeyDown}
         aria-label={t("viewer")}
         className="m-0 h-dvh max-h-none w-full max-w-none bg-navy"
       >
         {current !== null && (
           <div className="relative size-full">
-            <Image src={photos[current]} unoptimized={photos[current].startsWith("https://")} alt={t("alt", { number: current + 1 })} fill sizes="100vw" className="object-contain" />
+            <Image src={photos[current]} unoptimized={unpublished || photos[current].startsWith("https://")} alt={t("alt", { number: current + 1 })} fill sizes="100vw" className="object-contain" />
             <button type="button" onClick={() => setCurrent(null)} aria-label={t("close")} className={`${control} top-3 right-3`}>
               <CloseIcon />
             </button>

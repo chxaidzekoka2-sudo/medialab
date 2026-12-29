@@ -3,7 +3,7 @@ package ge.seu.media.file;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
-// ვის შეუძლია ფაილის ნახვა: გამოქვეყნებულის ყველას, დანარჩენის მხოლოდ მასალის დამმატებელს.
+// ვის შეუძლია ფაილის ნახვა: გამოქვეყნებულის ყველას, განსახილველის რედაქტორსაც, დანარჩენის მხოლოდ დამმატებელს.
 @Repository
 class FileAccess {
 
@@ -14,13 +14,14 @@ class FileAccess {
 	}
 
 	// userId null-ია, როცა მნახველი შესული არ არის.
-	boolean allows(String url, Long userId) {
+	boolean allows(String url, Long userId, boolean editor) {
 		return jdbc.sql("""
 				select exists (select 1 from material m
-				               where (m.status = 'PUBLISHED' or m.created_by = cast(:user as bigint))
+				               where (m.status = 'PUBLISHED' or m.created_by = cast(:user as bigint)
+				                 or (m.status = 'PENDING' and :editor))
 				                 and (m.cover_url = :url or m.pdf_url = :url
 				                   or exists (select 1 from material_photo p where p.material_id = m.id and p.url = :url)))
 				    or exists (select 1 from news where status = 'PUBLISHED' and image_url = :url)
-				""").param("url", url).param("user", userId).query(Boolean.class).single();
+				""").param("url", url).param("user", userId).param("editor", editor).query(Boolean.class).single();
 	}
 }

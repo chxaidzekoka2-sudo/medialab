@@ -54,6 +54,16 @@ public class Material {
 
 	private Instant publishedAt;
 
+	private Instant submittedAt;
+
+	private String decisionComment;
+
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "decided_by")
+	private User decidedBy;
+
+	private Instant decidedAt;
+
 	private String coverUrl;
 
 	private Integer durationSeconds;
@@ -139,8 +149,9 @@ public class Material {
 		return status == MaterialStatus.DRAFT || status == MaterialStatus.RETURNED;
 	}
 
-	public void submit() {
+	public void submit(Instant now) {
 		status = MaterialStatus.PENDING;
+		submittedAt = now;
 	}
 
 	public void withdraw() {
@@ -150,9 +161,24 @@ public class Material {
 	// ხელახლა გამოქვეყნებისას პირველი თარიღი რჩება.
 	public void publish(Instant now) {
 		status = MaterialStatus.PUBLISHED;
+		decisionComment = null;
 		if (publishedAt == null) {
 			publishedAt = now;
 		}
+	}
+
+	public void approve(User reviewer, Instant now) {
+		publish(now);
+		decidedBy = reviewer;
+		decidedAt = now;
+	}
+
+	// დაბრუნება ან საბოლოო უარყოფა, ახსნით.
+	public void refuse(MaterialStatus decision, String comment, User reviewer, Instant now) {
+		status = decision;
+		decisionComment = comment;
+		decidedBy = reviewer;
+		decidedAt = now;
 	}
 
 	public void deactivate() {
@@ -189,6 +215,18 @@ public class Material {
 
 	public Instant getPublishedAt() {
 		return publishedAt;
+	}
+
+	public Instant getSubmittedAt() {
+		return submittedAt;
+	}
+
+	public String getDecisionComment() {
+		return decisionComment;
+	}
+
+	public String getCreatorName() {
+		return createdBy == null ? null : createdBy.getFirstName() + " " + createdBy.getLastName();
 	}
 
 	public String getCoverUrl() {

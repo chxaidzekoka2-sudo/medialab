@@ -5,11 +5,7 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getMaterial } from "@/api/materials/detail";
-import { AudioDetail } from "@/components/detail/AudioDetail";
-import { DetailLayout } from "@/components/detail/DetailLayout";
-import { MagazineDetail } from "@/components/detail/MagazineDetail";
-import { PhotoGallery } from "@/components/detail/PhotoGallery";
-import { VideoDetail } from "@/components/detail/VideoDetail";
+import { MaterialView } from "@/components/detail/MaterialView";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 type Props = PageProps<"/[locale]/m/[publicId]">;
@@ -41,16 +37,7 @@ async function Content({ params }: { params: Props["params"] }) {
   }
   if (!detail) notFound();
 
-  switch (detail.material.section.code) {
-    case "ON_AIR":
-      return <AudioDetail detail={detail} />;
-    case "TV":
-      return <VideoDetail detail={detail} />;
-    case "FRAME":
-      return <DetailLayout material={detail.material} media={<PhotoGallery photos={detail.photos} />} />;
-    case "PRINT_MEDIA":
-      return <MagazineDetail detail={detail} />;
-  }
+  return <MaterialView detail={detail} />;
 }
 
 export default function MaterialPage({ params }: Props) {

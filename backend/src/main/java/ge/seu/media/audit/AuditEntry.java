@@ -1,5 +1,6 @@
 package ge.seu.media.audit;
 
+import ge.seu.media.material.Material;
 import ge.seu.media.user.Role;
 import ge.seu.media.user.User;
 import jakarta.persistence.Column;
@@ -31,6 +32,7 @@ public class AuditEntry {
 	@Enumerated(EnumType.STRING)
 	private AuditAction action;
 
+	// მოქმედება ან მომხმარებელზეა (user და role), ან მასალაზე (materialPublicId და materialTitle).
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "user_id")
 	private User user;
@@ -38,6 +40,12 @@ public class AuditEntry {
 	// როლი იმ მომენტში: მოგვიანებით შეიძლება შეიცვალოს.
 	@Enumerated(EnumType.STRING)
 	private Role role;
+
+	@Column(name = "material_public_id")
+	private String materialPublicId;
+
+	@Column(name = "material_title")
+	private String materialTitle;
 
 	@Column(name = "created_at")
 	private Instant createdAt;
@@ -50,6 +58,14 @@ public class AuditEntry {
 		this.action = action;
 		this.user = user;
 		this.role = user.getRole();
+		this.createdAt = Instant.now();
+	}
+
+	AuditEntry(User actor, AuditAction action, Material material) {
+		this.actor = actor;
+		this.action = action;
+		this.materialPublicId = material.getPublicId();
+		this.materialTitle = material.getTitle();
 		this.createdAt = Instant.now();
 	}
 
@@ -71,6 +87,14 @@ public class AuditEntry {
 
 	public Role getRole() {
 		return role;
+	}
+
+	public String getMaterialPublicId() {
+		return materialPublicId;
+	}
+
+	public String getMaterialTitle() {
+		return materialTitle;
 	}
 
 	public Instant getCreatedAt() {

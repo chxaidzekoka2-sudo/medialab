@@ -3,9 +3,9 @@ import { ShareLink } from "./ShareLink";
 
 type Author = { firstName: string; lastName: string; role: string };
 
-type Props = { authors: Author[]; authorsClassName?: string; shareClassName?: string };
+type Props = { authors: Author[]; shareable?: boolean; authorsClassName?: string; shareClassName?: string };
 
-export function AuthorsAndShare({ authors, authorsClassName, shareClassName }: Props) {
+export function AuthorsAndShare({ authors, shareable = true, authorsClassName, shareClassName }: Props) {
   const t = useTranslations("detail");
 
   return (
@@ -21,10 +21,12 @@ export function AuthorsAndShare({ authors, authorsClassName, shareClassName }: P
           ))}
         </ul>
       </section>
-      <section className={shareClassName}>
-        <h2 className="mb-3 font-heading text-card text-navy">{t("share")}</h2>
-        <ShareLink />
-      </section>
+      {shareable && (
+        <section className={shareClassName}>
+          <h2 className="mb-3 font-heading text-card text-navy">{t("share")}</h2>
+          <ShareLink />
+        </section>
+      )}
     </>
   );
 }

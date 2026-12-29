@@ -1,7 +1,22 @@
 import { z } from "zod";
 import { roles } from "@/api/auth/types";
 
-export const auditActions = ["REQUESTED", "APPROVED", "REJECTED", "ADDED", "REVOKED", "RESTORED"] as const;
+export const auditActions = [
+  "REQUESTED",
+  "APPROVED",
+  "REJECTED",
+  "ADDED",
+  "REVOKED",
+  "RESTORED",
+  "MATERIAL_ADDED",
+  "MATERIAL_EDITED",
+  "MATERIAL_SUBMITTED",
+  "MATERIAL_APPROVED",
+  "MATERIAL_RETURNED",
+  "MATERIAL_REJECTED",
+  "MATERIAL_PUBLISHED",
+  "MATERIAL_DEACTIVATED",
+] as const;
 
 export const auditPageSchema = z.object({
   items: z.array(
@@ -11,9 +26,11 @@ export const auditPageSchema = z.object({
       // null: მოქმედება სისტემამ შეასრულა.
       actorName: z.string().nullable(),
       action: z.enum(auditActions),
-      userName: z.string(),
-      userEmail: z.string(),
-      role: z.enum(roles),
+      // ივსება ან მომხმარებლის ველები, ან მასალის.
+      userName: z.string().nullable(),
+      userEmail: z.string().nullable(),
+      role: z.enum(roles).nullable(),
+      materialTitle: z.string().nullable(),
     }),
   ),
   page: z.number(),

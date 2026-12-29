@@ -35,12 +35,15 @@ public class FileController {
 
 	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf)}")
 	public ResponseEntity<Resource> file(@PathVariable String name, Authentication user) {
-		var admin = user != null && user.getAuthorities().stream().anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()));
 		var userId = user != null && user.getPrincipal() instanceof AccountPrincipal me ? me.userId() : null;
-		var resource = service.open(name, userId, admin);
+		var resource = service.open(name, userId, hasRole(user, "ROLE_EDITOR"), hasRole(user, "ROLE_ADMIN"));
 		return ResponseEntity.ok()
 				.cacheControl(CacheControl.noCache())
 				.contentType(MediaTypeFactory.getMediaType(name).orElse(MediaType.APPLICATION_OCTET_STREAM))
 				.body(resource);
+	}
+
+	private static boolean hasRole(Authentication user, String role) {
+		return user != null && user.getAuthorities().stream().anyMatch(a -> role.equals(a.getAuthority()));
 	}
 }

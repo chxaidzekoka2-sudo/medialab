@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { getMe } from "@/api/auth/me";
 import { getMyMaterials } from "@/api/materials/my-list";
 import { AdminHeading } from "@/components/admin/AdminHeading";
 import { RoleGuard } from "@/components/admin/RoleGuard";
@@ -8,14 +9,21 @@ import { Link } from "@/i18n/navigation";
 
 async function Content() {
   const t = await getTranslations();
-  const firstPage = await getMyMaterials().catch(() => null);
+  const [me, firstPage] = await Promise.all([getMe().catch(() => null), getMyMaterials().catch(() => null)]);
 
   return (
     <div className="flex flex-col gap-8">
       <AdminHeading title={t("panel.title")} backHref="/account" backLabel={t("auth.accountTitle")} />
-      <Link href="/panel/new" className="self-start text-body font-bold text-navy underline">
-        {t("admin.materials.add")}
-      </Link>
+      <div className="flex flex-wrap gap-6">
+        <Link href="/panel/new" className="text-body font-bold text-navy underline">
+          {t("admin.materials.add")}
+        </Link>
+        {me && me.role !== "UPLOADER" && (
+          <Link href="/panel/review" className="text-body font-bold text-navy underline">
+            {t("review.title")}
+          </Link>
+        )}
+      </div>
       {firstPage ? <MyMaterialsTable firstPage={firstPage} /> : <StateMessage state="error" text={t("states.error")} />}
     </div>
   );

@@ -2,6 +2,7 @@ package ge.seu.media.audit;
 
 import ge.seu.media.audit.dto.AuditPageResponse;
 import ge.seu.media.audit.dto.AuditResponse;
+import ge.seu.media.material.Material;
 import ge.seu.media.user.User;
 import ge.seu.media.user.UserRepository;
 import org.springframework.data.domain.PageRequest;
@@ -31,6 +32,11 @@ public class AuditService {
 	@Transactional(propagation = Propagation.MANDATORY)
 	public void recordSystem(AuditAction action, User user) {
 		entries.save(new AuditEntry(null, action, user));
+	}
+
+	@Transactional(propagation = Propagation.MANDATORY)
+	public void recordMaterial(long actorId, AuditAction action, Material material) {
+		entries.save(new AuditEntry(users.getReferenceById(actorId), action, material));
 	}
 
 	// ახალი პირველია.

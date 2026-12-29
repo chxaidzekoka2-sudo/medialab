@@ -23,7 +23,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
   const locale = useLocale();
   const text = useMaterialText();
   const facts = [
-    formatLongDate(material.publishedAt, locale),
+    material.publishedAt ? formatLongDate(material.publishedAt, locale) : null,
     `${material.academicYear}–${material.academicYear + 1}, ${t(`filters.${material.semester}`)}`,
     material.durationSeconds ? formatDuration(material.durationSeconds) : null,
     material.photoCount ? t("material.photos", { count: material.photoCount }) : null,
@@ -52,7 +52,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
 
         <aside className="contents lg:flex lg:flex-col lg:gap-8">
           {aside && <div className="order-2 lg:order-none">{aside}</div>}
-          <AuthorsAndShare authors={material.authors} authorsClassName="order-5 lg:order-none" shareClassName="order-7 lg:order-none" />
+          <AuthorsAndShare authors={material.authors} shareable={Boolean(material.publishedAt)} authorsClassName="order-5 lg:order-none" shareClassName="order-7 lg:order-none" />
         </aside>
       </div>
     </article>

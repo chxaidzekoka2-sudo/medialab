@@ -21,7 +21,7 @@ export function HistoryTable({ firstPage }: { firstPage: AuditPage }) {
   if (data.items.length === 0) return <StateMessage state="empty" text={t("admin.history.empty")} />;
 
   const action = (row: Row) => t(`admin.history.actions.${row.action}`);
-  const role = (row: Row) => t(`auth.roles.${row.role}`);
+  const role = (row: Row) => (row.role ? t(`auth.roles.${row.role}`) : "—");
   const actor = (row: Row) => row.actorName ?? t("admin.history.system");
 
   return (
@@ -35,12 +35,12 @@ export function HistoryTable({ firstPage }: { firstPage: AuditPage }) {
             header: t("admin.history.user"),
             cell: (row) => (
               <>
-                <p className="font-bold">{row.userName}</p>
-                <p className="text-meta break-all text-muted">{row.userEmail}</p>
+                <p className="font-bold break-words">{row.userName ?? row.materialTitle}</p>
+                <p className="text-meta break-all text-muted">{row.userEmail ?? t("admin.history.material")}</p>
                 {/* ტელეფონზე დანარჩენი სახელის ქვეშაა. */}
                 <div className="mt-2 text-meta sm:hidden">
                   <p>
-                    {action(row)} · {role(row)}
+                    {row.role ? `${action(row)} · ${role(row)}` : action(row)}
                   </p>
                   <p className="text-muted">
                     {actor(row)} · {formatDateTime(row.createdAt)}

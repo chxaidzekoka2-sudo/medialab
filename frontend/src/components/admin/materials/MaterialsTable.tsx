@@ -21,7 +21,10 @@ export function MaterialsTable({ firstPage }: { firstPage: AdminMaterialPage }) 
     <ContentTable
       rows={data.items.map((item) => ({ ...item, note: item.sectionBrand }))}
       editPath="/admin/materials"
-      actions={(row) => <MaterialActions publicId={row.publicId} title={row.title} status={row.status} />}
+      // უარყოფილი საბოლოოა: ვეღარ გამოქვეყნდება.
+      actions={(row) =>
+        row.status !== "REJECTED" && <MaterialActions publicId={row.publicId} title={row.title} status={row.status} />
+      }
       page={page}
       totalPages={data.totalPages}
       onPage={setPage}

@@ -47,19 +47,20 @@ public class AdminMaterialController {
 	}
 
 	@PutMapping("/{publicId}")
-	public AdminMaterialResponse update(@PathVariable String publicId, @Valid @RequestBody MaterialRequest request) {
-		return service.update(publicId, request);
+	public AdminMaterialResponse update(@PathVariable String publicId, @Valid @RequestBody MaterialRequest request,
+			@AuthenticationPrincipal AccountPrincipal admin) {
+		return service.update(publicId, request, admin.userId());
 	}
 
 	@PostMapping("/{publicId}/publish")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void publish(@PathVariable String publicId) {
-		service.publish(publicId);
+	public void publish(@PathVariable String publicId, @AuthenticationPrincipal AccountPrincipal admin) {
+		service.publish(publicId, admin.userId());
 	}
 
 	@PostMapping("/{publicId}/deactivate")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
-	public void deactivate(@PathVariable String publicId) {
-		service.deactivate(publicId);
+	public void deactivate(@PathVariable String publicId, @AuthenticationPrincipal AccountPrincipal admin) {
+		service.deactivate(publicId, admin.userId());
 	}
 }

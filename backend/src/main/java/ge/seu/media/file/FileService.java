@@ -53,8 +53,8 @@ public class FileService {
 	}
 
 	// გამოუქვეყნებელი მასალის ფაილი სხვისთვის არ არსებობს. userId null-ია, როცა მნახველი შესული არ არის.
-	public Resource open(String name, Long userId, boolean admin) {
-		if (!admin && !access.allows(PREFIX + name, userId)) {
+	public Resource open(String name, Long userId, boolean editor, boolean admin) {
+		if (!admin && !access.allows(PREFIX + name, userId, editor)) {
 			throw new NotFoundException();
 		}
 		return storage.find(name).orElseThrow(NotFoundException::new);

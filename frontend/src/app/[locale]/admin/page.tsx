@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 async function Home() {
   const t = await getTranslations("admin");
   const nav = await getTranslations("nav");
+  const review = await getTranslations("review");
   const me = await getMe();
 
   return (
@@ -20,6 +21,7 @@ async function Home() {
       </div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[
+          { href: "/panel/review", label: review("title") },
           { href: "/admin/requests", label: t("requests.title") },
           { href: "/admin/users", label: t("users.title") },
           { href: "/admin/history", label: t("history.title") },
