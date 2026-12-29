@@ -3,9 +3,9 @@ import { ShareLink } from "./ShareLink";
 
 type Author = { firstName: string; lastName: string; role: string };
 
-type Props = { authors: Author[]; shareable?: boolean; authorsClassName?: string; shareClassName?: string };
+type Props = { authors: Author[]; shareable?: boolean; shareLabel?: "copy" | "share"; authorsClassName?: string; shareClassName?: string };
 
-export function AuthorsAndShare({ authors, shareable = true, authorsClassName, shareClassName }: Props) {
+export function AuthorsAndShare({ authors, shareable = true, shareLabel = "copy", authorsClassName, shareClassName }: Props) {
   const t = useTranslations("detail");
 
   return (
@@ -23,8 +23,9 @@ export function AuthorsAndShare({ authors, shareable = true, authorsClassName, s
       </section>
       {shareable && (
         <section className={shareClassName}>
-          <h2 className="mb-3 font-heading text-card text-navy">{t("share")}</h2>
-          <ShareLink />
+          {/* ღილაკს თუ თვითონ „გაზიარება“ ჰქვია, იგივე სათაური ზედმეტია. */}
+          {shareLabel === "copy" && <h2 className="mb-3 font-heading text-card text-navy">{t("share")}</h2>}
+          <ShareLink label={shareLabel} />
         </section>
       )}
     </>

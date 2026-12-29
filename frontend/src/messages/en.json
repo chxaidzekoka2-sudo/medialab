@@ -683,6 +683,17 @@
             "notes": [
               "The profile page is public and shows only published works. You can send it to an employer."
             ]
+          },
+          {
+            "title": "Sharing a work",
+            "steps": [
+              "In “My materials” press “My profile” and open a published work.",
+              "Press “Share”: the link to the work is copied.",
+              "Paste the link into a message or post. Whoever opens it goes straight to this work."
+            ],
+            "notes": [
+              "No account is needed to open the link."
+            ]
           }
         ]
       },

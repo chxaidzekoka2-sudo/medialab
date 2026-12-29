@@ -51,7 +51,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
 
         <aside className="contents lg:flex lg:flex-col lg:gap-8">
           {aside && <div className="order-2 lg:order-none">{aside}</div>}
-          <AuthorsAndShare authors={material.authors} shareable={Boolean(material.publishedAt)} authorsClassName="order-5 lg:order-none" shareClassName="order-7 lg:order-none" />
+          <AuthorsAndShare authors={material.authors} shareable={Boolean(material.publishedAt)} shareLabel="share" authorsClassName="order-5 lg:order-none" shareClassName="order-7 lg:order-none" />
         </aside>
       </div>
     </article>
