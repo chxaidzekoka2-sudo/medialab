@@ -13,6 +13,7 @@ async function Home() {
   const t = await getTranslations("admin");
   const nav = await getTranslations("nav");
   const review = await getTranslations("review");
+  const guide = await getTranslations("guide");
   const notifications = await getTranslations("notifications");
   const [me, summary] = await Promise.all([getMe(), getSummary().catch(() => null)]);
 
@@ -29,6 +30,7 @@ async function Home() {
     { href: "/admin/documents", label: t("documents.title") },
     { href: "/admin/pages/about", label: nav("about") },
     { href: "/admin/pages/contact", label: nav("contact") },
+    { href: "/panel/guide", label: guide("title") },
   ];
 
   return (

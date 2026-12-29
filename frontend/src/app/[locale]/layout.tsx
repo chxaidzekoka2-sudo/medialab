@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { QueryProvider } from "@/components/layout/QueryProvider";
@@ -41,6 +41,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  // ინსტრუქცია გრძელია და მხოლოდ სერვერზე იხატება: ყველა გვერდს ბრაუზერში არ უნდა მიჰყვებოდეს.
+  const clientMessages = { ...(await getMessages()), guide: undefined };
 
   return (
     // lang="ka" ენის სტანდარტული კოდია ბრაუზერისთვის; მისამართში ენა არის /ge.
@@ -48,7 +50,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       <body>
         {/* MUI ხატულების სტილები სერვერზე სწორად ჩაისვას */}
         <AppRouterCacheProvider>
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={clientMessages}>
             <QueryProvider>
               <Header />
               {children}

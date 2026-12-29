@@ -39,6 +39,9 @@ async function Content() {
           {t("notifications.title")}
           {summary && <SummaryCount of="unread" initial={summary} />}
         </Link>
+        <Link href="/panel/guide" className="text-body font-bold text-navy underline">
+          {t("guide.title")}
+        </Link>
       </div>
       {firstPage ? <MyMaterialsTable firstPage={firstPage} /> : <StateMessage state="error" text={t("states.error")} />}
     </div>

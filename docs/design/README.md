@@ -57,6 +57,7 @@
 | ადმინის ანალიტიკა (სქემა არ არის) | `frontend/src/app/[locale]/admin/analytics/page.tsx`, `components/admin/analytics/` |
 | საიტის ბოლო და დოკუმენტები (სქემა არ არის) | `frontend/src/components/layout/Footer.tsx`, `components/documents/`, `components/admin/documents/` |
 | ადმინის განყოფილებები (სქემა არ არის) | `frontend/src/app/[locale]/admin/sections/page.tsx`, `components/admin/sections/` |
+| ინსტრუქცია პანელში (სქემა არ არის) | `frontend/src/app/[locale]/panel/guide/page.tsx`, `components/guide/` |
 | ძებნის შედეგები (PUB-013) | `frontend/src/app/[locale]/search/page.tsx`, `components/search/` |
 | SEU Stories: სია და სტატია (სქემა არ არის) | `frontend/src/app/[locale]/stories/page.tsx`, `components/detail/StoryDetail.tsx` |
 | სტუდენტის პროფილი (სქემა არ არის) | `frontend/src/app/[locale]/u/[profileCode]/page.tsx`, `components/profile/` |

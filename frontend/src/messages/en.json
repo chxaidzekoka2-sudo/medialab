@@ -572,5 +572,253 @@
       "RULES": "Rules and rights",
       "EDITORIAL_POLICY": "Editorial policy and journalistic ethics"
     }
+  },
+  "guide": {
+    "title": "Guide",
+    "contents": "Contents",
+    "parts": {
+      "UPLOADER": {
+        "title": "Adding material",
+        "topics": [
+          {
+            "title": "Signing in and your account",
+            "steps": [
+              "Open the sign-in page: add /en/login to the end of the site address.",
+              "Enter your SEU email and password and press “Sign in”.",
+              "Go to the panel from the “My account” page."
+            ],
+            "notes": [
+              "Forgot your password? Choose “Forgot your password?” on the sign-in page and set a new one with the link sent to your email.",
+              "After 8 hours without activity you will need to sign in again. Everyone has to sign in again every 7 days."
+            ]
+          },
+          {
+            "title": "New material",
+            "steps": [
+              "In “My materials” press “New material”.",
+              "Choose the section: it decides which fields appear.",
+              "Enter the title and description, and set the academic year and semester.",
+              "Upload the cover image and add the work itself.",
+              "Add the authors and press “Save”. The material is saved as a draft."
+            ],
+            "notes": [
+              "A draft needs only a title: you can fill in the rest later.",
+              "A draft is not shown on the site."
+            ]
+          },
+          {
+            "title": "What to add in each section",
+            "steps": [],
+            "notes": [
+              "SEU Print Media: one PDF file, up to 50 MB, without a password.",
+              "SEU On Air: a link to one SoundCloud track. Playlists and short links are not accepted. A transcript is welcome but not required.",
+              "SEU TV: a YouTube video link. The video must be public on YouTube.",
+              "SEU Frame: up to 60 photos, JPG, PNG or WebP, up to 10 MB each, long side at least 1600 px.",
+              "SEU Stories: the article text. Leave an empty line between paragraphs.",
+              "Every section needs a cover: JPG, PNG or WebP, up to 5 MB, at least 1200 px wide.",
+              "Do not delete the video or track from YouTube or SoundCloud after publishing: it will stop playing on the site too."
+            ]
+          },
+          {
+            "title": "Authors",
+            "steps": [
+              "Enter the author’s first name, last name and role in this work, for example journalist, camera operator or photographer.",
+              "If you want the work to appear in the author’s profile too, enter their SEU email.",
+              "Specify who the author is; a student also has a program and year of study.",
+              "For another author press “Add author”."
+            ],
+            "notes": [
+              "The site shows only the name and role. The email, program and year of study stay in the panel.",
+              "For a lecturer who supervised the work, tick “Supervisor”: they are shown on the material page but not in lists."
+            ]
+          },
+          {
+            "title": "Submitting for approval",
+            "steps": [
+              "In “My materials” press “Submit” next to the material and confirm.",
+              "Wait for the decision: you will be notified in the panel and by email."
+            ],
+            "notes": [
+              "If the material cannot be submitted, check that the description, cover, at least one author and the work itself are filled in.",
+              "You cannot change a submitted material until a decision is made."
+            ]
+          },
+          {
+            "title": "What the status means",
+            "steps": [],
+            "notes": [
+              "Draft: you are still working on the material; it has not been sent to anyone.",
+              "Waiting for approval: an editor or administrator has yet to decide.",
+              "Returned: open the material, read the note, make the changes, save and submit again.",
+              "Rejected: the decision is final. The reason is on the material’s page.",
+              "Published: the material is on the site.",
+              "Turned off: the material is no longer on the site but is kept in the panel."
+            ]
+          },
+          {
+            "title": "Changing a published material",
+            "steps": [
+              "Open the material in “My materials”, change it and press “Save”.",
+              "Press “Submit” in the list. The old version stays on the site until the changes are approved."
+            ],
+            "notes": [
+              "The link to the material stays the same after changes."
+            ]
+          },
+          {
+            "title": "Removing and deleting",
+            "steps": [
+              "Open the material and choose “Request removal from the site” or “Request deletion” at the bottom of the page.",
+              "Confirm. The administrator reviews the request; nothing changes until then."
+            ],
+            "notes": [
+              "A removed material stays in the panel and the administrator can put it back. A deleted one cannot be restored."
+            ]
+          },
+          {
+            "title": "Your profile",
+            "steps": [
+              "In “My materials” press “My profile” and copy the page address."
+            ],
+            "notes": [
+              "The profile page is public and shows only published works. You can send it to an employer."
+            ]
+          }
+        ]
+      },
+      "EDITOR": {
+        "title": "Reviewing material",
+        "topics": [
+          {
+            "title": "What is waiting for you",
+            "steps": [
+              "Open “Materials to review” in the panel. The number of waiting materials is shown next to it; the oldest comes first.",
+              "Choose a material. Below you see how it will look on the site; above are the author details that will not be shown there."
+            ],
+            "notes": [
+              "You are notified about new material in the panel and by email.",
+              "Editors do not see their own material in this list: another editor or an administrator approves it."
+            ]
+          },
+          {
+            "title": "The decision",
+            "steps": [],
+            "notes": [
+              "“Approve”: the material appears on the site at once.",
+              "“Return”: write what needs to be fixed. The uploader fixes it and submits it again.",
+              "“Reject”: write the reason. Rejecting a new material is final, so choose “Return” if it can be fixed."
+            ]
+          },
+          {
+            "title": "Reviewing changes",
+            "steps": [
+              "In the list open an entry marked “Changes”.",
+              "See which fields changed and compare the new version with the one on the site.",
+              "Make the decision."
+            ],
+            "notes": [
+              "Rejecting changes does not remove the material from the site: the old version stays."
+            ]
+          }
+        ]
+      },
+      "ADMIN": {
+        "title": "Managing the site",
+        "topics": [
+          {
+            "title": "Registration requests",
+            "steps": [
+              "Open “Requests” in the admin panel.",
+              "Check the name, email and requested role.",
+              "Press “Approve” or “Reject”."
+            ],
+            "notes": [
+              "Take special care with the administrator role: it gives full control of the site.",
+              "If you reject someone by mistake, restore them in “Users”."
+            ]
+          },
+          {
+            "title": "Users",
+            "steps": [
+              "In “Users” press “New user” and fill in the first name, last name, SEU email and role.",
+              "Press “Add”. The person receives an email with a link for setting a password, valid for 24 hours."
+            ],
+            "notes": [
+              "“Revoke” stops the person from working in the panel. Their published materials stay on the site; submitted ones become drafts again.",
+              "“Restore” gives back the previous role at once.",
+              "The last administrator cannot be revoked."
+            ]
+          },
+          {
+            "title": "Managing materials",
+            "steps": [
+              "Open “Materials”: it lists everyone’s material.",
+              "“Publish” puts a material on the site directly; “Turn off” removes it from the site but keeps the record.",
+              "“Delete” removes the material permanently. The panel asks you first."
+            ],
+            "notes": [
+              "Your changes to a published material appear on the site at once and need no approval.",
+              "If changes to a material are waiting for approval, decide on them first: until then you cannot edit the material.",
+              "A rejected material can no longer be published."
+            ]
+          },
+          {
+            "title": "Previous versions",
+            "steps": [
+              "In “Materials” open a material and choose “Previous versions”."
+            ],
+            "notes": [
+              "This shows how the material looked before each change, when it changed and who changed or approved it."
+            ]
+          },
+          {
+            "title": "Removal and deletion requests",
+            "steps": [
+              "In “Materials to review” open an entry marked “Removal request” or “Deletion request”.",
+              "Approve it or return it with a note."
+            ],
+            "notes": [
+              "Only administrators see these requests."
+            ]
+          },
+          {
+            "title": "News",
+            "steps": [
+              "In “News” press “New item”, fill it in and save.",
+              "Press “Publish” in the list."
+            ],
+            "notes": [
+              "A news item needs a title, text and at least one author. The image is optional."
+            ]
+          },
+          {
+            "title": "Sections, pages and documents",
+            "steps": [],
+            "notes": [
+              "“Sections”: name, logo and order in the menu. SEU Stories always comes last.",
+              "“About” and “Contact”: fill in the text in both languages.",
+              "“Documents”: PDFs of the rules and the editorial policy, up to 10 MB. A new file replaces the previous one.",
+              "Saved changes appear on the site at once."
+            ]
+          },
+          {
+            "title": "Analytics and history",
+            "steps": [],
+            "notes": [
+              "“Analytics”: how many materials of each uploader were approved and how many were rejected.",
+              "“History”: who added, changed, approved or deleted a material and when, and who was given a role or had it revoked."
+            ]
+          },
+          {
+            "title": "If emails do not arrive",
+            "steps": [],
+            "notes": [
+              "If an email could not be sent, a warning appears at the top of the admin panel. Tell the people who run the mail server.",
+              "Notifications still appear in the panel."
+            ]
+          }
+        ]
+      }
+    }
   }
 }
