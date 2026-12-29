@@ -236,7 +236,8 @@
         "COVER": "JPG, PNG, WebP · up to 5 MB · at least 1200 px wide",
         "NEWS": "JPG, PNG, WebP · up to 5 MB · at least 1200 px wide",
         "PHOTO": "JPG, PNG, WebP · up to 10 MB each · long side at least 1600 px",
-        "PDF": "PDF · up to 50 MB"
+        "PDF": "PDF · up to 50 MB",
+        "LOGO": "SVG or PNG · transparent background · up to 1 MB"
       },
       "errors": {
         "tooLarge": "The file is too large",
@@ -349,6 +350,20 @@
       "back": "Edit material",
       "empty": "The material has not changed since it was published",
       "error": "Could not load versions"
+    },
+    "sections": {
+      "title": "Sections",
+      "hint": "Change the name, logo and order in the menu. Changes appear on the site right after you press Save.",
+      "brand": "English brand",
+      "nameGe": "Georgian name",
+      "removeLogo": "Remove logo",
+      "up": "Up",
+      "down": "Down",
+      "upLabel": "{name}: up",
+      "downLabel": "{name}: down",
+      "fixed": "SEU Stories is separate in the menu and always comes last.",
+      "invalid": "Fill in both names for every section",
+      "error": "Could not load the sections"
     }
   },
   "auth": {

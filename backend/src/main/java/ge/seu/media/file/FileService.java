@@ -19,14 +19,16 @@ public class FileService {
 	private final FileStorage storage;
 	private final ImageProcessor images;
 	private final PdfCheck pdf;
+	private final SvgCleaner svg;
 	private final FileAccess access;
 	private final RateLimiter limiter;
 
-	public FileService(FileStorage storage, ImageProcessor images, PdfCheck pdf, FileAccess access,
+	public FileService(FileStorage storage, ImageProcessor images, PdfCheck pdf, SvgCleaner svg, FileAccess access,
 			RateLimiter limiter) {
 		this.storage = storage;
 		this.images = images;
 		this.pdf = pdf;
+		this.svg = svg;
 		this.access = access;
 		this.limiter = limiter;
 	}
@@ -42,6 +44,10 @@ public class FileService {
 			if (kind.isPdf()) {
 				pdf.check(bytes);
 				extension = "pdf";
+			}
+			else if (kind == FileKind.LOGO && !images.isPng(bytes)) {
+				bytes = svg.clean(bytes);
+				extension = "svg";
 			}
 			else {
 				var image = images.process(bytes, kind);

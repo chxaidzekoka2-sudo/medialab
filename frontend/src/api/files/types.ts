@@ -7,6 +7,7 @@ export const fileKinds = {
   COVER: { accept: "image/jpeg,image/png,image/webp", megabytes: 5 },
   NEWS: { accept: "image/jpeg,image/png,image/webp", megabytes: 5 },
   PHOTO: { accept: "image/jpeg,image/png,image/webp", megabytes: 10 },
+  LOGO: { accept: "image/svg+xml,image/png", megabytes: 1 },
   PDF: { accept: "application/pdf", megabytes: 50 },
 } as const;
 

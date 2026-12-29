@@ -3,8 +3,8 @@ import { useTranslations } from "next-intl";
 import { Suspense } from "react";
 import { Link } from "@/i18n/navigation";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { MainMenu } from "./MainMenu";
 import { SearchForm } from "./SearchForm";
+import { SectionsMenu } from "./SectionsMenu";
 
 export function Header() {
   const t = useTranslations("header");
@@ -32,8 +32,9 @@ export function Header() {
             </div>
           </div>
         </div>
-        <Suspense>
-          <MainMenu />
+        {/* fallback: მენიუს ჩატვირთვამდე გვერდი არ ხტება. */}
+        <Suspense fallback={<div className="lg:h-14" />}>
+          <SectionsMenu />
         </Suspense>
       </div>
     </header>

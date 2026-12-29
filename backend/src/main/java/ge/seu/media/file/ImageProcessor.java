@@ -20,6 +20,10 @@ class ImageProcessor {
 	private static final Set<String> FORMATS = Set.of("jpeg", "png", "webp");
 	private static final long MAX_PIXELS = 50_000_000; // უფრო დიდი სურათი მეხსიერებას ავსებს
 
+	boolean isPng(byte[] bytes) {
+		return bytes.length > 4 && bytes[0] == (byte) 0x89 && bytes[1] == 'P' && bytes[2] == 'N' && bytes[3] == 'G';
+	}
+
 	Image process(byte[] bytes, FileKind kind) {
 		try (var input = ImageIO.createImageInputStream(new ByteArrayInputStream(bytes))) {
 			var readers = ImageIO.getImageReaders(input);
@@ -54,8 +58,8 @@ class ImageProcessor {
 			if (!kind.isLargeEnough(image.getWidth(), image.getHeight())) {
 				throw UploadException.tooSmall();
 			}
-			// გამჭვირვალე სურათი PNG რჩება, დანარჩენი JPEG ხდება.
-			var extension = image.getColorModel().hasAlpha() ? "png" : "jpg";
+			// გამჭვირვალე სურათი და ლოგო PNG რჩება, დანარჩენი JPEG ხდება.
+			var extension = kind == FileKind.LOGO || image.getColorModel().hasAlpha() ? "png" : "jpg";
 			var output = new ByteArrayOutputStream();
 			var builder = Thumbnails.of(image).scale(1).outputFormat(extension);
 			if (extension.equals("jpg")) {

@@ -1,21 +1,18 @@
 import { useTranslations } from "next-intl";
-import type { SectionCode } from "@/api/materials/types";
-import { SectionIcon } from "@/components/material/SectionIcon";
+import type { SiteSection } from "@/api/sections/types";
+import { SectionLogo } from "./SectionLogo";
+import { useSectionName } from "./useSectionName";
 
-type Props = { code: SectionCode; brand: string; subtitle: string };
-
-export function SectionHeading({ code, brand, subtitle }: Props) {
+export function SectionHeading({ section }: { section: SiteSection }) {
   const t = useTranslations("sections");
+  const name = useSectionName();
   return (
     <div className="flex items-center gap-5">
-      {/* განყოფილების ლოგო ჯერ არ გვაქვს: დროებით ხატულაა. */}
-      <span className="flex size-18 shrink-0 items-center justify-center rounded-base bg-indigo text-sky">
-        <SectionIcon code={code} />
-      </span>
+      <SectionLogo code={section.code} logoUrl={section.logoUrl} />
       <div>
-        <h1 className="font-heading text-section text-navy">{brand}</h1>
+        <h1 className="font-heading text-section text-navy">{section.brand}</h1>
         <p className="text-lead text-muted">
-          {t(`${code}.name`)} · {subtitle}
+          {name(section)} · {t(`${section.code}.subtitle`)}
         </p>
       </div>
     </div>

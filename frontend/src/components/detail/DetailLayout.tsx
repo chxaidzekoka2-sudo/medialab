@@ -31,7 +31,7 @@ export function DetailLayout({ material, media, children, aside }: Props) {
   return (
     <article>
       <ActiveSection code={material.section.code} />
-      <Link href={sectionLinks[material.section.code].href} className="inline-flex items-center gap-2 text-meta text-navy underline">
+      <Link href={sectionLinks[material.section.code]} className="inline-flex items-center gap-2 text-meta text-navy underline">
         <ArrowBackIcon fontSize="small" />
         {material.section.brand}
       </Link>

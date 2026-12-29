@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { useMaterials } from "@/api/materials/list";
 import { HOME_PAGE_SIZE } from "@/api/materials/list/getMaterials";
 import type { MaterialPage } from "@/api/materials/types";
+import type { SiteSection } from "@/api/sections/types";
 import { materialHref, materialMeta } from "@/components/material/format";
 import { SectionIcon } from "@/components/material/SectionIcon";
 import { useMaterialText } from "@/components/material/useMaterialText";
@@ -14,7 +15,9 @@ import { Featured } from "./Featured";
 import { SectionsBand } from "./SectionsBand";
 import { SideList } from "./SideList";
 
-export function HomeFeed({ firstPage }: { firstPage: MaterialPage }) {
+type Props = { firstPage: MaterialPage; sections: SiteSection[] };
+
+export function HomeFeed({ firstPage, sections }: Props) {
   const t = useTranslations();
   const text = useMaterialText();
   const { data, hasNextPage, fetchNextPage, isFetchingNextPage, isError } = useMaterials({ size: HOME_PAGE_SIZE }, firstPage);
@@ -40,7 +43,7 @@ export function HomeFeed({ firstPage }: { firstPage: MaterialPage }) {
         )}
       </div>
 
-      <SectionsBand />
+      <SectionsBand sections={sections} />
 
       {earlier.length > 0 && (
         <section className="mx-auto max-w-360 px-4 py-16 lg:px-20">

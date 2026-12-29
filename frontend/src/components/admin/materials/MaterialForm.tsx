@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { useRef, useState, type FormEvent } from "react";
 import { materialInputSchema, sectionCodes, semesters, type AdminMaterial, type MaterialInput, type SectionCode } from "@/api/materials/types";
+import { useSections } from "@/api/sections/list";
+import { useSectionName } from "@/components/section/useSectionName";
 import { AuthorFields, type AuthorRow } from "@/components/admin/AuthorFields";
 import { UploadField } from "@/components/admin/UploadField";
 import { Button } from "@/components/ui/Button";
@@ -32,6 +34,8 @@ type Props = {
 // item-ის გარეშე ახალი მასალა იქმნება, item-ით იცვლება. განყოფილება შექმნის შემდეგ არ იცვლება.
 export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Props) {
   const t = useTranslations();
+  const sections = useSections();
+  const sectionName = useSectionName();
   const router = useRouter();
   const form = useRef<HTMLFormElement>(null);
   const [section, setSection] = useState<SectionCode>(item?.section ?? "PRINT_MEDIA");
@@ -76,7 +80,7 @@ export function MaterialForm({ item, defaultYear, save, listPath, readOnly }: Pr
           value={section}
           onChange={(e) => setSection(sectionCodes.find((code) => code === e.target.value) ?? section)}
           disabled={Boolean(item)}
-          options={sectionCodes.map((code) => ({ value: code, label: t(`sections.${code}.name`) }))}
+          options={sections.map((item) => ({ value: item.code, label: sectionName(item) }))}
         />
         <p className="text-meta text-muted">{t(readOnly ? "panel.locked" : "admin.materials.hint")}</p>
         <TextField name="title" label={t("table.title")} defaultValue={item?.title} maxLength={200} />

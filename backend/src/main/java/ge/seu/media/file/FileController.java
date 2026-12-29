@@ -35,7 +35,7 @@ public class FileController {
 		return new UploadResponse(service.upload(file, kind, me.userId()));
 	}
 
-	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf)}")
+	@GetMapping("/files/{name:[0-9a-f-]{36}\\.(?:jpg|png|pdf|svg)}")
 	public ResponseEntity<Resource> file(@PathVariable String name, Authentication user) {
 		var userId = user != null && user.getPrincipal() instanceof AccountPrincipal me ? me.userId() : null;
 		var resource = service.open(name, userId, hasRole(user, "ROLE_EDITOR"), hasRole(user, "ROLE_ADMIN"));

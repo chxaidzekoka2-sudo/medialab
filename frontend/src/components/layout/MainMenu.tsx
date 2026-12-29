@@ -6,8 +6,9 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useActiveSection } from "./activeSection";
 import { LanguageSwitch } from "./LanguageSwitch";
-import { sectionCodes } from "@/api/materials/types";
+import type { SiteSection } from "@/api/sections/types";
 import { sectionLinks } from "@/components/material/sectionLinks";
+import { useSectionName } from "@/components/section/useSectionName";
 import { Link, usePathname } from "@/i18n/navigation";
 
 const pageLinks = [
@@ -19,8 +20,9 @@ const pageLinks = [
 // ხაზი პუნქტის მარცხნივ.
 const divided = "lg:relative lg:pl-4 xl:pl-7 lg:before:absolute lg:before:inset-y-3.5 lg:before:left-0 lg:before:w-px lg:before:bg-line";
 
-export function MainMenu() {
+export function MainMenu({ sections }: { sections: SiteSection[] }) {
   const t = useTranslations();
+  const name = useSectionName();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -53,12 +55,12 @@ export function MainMenu() {
             <span className="text-body font-bold">{t("nav.home")}</span>
           </Link>
         </li>
-        {sectionCodes.map((code) => (
+        {sections.map((section) => (
           // SEU Stories დანარჩენი ოთხისგან ხაზით არის გამიჯნული.
-          <li key={code} className={code === "STORIES" ? divided : undefined}>
-            <Link {...item(sectionLinks[code].href, activeSection === code)}>
-              <span className="text-body leading-5 font-semibold">{sectionLinks[code].brand}</span>
-              <span className="text-eyebrow text-muted">{t(`sections.${code}.name`)}</span>
+          <li key={section.code} className={section.code === "STORIES" ? divided : undefined}>
+            <Link {...item(sectionLinks[section.code], activeSection === section.code)}>
+              <span className="text-body leading-5 font-semibold">{section.brand}</span>
+              <span className="text-eyebrow text-muted">{name(section)}</span>
             </Link>
           </li>
         ))}

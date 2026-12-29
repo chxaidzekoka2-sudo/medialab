@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/components/section/sectionMetadata";
 import { SectionPage } from "@/components/section/SectionPage";
 
-export const metadata: Metadata = { title: "SEU On Air" };
+export const generateMetadata = () => sectionMetadata("ON_AIR");
 
 export default function OnAirPage({ searchParams }: PageProps<"/[locale]/on-air">) {
-  return <SectionPage code="ON_AIR" brand="SEU On Air" searchParams={searchParams} />;
+  return <SectionPage code="ON_AIR" searchParams={searchParams} />;
 }

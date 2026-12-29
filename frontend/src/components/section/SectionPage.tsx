@@ -8,11 +8,17 @@ import { getYears } from "@/api/materials/years";
 import { StateMessage } from "@/components/ui/StateMessage";
 import { AudioList } from "./AudioList";
 import { CardList } from "./CardList";
+import { loadSections } from "./loadSections";
 import { SectionHeading } from "./SectionHeading";
 import { TermFilter } from "./TermFilter";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
-type Props = { code: SectionCode; brand: string; searchParams: SearchParams };
+type Props = { code: SectionCode; searchParams: SearchParams };
+
+async function Heading({ code }: { code: SectionCode }) {
+  const section = (await loadSections()).find((item) => item.code === code);
+  return section && <SectionHeading section={section} />;
+}
 
 async function Content({ code, searchParams }: { code: SectionCode; searchParams: SearchParams }) {
   await connection();
@@ -42,12 +48,17 @@ async function Content({ code, searchParams }: { code: SectionCode; searchParams
   );
 }
 
-export function SectionPage({ code, brand, searchParams }: Props) {
+export function SectionPage({ code, searchParams }: Props) {
   const t = useTranslations();
 
   return (
     <main className="mx-auto flex max-w-360 flex-col gap-8 px-4 py-12 lg:px-20">
-      <SectionHeading code={code} brand={brand} subtitle={t(`sections.${code}.subtitle`)} />
+      {/* min-h: სათაურის ჩატვირთვამდე გვერდი არ ხტება. */}
+      <div className="min-h-18">
+        <Suspense>
+          <Heading code={code} />
+        </Suspense>
+      </div>
       <Suspense fallback={<StateMessage state="loading" text={t("states.loading")} />}>
         <Content code={code} searchParams={searchParams} />
       </Suspense>

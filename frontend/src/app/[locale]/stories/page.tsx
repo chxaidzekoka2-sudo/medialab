@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/components/section/sectionMetadata";
 import { SectionPage } from "@/components/section/SectionPage";
 
-export const metadata: Metadata = { title: "SEU Stories" };
+export const generateMetadata = () => sectionMetadata("STORIES");
 
 export default function StoriesPage({ searchParams }: PageProps<"/[locale]/stories">) {
-  return <SectionPage code="STORIES" brand="SEU Stories" searchParams={searchParams} />;
+  return <SectionPage code="STORIES" searchParams={searchParams} />;
 }

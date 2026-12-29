@@ -1,15 +1,16 @@
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import { useTranslations } from "next-intl";
-import { sectionCodes } from "@/api/materials/types";
+import type { SiteSection } from "@/api/sections/types";
 import { SectionIcon } from "@/components/material/SectionIcon";
 import { sectionLinks } from "@/components/material/sectionLinks";
+import { useSectionName } from "@/components/section/useSectionName";
 import { Link } from "@/i18n/navigation";
 
-// SEU Stories ამ ბლოკში არ არის: ის ცალკე გვერდია და მენიუდან იხსნება.
-const bandCodes = sectionCodes.filter((code) => code !== "STORIES");
-
-export function SectionsBand() {
+export function SectionsBand({ sections }: { sections: SiteSection[] }) {
   const t = useTranslations();
+  const name = useSectionName();
+  // SEU Stories ამ ბლოკში არ არის: ის ცალკე გვერდია და მენიუდან იხსნება.
+  const band = sections.flatMap(({ code, ...rest }) => (code === "STORIES" ? [] : [{ code, ...rest }]));
 
   return (
     <section className="bg-navy text-white">
@@ -19,15 +20,15 @@ export function SectionsBand() {
           <p className="max-w-120 text-body text-white/80">{t("home.sectionsText")}</p>
         </div>
         <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {bandCodes.map((code) => (
-            <li key={code} className="border-t-2 border-gold pt-6">
+          {band.map((section) => (
+            <li key={section.code} className="border-t-2 border-gold pt-6">
               <span className="flex size-12 items-center justify-center rounded-base bg-indigo text-sky">
-                <SectionIcon code={code} />
+                <SectionIcon code={section.code} />
               </span>
-              <h3 className="mt-4 font-heading text-card">{sectionLinks[code].brand}</h3>
-              <p className="mt-1 text-meta font-bold text-gold">{t(`sections.${code}.name`)}</p>
-              <p className="mt-3 text-detail text-white/80">{t(`sections.${code}.text`)}</p>
-              <Link href={sectionLinks[code].href} className="mt-3 inline-flex items-center gap-2 text-meta font-bold hover:underline">
+              <h3 className="mt-4 font-heading text-card">{section.brand}</h3>
+              <p className="mt-1 text-meta font-bold text-gold">{name(section)}</p>
+              <p className="mt-3 text-detail text-white/80">{t(`sections.${section.code}.text`)}</p>
+              <Link href={sectionLinks[section.code]} className="mt-3 inline-flex items-center gap-2 text-meta font-bold hover:underline">
                 {t("home.viewSection")}
                 <ArrowForwardIcon fontSize="small" />
               </Link>

@@ -2,7 +2,7 @@ package ge.seu.media.file;
 
 // ზღვრები BRD-ის „ფაილების ზღვრები“-დან.
 public enum FileKind {
-	COVER(5, 1200, false), NEWS(5, 1200, false), PHOTO(10, 1600, true), PDF(50, 0, false), DOCUMENT(10, 0, false);
+	COVER(5, 1200, false), NEWS(5, 1200, false), PHOTO(10, 1600, true), PDF(50, 0, false), DOCUMENT(10, 0, false), LOGO(1, 0, false);
 
 	private final long maxBytes;
 	private final int minPixels;

@@ -5,11 +5,12 @@ import { Suspense } from "react";
 import { getMaterials } from "@/api/materials/list";
 import { HOME_PAGE_SIZE } from "@/api/materials/list/getMaterials";
 import { HomeFeed } from "@/components/home/HomeFeed";
+import { loadSections } from "@/components/section/loadSections";
 import { StateMessage } from "@/components/ui/StateMessage";
 
 async function Feed() {
   await connection(); // მასალები ყოველ მოთხოვნაზე ახლიდან იკითხება
-  const firstPage = await getMaterials({ size: HOME_PAGE_SIZE }).catch(() => null);
+  const [firstPage, sections] = await Promise.all([getMaterials({ size: HOME_PAGE_SIZE }).catch(() => null), loadSections()]);
 
   if (!firstPage) {
     const t = await getTranslations("states");
@@ -19,7 +20,7 @@ async function Feed() {
       </div>
     );
   }
-  return <HomeFeed firstPage={firstPage} />;
+  return <HomeFeed firstPage={firstPage} sections={sections} />;
 }
 
 export default function HomePage() {

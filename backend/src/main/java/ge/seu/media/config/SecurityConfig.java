@@ -40,7 +40,7 @@ public class SecurityConfig {
 						.logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
 				.authorizeHttpRequests(auth -> auth
 						.requestMatchers(HttpMethod.GET, "/materials", "/materials/*", "/news", "/news/*", "/pages/*", "/files/*",
-								"/profiles/*", "/documents").permitAll()
+								"/profiles/*", "/documents", "/sections").permitAll()
 						.requestMatchers("/health").permitAll()
 						.requestMatchers("/auth/csrf", "/auth/login", "/auth/register", "/auth/confirm", "/auth/forgot",
 								"/auth/reset").permitAll()

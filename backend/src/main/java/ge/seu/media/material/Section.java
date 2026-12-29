@@ -20,6 +20,11 @@ public class Section {
 	@Column(name = "name_ge")
 	private String nameGe;
 
+	private int position;
+
+	// null: ლოგო ჯერ არ არის ატვირთული.
+	private String logoUrl;
+
 	public SectionCode getCode() {
 		return code;
 	}
@@ -30,5 +35,16 @@ public class Section {
 
 	public String getNameGe() {
 		return nameGe;
+	}
+
+	public String getLogoUrl() {
+		return logoUrl;
+	}
+
+	public void edit(String brand, String nameGe, String logoUrl, int position) {
+		this.brand = brand;
+		this.nameGe = nameGe;
+		this.logoUrl = logoUrl;
+		this.position = position;
 	}
 }
